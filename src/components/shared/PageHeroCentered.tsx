@@ -118,7 +118,7 @@ export default function PageHeroCentered({
             className="mx-auto mt-6 max-w-4xl text-balance font-montserrat text-[2.15rem] font-bold leading-[1.06] tracking-[-0.02em] text-[#10234b] sm:text-5xl lg:text-[3.3rem] xl:text-[3.8rem]"
           >
             {titleLead}
-            <span className="[box-decoration-break:clone] bg-[linear-gradient(180deg,transparent_88%,rgba(37,99,235,0.2)_88%)] text-[#2563eb]">{titleAccent}</span>
+            {titleAccent}
             {titleTrail}
           </h1>
 

@@ -114,9 +114,7 @@ export default function PageHeroCompact({
             className="mx-auto mt-6 max-w-4xl font-montserrat text-[2.15rem] font-bold leading-[1.05] tracking-[-0.02em] text-[#10234b] sm:text-5xl lg:text-[3.3rem] xl:text-[3.8rem]"
           >
             {titleLead}
-            {titleAccent && (
-              <span className="whitespace-nowrap bg-[linear-gradient(180deg,transparent_87%,rgba(37,99,235,0.22)_87%)] text-[#2563eb]">{titleAccent}</span>
-            )}
+            {titleAccent}
             {titleTrail}
           </h1>
 

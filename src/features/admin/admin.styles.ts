@@ -2,7 +2,7 @@ export const adminPageClass =
   "mx-auto w-full max-w-[1320px] px-4 py-7 sm:px-6 sm:py-9 xl:px-10";
 
 export const adminCardClass =
-  "rounded-2xl border border-slate-200/80 bg-white shadow-[0_8px_30px_rgba(11,45,82,0.045)]";
+  "admin-reveal-item rounded-2xl border border-slate-200/80 bg-white shadow-[0_8px_30px_rgba(11,45,82,0.045)]";
 
 export const adminLabelClass =
   "mb-1.5 block font-inter text-sm font-semibold text-[#17375E]";

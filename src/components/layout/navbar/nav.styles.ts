@@ -37,26 +37,44 @@ export function navLinkClassName(isActive: boolean, mobile = false) {
   ].join(" ");
 }
 
-export function navbarShellClassName() {
+/**
+ * Sticky shell — height stays fixed.
+ * Top: more side inset (narrower bar) · Scroll: less inset (wider bar).
+ */
+export function navbarShellClassName(isScrolled: boolean) {
   return [
     "sticky top-0 z-[1000] w-full",
-    "h-[72px] sm:h-[82px] 2xl:h-[92px] min-[1920px]:h-[100px] min-[2560px]:h-[108px]",
-    "px-3 pt-3 sm:px-4 lg:px-6 xl:px-8 2xl:pt-4 min-[1920px]:px-12 min-[2560px]:px-16",
+    "h-[72px] pt-3 sm:h-[82px] 2xl:h-[92px] min-[1920px]:h-[100px] min-[2560px]:h-[108px]",
+    "transition-[padding] duration-500 ease-out",
+    isScrolled
+      ? "px-3 sm:px-4 lg:px-6 xl:px-8 2xl:pt-4 min-[1920px]:px-12 min-[2560px]:px-16"
+      : "px-5 sm:px-8 lg:px-14 xl:px-20 2xl:px-28 2xl:pt-4 min-[1920px]:px-36 min-[2560px]:px-44",
   ].join(" ");
 }
 
+/**
+ * Floating pill bar — height fixed, width reacts to scroll.
+ * Top: narrower max-width · Scroll: wider · sides rounded both states.
+ */
 export function navbarBarClassName(isScrolled: boolean) {
   return [
-    "relative mx-auto flex h-[60px] w-full max-w-[1480px] items-center justify-between",
-    "gap-2 border border-white/10 px-3 backdrop-blur-xl",
-    "transition-[border-radius,box-shadow,background-color] duration-500 ease-in-out",
+    "relative mx-auto flex h-[60px] w-full items-center justify-between",
+    "gap-2 rounded-full border border-white/10 px-3 backdrop-blur-xl",
+    "sm:h-[70px] sm:gap-3 sm:px-5 2xl:h-[76px] 2xl:px-8",
+    "min-[1920px]:h-[84px] min-[1920px]:px-10 min-[2560px]:h-[92px] min-[2560px]:px-14",
+    "transition-[max-width,box-shadow,background-color] duration-500 ease-out",
     "before:pointer-events-none before:absolute before:inset-x-8 before:top-0 before:h-px",
     "before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent",
-    "sm:h-[70px] sm:gap-3 sm:px-5 2xl:h-[76px] 2xl:px-8",
-    "min-[1600px]:max-w-[1560px] min-[1920px]:h-[84px] min-[1920px]:max-w-[1720px] min-[1920px]:px-10",
-    "min-[2560px]:h-[92px] min-[2560px]:max-w-[1960px] min-[2560px]:px-14",
     isScrolled
-      ? "rounded-full bg-[#082a4e]/95 shadow-[0_14px_38px_rgba(2,16,34,0.4)]"
-      : "rounded-2xl bg-[#092f58] shadow-[0_18px_48px_rgba(3,18,38,0.24)]",
+      ? [
+          "max-w-[1480px] min-[1600px]:max-w-[1560px]",
+          "min-[1920px]:max-w-[1720px] min-[2560px]:max-w-[1960px]",
+          "bg-[#082a4e]/95 shadow-[0_14px_38px_rgba(2,16,34,0.4)]",
+        ].join(" ")
+      : [
+          "max-w-[1080px] min-[1600px]:max-w-[1180px]",
+          "min-[1920px]:max-w-[1280px] min-[2560px]:max-w-[1400px]",
+          "bg-[#092f58] shadow-[0_12px_32px_rgba(3,18,38,0.22)]",
+        ].join(" "),
   ].join(" ");
 }
