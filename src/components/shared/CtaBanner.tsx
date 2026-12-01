@@ -3,7 +3,7 @@ import LinkButton from "../ui/LinkButton";
 import PageEyebrow from "./PageEyebrow";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import { countries } from "../../features/home/data/hero.data";
+import { useCountryMarkets } from "../../features/countries/useCountryMarkets";
 import { innerContainerClass, innerSectionClass } from "./section.styles";
 
 type CtaBannerProps = {
@@ -17,6 +17,8 @@ type CtaBannerProps = {
 };
 
 function CountryPanel({ supportNote }: { supportNote: string }) {
+  const countries = useCountryMarkets().filter((country) => country.show_in_coverage && country.flag_image.trim());
+
   return (
     <div className="rounded-[2rem] border border-[#D6E4F7] bg-white/80 p-5 shadow-[0_20px_50px_rgba(22,112,245,0.12)] backdrop-blur sm:p-6">
       <div className="flex items-center justify-between gap-3">
@@ -45,7 +47,7 @@ function CountryPanel({ supportNote }: { supportNote: string }) {
             className="flex items-center gap-2 rounded-xl border border-slate-100 bg-white px-2.5 py-2"
           >
             <img
-              src={country.flag}
+              src={country.flag_image}
               alt=""
               loading="lazy"
               decoding="async"

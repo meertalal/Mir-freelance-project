@@ -22,7 +22,7 @@ export default function Navbar({
   const { menuOpen, isScrolled, toggleMenu, closeMenu } = useNavbarUi();
 
   return (
-    <header className={navbarShellClassName()}>
+    <header className={navbarShellClassName(isScrolled)}>
       <nav aria-label="Main navigation" className={navbarBarClassName(isScrolled)}>
         <NavBrand
           name={brandName}

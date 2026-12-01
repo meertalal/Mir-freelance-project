@@ -9,7 +9,7 @@ type SharedProject = {
   imageAlt: string;
   tags: readonly string[] | string[];
   country?: string;
-  flag: string;
+  flag?: string;
   href: string;
 };
 
@@ -60,13 +60,7 @@ export default function PortfolioProjectCard({
 
         {project.country && (
           <span className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#06172D]/55 px-2.5 py-1 font-inter text-[10px] font-semibold uppercase tracking-[0.08em] text-white backdrop-blur-sm">
-            <img
-              src={project.flag}
-              alt=""
-              width={14}
-              height={14}
-              className="h-3.5 w-3.5 rounded-full object-cover ring-1 ring-white/50"
-            />
+            {project.flag && <img src={project.flag} alt="" width={14} height={14} className="h-3.5 w-3.5 rounded-full object-cover ring-1 ring-white/50"/>}
             {project.country}
           </span>
         )}

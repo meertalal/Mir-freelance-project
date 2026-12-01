@@ -9,7 +9,13 @@ export function resolveImageUrl(path: string, siteOrigin: string): string {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const isUploadPath =
     normalizedPath === "/uploads" || normalizedPath.startsWith("/uploads/");
-  const origin = isUploadPath ? API_ORIGIN || siteOrigin : siteOrigin;
+  const isSiteImagePath =
+    normalizedPath === "/image" || normalizedPath.startsWith("/image/");
+  const origin = isUploadPath
+    ? API_ORIGIN || (import.meta.env.DEV ? "" : siteOrigin)
+    : isSiteImagePath && import.meta.env.DEV
+      ? ""
+      : siteOrigin;
 
   return `${origin.replace(/\/+$/, "")}${normalizedPath}`;
 }

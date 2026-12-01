@@ -18,6 +18,8 @@ use Symfony\Component\Cache\Adapter\PhpFilesAdapter;
  */
 final class EntityManagerFactory
 {
+    private const CACHE_VERSION = 'v2';
+
     public static function create(string $root): EntityManagerInterface
     {
         $config = new Configuration();
@@ -33,8 +35,8 @@ final class EntityManagerFactory
         $config->setProxyDir($proxyDir);
         $config->setProxyNamespace('App\\DoctrineProxies');
         $config->setAutoGenerateProxyClasses(!Env::isProduction());
-        $config->setMetadataCache(self::cache('metadata', $root));
-        $config->setQueryCache(self::cache('query', $root));
+        $config->setMetadataCache(self::cache('metadata-' . self::CACHE_VERSION, $root));
+        $config->setQueryCache(self::cache('query-' . self::CACHE_VERSION, $root));
 
         return new EntityManager(self::connection(), $config);
     }

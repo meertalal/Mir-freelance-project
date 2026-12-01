@@ -6,12 +6,14 @@ import { trustItems } from "../../data/hero.data";
 import { useCountryMarkets } from "../../../countries/useCountryMarkets";
 
 export default function HeroSection() {
-  const countries = useCountryMarkets().filter((country) => country.show_in_hero);
+  const countries = useCountryMarkets().filter((country) => country.show_in_hero && country.flag_image.trim());
   return (
     <section
       id="home"
       aria-labelledby="hero-title"
       className="hero-section relative isolate w-full overflow-hidden bg-[#F6FAFF]"
+      data-no-reveal
+
     >
       <div
         aria-hidden="true"
@@ -82,9 +84,7 @@ export default function HeroSection() {
             <br />
             for Businesses
             <br />
-            <span className="bg-[linear-gradient(180deg,transparent_87%,rgba(37,99,235,0.22)_87%)] text-[#2563eb]">
-              Worldwide
-            </span>
+            Worldwide
           </h1>
           <p
             className={[

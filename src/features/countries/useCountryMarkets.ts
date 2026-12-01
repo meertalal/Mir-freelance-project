@@ -1,19 +1,8 @@
 import { useSyncExternalStore } from "react";
 import { apiUrl } from "../admin/api/client";
-import { countries } from "../home/data/hero.data";
-import { remoteRegions } from "../contact/data/contact-page.data";
 import type { CountryMarket } from "../admin/api/countries";
 
-const fallback: CountryMarket[] = countries.map((country, index) => ({
-  id: index + 1,
-  name: country.name,
-  region: remoteRegions.find((region) => (region.flags as readonly string[]).includes(country.flag))?.title ?? "Other",
-  flag_image: country.flag,
-  sort_order: (index + 1) * 10,
-  show_in_hero: true,
-  show_in_coverage: true,
-}));
-let current = fallback;
+let current: CountryMarket[] = [];
 let started = false;
 const listeners = new Set<() => void>();
 function subscribe(listener: () => void) {

@@ -1,17 +1,16 @@
 import { useRef } from "react";
 import { Globe2 } from "lucide-react";
-import { presenceFlags } from "../data/about-page.data";
+import { useCountryMarkets } from "../../countries/useCountryMarkets";
 import SectionHeading from "../../../components/shared/SectionHeading";
 import Reveal from "../../../components/shared/Reveal";
 import { useReveal } from "../../../hooks/useReveal";
+import type { CountryMarket } from "../../admin/api/countries";
 import {
   innerContainerClass,
   innerSectionClass,
 } from "../../../components/shared/section.styles";
 
-type Flag = (typeof presenceFlags)[number];
-
-function FlagPill({ item, index }: { item: Flag; index: number }) {
+function FlagPill({ item, index }: { item: CountryMarket; index: number }) {
   const ref = useRef<HTMLLIElement>(null);
   const reveal = useReveal(ref, index * 55);
 
@@ -19,7 +18,7 @@ function FlagPill({ item, index }: { item: Flag; index: number }) {
     <li ref={ref} style={reveal.style} className={reveal.className}>
       <span className="inline-flex w-full items-center gap-2 rounded-full border border-[#D6E4F7] bg-white px-3 py-2 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#5882E8] motion-reduce:transition-none">
         <img
-          src={item.flag}
+          src={item.flag_image}
           alt=""
           loading="lazy"
           className="h-5 w-5 shrink-0 rounded-full object-cover"
@@ -33,6 +32,8 @@ function FlagPill({ item, index }: { item: Flag; index: number }) {
 }
 
 export default function GlobalPresence() {
+  const markets = useCountryMarkets().filter((country) => country.show_in_coverage && country.flag_image.trim());
+
   return (
     <section className={`${innerSectionClass} bg-[#F7FAFF]`}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -62,7 +63,7 @@ export default function GlobalPresence() {
         <Reveal delay={100}>
           <div className="mx-auto max-w-4xl rounded-3xl border border-white/80 bg-white/75 p-4 shadow-[0_12px_36px_rgba(15,48,91,0.06)] backdrop-blur-sm sm:p-6 min-[1920px]:max-w-5xl">
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-              {presenceFlags.map((item, index) => (
+              {markets.map((item, index) => (
                 <FlagPill key={item.name} item={item} index={index} />
               ))}
             </ul>

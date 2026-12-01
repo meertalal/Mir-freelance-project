@@ -57,42 +57,6 @@ export const projectTypes = [
   "Other",
 ];
 
-export const remoteRegions = [
-  {
-    id: "americas",
-    title: "Americas",
-    countries: "USA and Canada",
-    flags: ["/image/flags/usa-flag.webp", "/image/flags/canadian-flag.webp"],
-  },
-  {
-    id: "europe",
-    title: "Europe",
-    countries: "UK, Germany and Switzerland",
-    flags: [
-      "/image/flags/uk-flag.webp",
-      "/image/flags/german-flag.webp",
-      "/image/flags/switzerland-flag.webp",
-    ],
-  },
-  {
-    id: "middle-east",
-    title: "Middle East",
-    countries: "UAE, Oman, Bahrain and Turkey",
-    flags: [
-      "/image/flags/uae-flag.webp",
-      "/image/flags/omani-flag.webp",
-      "/image/flags/bahrain-flag.webp",
-      "/image/flags/turkish-flag.webp",
-    ],
-  },
-  {
-    id: "asia-pacific",
-    title: "Asia-Pacific",
-    countries: "Australia",
-    flags: ["/image/flags/australian-flag.webp"],
-  },
-] as const;
-
 export const contactActions = [
   { id: "call", title: "Schedule a Call", Icon: Calendar, href: "/contact" },
   { id: "chat", title: "Live Chat", Icon: MessagesSquare, href: "/contact" },

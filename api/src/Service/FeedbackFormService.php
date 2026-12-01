@@ -8,6 +8,7 @@ use App\Entity\FeedbackForm;
 use App\Repository\FeedbackFormRepository;
 use App\Support\ApiException;
 use App\Support\ValidationException;
+use DateTimeImmutable;
 
 final class FeedbackFormService
 {
@@ -16,12 +17,33 @@ final class FeedbackFormService
     /**
      * @return list<array<string, mixed>>
      */
-    public function list(?string $status = null, int $limit = 100): array
+    public function list(
+        ?string $status = null,
+        int $limit = 20,
+        int $page = 1,
+        string $search = '',
+        int $rating = 0,
+        ?DateTimeImmutable $from = null
+    ): array
     {
         return array_map(
             static fn (FeedbackForm $f): array => $f->toArray(),
-            $this->feedbackForms->all($status, $limit)
+            $this->feedbackForms->all($status, $limit, $page, $search, $rating, $from)
         );
+    }
+
+    public function count(
+        ?string $status = null,
+        string $search = '',
+        int $rating = 0,
+        ?DateTimeImmutable $from = null
+    ): int {
+        return $this->feedbackForms->count($status, $search, $rating, $from);
+    }
+
+    public function averageRating(?DateTimeImmutable $from = null): float
+    {
+        return $this->feedbackForms->averageRating($from);
     }
 
     /**
@@ -163,10 +185,22 @@ final class FeedbackFormService
             return $this->feedbackForms->reject($id, $reviewerId, $notes);
         }
 
-        // STATUS_NEW: clear review data
-        $feedback->setReviewedBy(null);
-        $feedback->setReviewedAt(null);
-        $feedback->setNotes('');
+        if ($status === FeedbackForm::STATUS_FLAGGED) {
+            $feedback->setReviewedBy($reviewerId);
+            $feedback->setReviewedAt(new \DateTimeImmutable());
+            $feedback->setNotes($notes);
+            $feedback->setStatus(FeedbackForm::STATUS_FLAGGED);
+            $feedback->touch();
+            $this->feedbackForms->save($feedback);
+
+            return $feedback;
+        }
+
+        if ($status === FeedbackForm::STATUS_NEW) {
+            $feedback->setReviewedBy(null);
+            $feedback->setReviewedAt(null);
+        }
+        $feedback->setNotes($notes);
         $feedback->setStatus($status);
         $feedback->touch();
         $this->feedbackForms->save($feedback);
@@ -180,9 +214,9 @@ final class FeedbackFormService
     }
 
     /** @return array<string, int> */
-    public function statusCounts(): array
+    public function statusCounts(?DateTimeImmutable $from = null): array
     {
-        return $this->feedbackForms->statusCounts();
+        return $this->feedbackForms->statusCounts($from);
     }
 
     private function intOrNull(mixed $value): ?int

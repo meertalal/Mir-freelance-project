@@ -4,7 +4,9 @@ import {
   Zap,
   Headset,
   Mail,
+  MapPin,
   MessageCircle,
+  Phone,
 } from "lucide-react";
 import { brand } from "../../../data/site.data";
 import { projectTypes } from "../../contact/data/contact-page.data";
@@ -343,5 +345,29 @@ export const letsTalkActions = [
     value: brand.phone,
     href: `https://wa.me/${whatsappNumber}`,
     Icon: MessageCircle,
+  },
+] as const;
+
+/** Contact rows for the Let's Talk left column (image layout). */
+export const letsTalkContactInfo = [
+  {
+    id: "email",
+    label: "Email",
+    value: brand.email,
+    href: `mailto:${brand.email}`,
+    Icon: Mail,
+  },
+  {
+    id: "location",
+    label: "Location",
+    value: brand.location,
+    Icon: MapPin,
+  },
+  {
+    id: "phone",
+    label: "Phone",
+    value: brand.phone,
+    href: `tel:${brand.phone.replace(/[^\d+]/g, "")}`,
+    Icon: Phone,
   },
 ] as const;

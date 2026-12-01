@@ -57,6 +57,10 @@ $assert = static function (bool $condition, string $message): void {
         throw new RuntimeException($message);
     }
 };
+$assert(
+    $em->getClassMetadata(UploadedFile::class)->getColumnName('relativePath') === 'relative_path',
+    'Uploaded file metadata must use the migrated relative_path column.',
+);
 
 $blogRepository = new BlogPostRepository($em);
 $blogService = new BlogPostService($blogRepository);
@@ -211,6 +215,13 @@ $badExtension = $makeImageUpload('payload.php');
 try {
     $uploadService->store($uploadData('payload.php'), $uploadedFiles($badExtension), 'blog_post');
     throw new RuntimeException('A mismatched upload extension must be rejected.');
+} catch (\App\Support\ValidationException) {
+}
+
+$countryFlag = $makeImageUpload('country.png');
+try {
+    $uploadService->store($uploadData('country.png'), $uploadedFiles($countryFlag), 'country_market');
+    throw new RuntimeException('Country market uploads must reject non-WebP images.');
 } catch (\App\Support\ValidationException) {
 }
 

@@ -31,23 +31,23 @@ final class Version20261115190000 extends AbstractMigration
     public function postUp(Schema $schema): void
     {
         $rows = [
-            ['USA', 'Americas', '/image/flags/usa-flag.webp'],
-            ['Canada', 'Americas', '/image/flags/canadian-flag.webp'],
-            ['UK', 'Europe', '/image/flags/uk-flag.webp'],
-            ['Australia', 'Asia-Pacific', '/image/flags/australian-flag.webp'],
-            ['UAE', 'Middle East', '/image/flags/uae-flag.webp'],
-            ['Oman', 'Middle East', '/image/flags/omani-flag.webp'],
-            ['Bahrain', 'Middle East', '/image/flags/bahrain-flag.webp'],
-            ['Switzerland', 'Europe', '/image/flags/switzerland-flag.webp'],
-            ['Turkey', 'Middle East', '/image/flags/turkish-flag.webp'],
-            ['Germany', 'Europe', '/image/flags/german-flag.webp'],
+            ['USA', 'Americas'],
+            ['Canada', 'Americas'],
+            ['UK', 'Europe'],
+            ['Australia', 'Asia-Pacific'],
+            ['UAE', 'Middle East'],
+            ['Oman', 'Middle East'],
+            ['Bahrain', 'Middle East'],
+            ['Switzerland', 'Europe'],
+            ['Turkey', 'Middle East'],
+            ['Germany', 'Europe'],
         ];
         $now = date('Y-m-d H:i:s');
-        foreach ($rows as $index => [$name, $region, $flag]) {
+        foreach ($rows as $index => [$name, $region]) {
             $this->connection->insert('country_markets', [
                 'name' => $name,
                 'region' => $region,
-                'flag_image' => $flag,
+                'flag_image' => '',
                 'sort_order' => ($index + 1) * 10,
                 'show_in_hero' => true,
                 'show_in_coverage' => true,

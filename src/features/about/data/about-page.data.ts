@@ -103,19 +103,6 @@ export const timeline = [
   },
 ];
 
-export const presenceFlags = [
-  { name: "USA", flag: "/image/flags/usa-flag.webp" },
-  { name: "Canada", flag: "/image/flags/canadian-flag.webp" },
-  { name: "UK", flag: "/image/flags/uk-flag.webp" },
-  { name: "Australia", flag: "/image/flags/australian-flag.webp" },
-  { name: "UAE", flag: "/image/flags/uae-flag.webp" },
-  { name: "Oman", flag: "/image/flags/omani-flag.webp" },
-  { name: "Bahrain", flag: "/image/flags/bahrain-flag.webp" },
-  { name: "Switzerland", flag: "/image/flags/switzerland-flag.webp" },
-  { name: "Turkey", flag: "/image/flags/turkish-flag.webp" },
-  { name: "Germany", flag: "/image/flags/german-flag.webp" },
-];
-
 export const aboutTestimonialsCopy = {
   eyebrow: "Client Feedback",
   title: "What Clients Say",
