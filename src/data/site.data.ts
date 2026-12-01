@@ -208,7 +208,6 @@ export const sharedProjects = [
     tags: ["AI", "SaaS", "Web App"],
     category: "saas",
     country: "USA",
-    flag: "/image/flags/usa-flag.webp",
     href: "/portfolio/voice-agent",
   },
   {
@@ -221,7 +220,6 @@ export const sharedProjects = [
     tags: ["Web", "CRM", "Automation"],
     category: "web",
     country: "Canada",
-    flag: "/image/flags/canadian-flag.webp",
     href: "/portfolio/estate-crm",
   },
   {
@@ -234,7 +232,6 @@ export const sharedProjects = [
     tags: ["Mobile", "Payment", "SaaS"],
     category: "mobile",
     country: "Australia",
-    flag: "/image/flags/australian-flag.webp",
     href: "/portfolio/ecommerce-marketplace",
   },
   {
@@ -247,7 +244,6 @@ export const sharedProjects = [
     tags: ["Mobile", "Health", "UX"],
     category: "mobile",
     country: "UK",
-    flag: "/image/flags/uk-flag.webp",
     href: "/portfolio/healthcare-app",
   },
   {
@@ -260,7 +256,6 @@ export const sharedProjects = [
     tags: ["SaaS", "Analytics", "Web"],
     category: "saas",
     country: "UAE",
-    flag: "/image/flags/uae-flag.webp",
     href: "/portfolio/saas-analytics",
   },
   {
@@ -273,7 +268,6 @@ export const sharedProjects = [
     tags: ["Web", "EdTech", "SaaS"],
     category: "web",
     country: "Oman",
-    flag: "/image/flags/omani-flag.webp",
     href: "/portfolio/lms",
   },
 ] as const;

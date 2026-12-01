@@ -7,6 +7,8 @@ import PortfolioProjectCard from "./PortfolioProjectCard";
 import SectionHeading from "../../../components/shared/SectionHeading";
 import Reveal from "../../../components/shared/Reveal";
 import { innerContainerClass } from "../../../components/shared/section.styles";
+import { useCountryMarkets } from "../../countries/useCountryMarkets";
+import { getCountryMarketFlag } from "../../countries/countryMarketImages";
 
 type FilterId = (typeof portfolioFilters)[number]["id"];
 type ProjectCardData = {
@@ -35,32 +37,39 @@ function filterProjects(id: FilterId, projects: ProjectCardData[]) {
 export default function PortfolioGrid() {
   const [active, setActive] = useState<FilterId>("all");
   const { data: caseStudies, remote } = useCaseStudies();
-  const projects: ProjectCardData[] = useMemo(() => remote
-    ? (() => {
-      const cmsStudies = caseStudies.filter((study) => study.managedByCms);
-      const cmsSlugs = new Set(cmsStudies.map((study) => study.slug));
-      const cmsProjects = cmsStudies.map((study) => {
-        const staticProject = sharedProjects.find((project) => project.id === study.slug);
-        const category = getCmsProjectCategory(
-          study.projectType,
-          staticProject?.category,
-        );
-        return {
-          id: study.slug,
-          title: study.title,
-          description: study.excerpt,
-          image: study.coverImage || staticProject?.image || "/image/projects/voice-agent.webp",
-          imageAlt: study.coverImageAlt || staticProject?.imageAlt || study.title,
-          tags: study.services.length ? study.services : staticProject?.tags ?? [],
-          category,
-          flag: "",
-          href: `/portfolio/${study.slug}`,
-        };
-      });
-      const remainingStatic = sharedProjects.filter((project) => !cmsSlugs.has(project.id));
-      return [...cmsProjects, ...remainingStatic];
-    })()
-    : [...sharedProjects], [caseStudies, remote]);
+  const markets = useCountryMarkets();
+  const projects: ProjectCardData[] = useMemo(() => {
+    const baseProjects = remote
+      ? (() => {
+          const cmsStudies = caseStudies.filter((study) => study.managedByCms);
+          const cmsSlugs = new Set(cmsStudies.map((study) => study.slug));
+          const cmsProjects = cmsStudies.map((study) => {
+            const staticProject = sharedProjects.find((project) => project.id === study.slug);
+            const category = getCmsProjectCategory(
+              study.projectType,
+              staticProject?.category,
+            );
+            return {
+              id: study.slug,
+              title: study.title,
+              description: study.excerpt,
+              image: study.coverImage || staticProject?.image || "/image/projects/voice-agent.webp",
+              imageAlt: study.coverImageAlt || staticProject?.imageAlt || study.title,
+              tags: study.services.length ? study.services : staticProject?.tags ?? [],
+              category,
+              country: staticProject?.country,
+              href: `/portfolio/${study.slug}`,
+            };
+          });
+          const remainingStatic = sharedProjects.filter((project) => !cmsSlugs.has(project.id));
+          return [...cmsProjects, ...remainingStatic];
+        })()
+      : [...sharedProjects];
+    return baseProjects.map((project) => ({
+      ...project,
+      flag: getCountryMarketFlag(markets, project.country),
+    }));
+  }, [caseStudies, markets, remote]);
 
   const counts = useMemo(
     () =>

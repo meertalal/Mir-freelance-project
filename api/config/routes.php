@@ -45,7 +45,7 @@ return static function (App $app, ContainerInterface $container): void {
 
     // Image uploads require an admin token; uploaded files are managed through content forms.
     $app->group('/api/uploads', function (RouteCollectorProxy $group): void {
-        $group->post('/{type:(?:service|testimonial|case_study|blog_post|feedback_form|site_asset)}', UploadController::class . ':store');
+        $group->post('/{type:(?:service|testimonial|case_study|blog_post|feedback_form|site_asset|country_market)}', UploadController::class . ':store');
     })->add(AdminAuthMiddleware::class);
 
     // Feedback form (public submission).

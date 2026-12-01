@@ -19,6 +19,7 @@ final class UploadService
     public const UPLOADABLE_BLOGPOST = 'blog_post';
     public const UPLOADABLE_FEEDBACKFORM = 'feedback_form';
     public const UPLOADABLE_SITE_ASSET = 'site_asset';
+    public const UPLOADABLE_COUNTRY_MARKET = 'country_market';
 
     /** @var list<string> */
     public const ALLOWED_MIME_TYPES = [
@@ -96,6 +97,10 @@ final class UploadService
         $this->enforceSizeLimit($uploadedFile);
         $mediaType = $this->detectMimeType($uploadedFile);
         $this->enforceLimits($mediaType, $declaredExtension);
+        if ($uploadableType === self::UPLOADABLE_COUNTRY_MARKET
+            && ($mediaType !== 'image/webp' || $declaredExtension !== 'webp')) {
+            throw new ValidationException(['field' => 'Country flag uploads must be WebP images.']);
+        }
 
         $extension = self::extForMimeType($mediaType);
         $safeName = $this->safeName($filename, $extension);

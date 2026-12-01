@@ -6,7 +6,7 @@ import { trustItems } from "../../data/hero.data";
 import { useCountryMarkets } from "../../../countries/useCountryMarkets";
 
 export default function HeroSection() {
-  const countries = useCountryMarkets().filter((country) => country.show_in_hero);
+  const countries = useCountryMarkets().filter((country) => country.show_in_hero && country.flag_image.trim());
   return (
     <section
       id="home"

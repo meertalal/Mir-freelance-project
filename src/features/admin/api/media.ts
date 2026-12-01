@@ -6,7 +6,8 @@ export type UploadableType =
   | "case_study"
   | "blog_post"
   | "feedback_form"
-  | "site_asset";
+  | "site_asset"
+  | "country_market";
 
 type UploadResponse = {
   data?: { avatar?: string };

@@ -1,9 +1,10 @@
-import { Suspense, useEffect } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowUpRight,
   Activity,
   BookOpenText,
+  ChevronDown,
   FileSearch,
   HelpCircle,
   FolderKanban,
@@ -13,6 +14,7 @@ import {
   Layers,
   LogOut,
   Quote,
+  Search,
   Settings2,
   MessageSquareQuote,
   UserRound,
@@ -46,6 +48,11 @@ function AdminFallback() {
 export default function AdminLayout() {
   const { admin, signOut } = useAdminAuth();
   const location = useLocation();
+  const navigate = useNavigate();
+  const searchRef = useRef<HTMLInputElement>(null);
+  const [search, setSearch] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const activeItem = [...navItems].reverse().find((item) =>
     item.end ? location.pathname === item.to : location.pathname.startsWith(item.to),
   ) ?? navItems[0];
@@ -65,6 +72,26 @@ export default function AdminLayout() {
       document.querySelectorAll('meta[data-admin-robots="true"]').forEach((element) => element.remove());
     };
   }, []);
+
+  useEffect(() => {
+    const handleShortcut = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setSearchOpen(true);
+        window.requestAnimationFrame(() => searchRef.current?.focus());
+      }
+      if (event.key === "Escape") {
+        setSearchOpen(false);
+        setProfileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleShortcut);
+    return () => window.removeEventListener("keydown", handleShortcut);
+  }, []);
+
+  const searchResults = navItems.filter((item) =>
+    item.label.toLowerCase().includes(search.trim().toLowerCase()),
+  ).slice(0, 5);
 
   return (
     <div className="min-h-screen bg-[#F3F7FC] text-[#17375E]">
@@ -119,23 +146,70 @@ export default function AdminLayout() {
       <div className="min-h-screen lg:pl-[264px]">
         <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/95 shadow-[0_4px_20px_rgba(11,45,82,0.035)] backdrop-blur-xl">
           <div className="flex min-h-[72px] items-center justify-between gap-4 px-4 sm:px-6 xl:px-10">
-            <div className="min-w-0">
+            <div className="min-w-0 shrink-0">
               <Link to="/admin" className="font-montserrat text-xs font-semibold text-slate-400 transition hover:text-[#2B7CFF] lg:hidden">MIR TALAL</Link>
               <h1 className="truncate font-montserrat text-base font-bold text-[#102B4E] sm:text-lg">{activeItem.label}</h1>
             </div>
+            <div className="relative hidden min-w-0 max-w-[390px] flex-1 md:block">
+              <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true"/>
+              <input
+                ref={searchRef}
+                value={search}
+                onFocus={() => setSearchOpen(true)}
+                onChange={(event) => setSearch(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") setSearchOpen(false);
+                  if (event.key === "Enter" && searchResults[0]) {
+                    navigate(searchResults[0].to);
+                    setSearchOpen(false);
+                  }
+                }}
+                aria-label="Search admin pages"
+                aria-expanded={searchOpen}
+                placeholder="Search anything…"
+                className="h-10 w-full rounded-xl border border-slate-200 bg-[#F8FAFD] pl-10 pr-16 text-sm text-[#17375E] outline-none transition placeholder:text-slate-400 focus:border-[#2B7CFF] focus:bg-white focus:ring-4 focus:ring-[#2B7CFF]/10"
+              />
+              <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-400">Ctrl K</span>
+              {searchOpen && (
+                <>
+                  <button type="button" aria-label="Close admin search" className="fixed inset-0 z-10 cursor-default" onClick={() => setSearchOpen(false)}/>
+                  <div className="absolute left-0 right-0 top-full z-20 mt-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
+                    <p className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Admin pages</p>
+                    {searchResults.length ? searchResults.map((item) => {
+                      const Icon = item.icon;
+                      return <NavLink key={item.to} to={item.to} onClick={() => { setSearchOpen(false); setSearch(""); }} className="flex items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-[#F3F7FC] hover:text-[#315BFF]"><Icon size={16}/>{item.label}</NavLink>;
+                    }) : <p className="px-2.5 py-4 text-sm text-slate-400">No matching admin pages.</p>}
+                    <p className="border-t border-slate-100 px-2.5 pt-2 text-[10px] text-slate-400">Press Ctrl+K to search</p>
+                  </div>
+                </>
+              )}
+            </div>
             <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-              <div className="hidden items-center gap-2.5 border-r border-slate-200 pr-4 sm:flex">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#EAF2FF] font-montserrat text-xs font-bold text-[#0B5BC4]">
-                  {(admin?.name ?? admin?.email ?? "A").slice(0, 1).toUpperCase()}
-                </span>
-                <span className="max-w-[190px] truncate font-inter text-xs font-semibold text-[#244563]">{admin?.name ?? admin?.email}</span>
-              </div>
               <Link to="/" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 px-3 font-inter text-xs font-semibold text-[#244563] transition hover:border-[#B8D3F6] hover:bg-[#F3F8FF] sm:px-3.5 sm:text-sm">
                 <span className="hidden sm:inline">View site</span><ArrowUpRight size={16} aria-hidden="true" />
               </Link>
-              <button type="button" onClick={signOut} aria-label="Sign out" className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 sm:w-auto sm:px-3.5">
-                <LogOut size={16} aria-hidden="true" /><span className="ml-2 hidden font-inter text-sm font-semibold sm:inline">Sign out</span>
-              </button>
+                <div className="relative">
+                  <button type="button" onClick={() => setProfileOpen((open) => !open)} aria-expanded={profileOpen} aria-label="Open profile menu" className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-1.5 text-left transition hover:bg-slate-50 sm:gap-2.5 sm:px-2">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#EAF2FF] font-montserrat text-xs font-bold text-[#0B5BC4]">
+                      {(admin?.name ?? admin?.email ?? "A").slice(0, 1).toUpperCase()}
+                    </span>
+                    <span className="hidden max-w-[150px] truncate font-inter text-xs font-semibold text-[#244563] sm:block">{admin?.name ?? admin?.email}</span>
+                    <ChevronDown size={14} className="mr-1 text-slate-400" aria-hidden="true"/>
+                  </button>
+                  {profileOpen && (
+                    <>
+                      <button type="button" aria-label="Close profile menu" className="fixed inset-0 z-10 cursor-default" onClick={() => setProfileOpen(false)}/>
+                      <div className="absolute right-0 top-full z-20 mt-2 w-60 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
+                        <div className="border-b border-slate-100 px-3 py-2.5">
+                          <p className="truncate text-sm font-bold text-[#17375E]">{admin?.name ?? "Administrator"}</p>
+                          <p className="mt-0.5 truncate text-xs text-slate-400">{admin?.email}</p>
+                        </div>
+                        <Link to="/admin/account" onClick={() => setProfileOpen(false)} className="mt-1 flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50"><UserRound size={15}/>Account settings</Link>
+                        <button type="button" onClick={signOut} className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-rose-600 hover:bg-rose-50"><LogOut size={15}/>Sign out</button>
+                      </div>
+                    </>
+                  )}
+                </div>
             </div>
           </div>
           <nav aria-label="Admin navigation" className="flex gap-1 overflow-x-auto border-t border-slate-100 px-3 py-2 lg:hidden">

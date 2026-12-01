@@ -1,3 +1,5 @@
+import Reveal from "../components/shared/Reveal";
+import "../features/home/styles/homepage-motion.css";
 import Hero from "../features/home/components/home/hero";
 import Service from "../features/home/components/service/ServicesSection";
 import Works from "../features/home/components/Works/FeaturedWork";
@@ -10,16 +12,32 @@ import LetsTalkSection from "../features/home/components/lets-talk/LetsTalkSecti
 
 export default function HomePage() {
   return (
-    <>
-      <Hero />
+    <div className="homepage-motion">
+      <Reveal className="homepage-motion-section">
+        <Hero />
+      </Reveal>
       <Service />
-      <Works />
-      <HomeTestimonialsSection />
-      <TechToolsSection />
-      <WorkingProcessSection />
-      <WhyWithUs />
-      <HomeFaqSection />
-      <LetsTalkSection />
-    </>
+      <Reveal className="homepage-motion-section">
+        <Works />
+      </Reveal>
+      <Reveal className="homepage-motion-section">
+        <HomeTestimonialsSection />
+      </Reveal>
+      <Reveal className="homepage-motion-section">
+        <TechToolsSection />
+      </Reveal>
+      <Reveal className="homepage-motion-section">
+        <WorkingProcessSection />
+      </Reveal>
+      <Reveal className="homepage-motion-section">
+        <WhyWithUs />
+      </Reveal>
+      <Reveal className="homepage-motion-section">
+        <HomeFaqSection />
+      </Reveal>
+      <Reveal className="homepage-motion-section">
+        <LetsTalkSection />
+      </Reveal>
+    </div>
   );
 }

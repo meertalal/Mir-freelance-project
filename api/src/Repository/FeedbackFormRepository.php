@@ -7,6 +7,7 @@ namespace App\Repository;
 use App\Entity\FeedbackForm;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
 
 final class FeedbackFormRepository
 {
@@ -18,19 +19,53 @@ final class FeedbackFormRepository
     }
 
     /** @return list<FeedbackForm> */
-    public function all(?string $status = null, int $limit = 100): array
+    public function all(
+        ?string $status = null,
+        int $limit = 20,
+        int $page = 1,
+        string $search = '',
+        int $rating = 0,
+        ?DateTimeImmutable $from = null
+    ): array
     {
         $qb = $this->em->createQueryBuilder()
             ->select('f')
             ->from(FeedbackForm::class, 'f')
             ->addOrderBy('f.createdAt', 'DESC')
-            ->setMaxResults($limit);
+            ->setMaxResults($limit)
+            ->setFirstResult(($page - 1) * $limit);
 
-        if ($status !== null) {
-            $qb->andWhere('f.status = :status')->setParameter('status', $status);
-        }
+        $this->applyFilters($qb, $status, $search, $rating, $from);
 
         return $qb->getQuery()->getResult();
+    }
+
+    public function count(
+        ?string $status = null,
+        string $search = '',
+        int $rating = 0,
+        ?DateTimeImmutable $from = null
+    ): int {
+        $qb = $this->em->createQueryBuilder()
+            ->select('COUNT(f.id)')
+            ->from(FeedbackForm::class, 'f');
+
+        $this->applyFilters($qb, $status, $search, $rating, $from);
+
+        return (int) $qb->getQuery()->getSingleScalarResult();
+    }
+
+    public function averageRating(?DateTimeImmutable $from = null): float
+    {
+        $qb = $this->em->createQueryBuilder()
+            ->select('AVG(f.rating)')
+            ->from(FeedbackForm::class, 'f');
+
+        if ($from !== null) {
+            $qb->andWhere('f.createdAt >= :from')->setParameter('from', $from);
+        }
+
+        return (float) ($qb->getQuery()->getSingleScalarResult() ?? 0);
     }
 
     /** @return list<FeedbackForm> */
@@ -56,14 +91,18 @@ final class FeedbackFormRepository
     }
 
     /** @return array<string, int> */
-    public function statusCounts(): array
+    public function statusCounts(?DateTimeImmutable $from = null): array
     {
-        $rows = $this->em->createQueryBuilder()
+        $qb = $this->em->createQueryBuilder()
             ->select('f.status AS status', 'COUNT(f.id) AS total')
             ->from(FeedbackForm::class, 'f')
-            ->groupBy('f.status')
-            ->getQuery()
-            ->getArrayResult();
+            ->groupBy('f.status');
+
+        if ($from !== null) {
+            $qb->andWhere('f.createdAt >= :from')->setParameter('from', $from);
+        }
+
+        $rows = $qb->getQuery()->getArrayResult();
 
         $counts = array_fill_keys(FeedbackForm::STATUSES, 0);
 
@@ -72,6 +111,32 @@ final class FeedbackFormRepository
         }
 
         return $counts;
+    }
+
+    private function applyFilters(
+        QueryBuilder $qb,
+        ?string $status,
+        string $search,
+        int $rating,
+        ?DateTimeImmutable $from
+    ): void {
+        if ($status !== null) {
+            $qb->andWhere('f.status = :status')->setParameter('status', $status);
+        }
+
+        if ($search !== '') {
+            $qb->andWhere(
+                '(LOWER(f.author) LIKE :search OR LOWER(f.email) LIKE :search OR LOWER(f.message) LIKE :search)'
+            )->setParameter('search', '%' . mb_strtolower($search) . '%');
+        }
+
+        if ($rating > 0) {
+            $qb->andWhere('f.rating = :rating')->setParameter('rating', $rating);
+        }
+
+        if ($from !== null) {
+            $qb->andWhere('f.createdAt >= :from')->setParameter('from', $from);
+        }
     }
 
     public function nextSortOrder(): int

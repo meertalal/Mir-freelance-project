@@ -17,7 +17,7 @@ export const projects: Project[] = [
     image: "/image/projects/voice-agent.webp",
     imageAlt: "AI voice agent dashboard with audio controls",
     tags: ["AI", "SaaS", "Web App"],
-    flag: "/image/flags/bahrain-flag.webp",
+    country: "Bahrain",
     href: "/portfolio/voice-agent",
   },
   {
@@ -28,7 +28,7 @@ export const projects: Project[] = [
     image: "/image/projects/estate-crm.webp",
     imageAlt: "Real estate CRM dashboard with property listings",
     tags: ["Web", "CRM", "Automation"],
-    flag: "/image/flags/canadian-flag.webp",
+    country: "Canada",
     href: "/portfolio/estate-crm",
   },
   {
@@ -39,7 +39,7 @@ export const projects: Project[] = [
     image: "/image/projects/ecommerce-marketplace.webp",
     imageAlt: "E-commerce marketplace displayed on a laptop",
     tags: ["Mobile", "Payment", "SaaS"],
-    flag: "/image/flags/australian-flag.webp",
+    country: "Australia",
     href: "/portfolio/ecommerce-marketplace",
   },
 ];

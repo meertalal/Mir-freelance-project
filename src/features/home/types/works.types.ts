@@ -5,6 +5,6 @@ export interface Project {
   image: string;
   imageAlt: string;
   tags: string[];
-  flag: string;
+  country?: string;
   href: string;
 }

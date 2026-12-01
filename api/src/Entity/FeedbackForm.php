@@ -18,11 +18,13 @@ class FeedbackForm
     public const string STATUS_REVIEWED = 'reviewed';
     public const string STATUS_APPROVED = 'approved';
     public const string STATUS_REJECTED = 'rejected';
+    public const string STATUS_FLAGGED = 'flagged';
     public const array STATUSES = [
         self::STATUS_NEW,
         self::STATUS_REVIEWED,
         self::STATUS_APPROVED,
         self::STATUS_REJECTED,
+        self::STATUS_FLAGGED,
     ];
 
     #[ORM\Id]

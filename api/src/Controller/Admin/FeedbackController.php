@@ -6,6 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Service\FeedbackFormService;
 use App\Entity\Admin;
+use DateTimeImmutable;
 use App\Support\Json;
 use App\Support\ValidationException;
 use Psr\Http\Message\ResponseInterface;
@@ -19,12 +20,31 @@ final class FeedbackController
     {
         $params = $request->getQueryParams();
         $status = isset($params['status']) && $params['status'] !== '' ? (string) $params['status'] : null;
-        $limit = isset($params['limit']) ? (int) $params['limit'] : 100;
+        $limit = min(100, max(1, (int) ($params['limit'] ?? 20)));
+        $page = max(1, (int) ($params['page'] ?? 1));
+        $search = isset($params['search']) ? trim((string) $params['search']) : '';
+        $rating = isset($params['rating']) ? (int) $params['rating'] : 0;
+        if ($rating < 0 || $rating > 5) {
+            throw new ValidationException(['rating' => 'Rating must be between 1 and 5.']);
+        }
+        $from = null;
+        if (isset($params['from']) && $params['from'] !== '') {
+            $fromValue = (string) $params['from'];
+            $parsedFrom = DateTimeImmutable::createFromFormat('!Y-m-d', $fromValue);
+            if ($parsedFrom === false || $parsedFrom->format('Y-m-d') !== $fromValue) {
+                throw new ValidationException(['from' => 'Date must use the YYYY-MM-DD format.']);
+            }
+            $from = $parsedFrom;
+        }
 
         return Json::write($response, [
-            'data' => $this->feedbackForms->list($status, $limit),
+            'data' => $this->feedbackForms->list($status, $limit, $page, $search, $rating, $from),
             'meta' => [
-                'status_counts' => $this->feedbackForms->statusCounts(),
+                'total' => $this->feedbackForms->count($status, $search, $rating, $from),
+                'page' => $page,
+                'per_page' => $limit,
+                'average_rating' => round($this->feedbackForms->averageRating($from), 1),
+                'status_counts' => $this->feedbackForms->statusCounts($from),
             ],
         ]);
     }
@@ -44,7 +64,14 @@ final class FeedbackController
             throw new ValidationException(['status' => 'A status value is required.']);
         }
 
-        $notes = isset($body['notes']) ? (string) $body['notes'] : '';
+        $notes = isset($body['notes']) ? trim((string) $body['notes']) : '';
+        $reason = isset($body['reason']) ? trim((string) $body['reason']) : '';
+        if ($reason !== '') {
+            // Replace any previous leading "Reason: ..." line instead of stacking duplicates on re-moderation.
+            $notesWithoutReason = preg_replace('/\AReason:\s*[^\r\n]*(?:\r?\n){0,2}/u', '', $notes) ?? $notes;
+            $notesWithoutReason = ltrim($notesWithoutReason);
+            $notes = 'Reason: ' . $reason . ($notesWithoutReason !== '' ? "\n\n" . $notesWithoutReason : '');
+        }
         $admin = $request->getAttribute('admin');
         $reviewerId = $admin instanceof Admin ? (int) $admin->getId() : 0;
 
