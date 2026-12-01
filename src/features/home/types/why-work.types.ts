@@ -13,4 +13,6 @@ export interface WorkFeature {
 
 export interface FeatureItemProps {
   feature: WorkFeature;
+  index: number;
+  stemClassName: string;
 }

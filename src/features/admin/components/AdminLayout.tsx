@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import AutoRevealRoot from "../../../components/shared/AutoRevealRoot";
 import {
   ArrowUpRight,
   Activity,
@@ -221,7 +222,11 @@ export default function AdminLayout() {
         </header>
 
         <main className="mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-6 sm:py-8 xl:px-10">
-          <Suspense fallback={<AdminFallback />}><Outlet /></Suspense>
+          <Suspense fallback={<AdminFallback />}>
+            <AutoRevealRoot mode="admin">
+              <Outlet />
+            </AutoRevealRoot>
+          </Suspense>
         </main>
       </div>
     </div>

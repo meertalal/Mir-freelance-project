@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type TouchEvent } from "react";
-import { ArrowRight, Code2, Layers, Palette, Rocket, Smartphone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { projects } from "../../data/works.data";
 import { innerContainerClass, innerSectionClass } from "../../../../components/shared/section.styles";
 import SectionHeader from "../../../../components/shared/SectionHeader";
 import Reveal from "../../../../components/shared/Reveal";
-import type { ReactNode } from "react";
 import type { Project } from "../../types/works.types";
 
 const CASE_EYEBROW = "Our Selected Creations";
@@ -21,22 +20,6 @@ const COUNTRY_FLAGS: Record<string, string> = {
   UK: "🇬🇧",
   UAE: "🇦🇪",
   Oman: "🇴🇲",
-};
-
-type IconComponent = (props: { size?: number; strokeWidth?: number; className?: string }) => ReactNode;
-
-const TOOL_ICONS: Record<string, { icon: IconComponent; color: string }> = {
-  React: { icon: Code2, color: "#61DAFB" },
-  "Next.js": { icon: Layers, color: "#000000" },
-  Figma: { icon: Palette, color: "#F24E1E" },
-  "Node.js": { icon: Rocket, color: "#339933" },
-  Flutter: { icon: Smartphone, color: "#02569B" },
-};
-
-const PROJECT_META: Record<string, { duration: string; team: string; tools: string[] }> = {
-  "voice-agent": { duration: "4-6 weeks", team: "3 members", tools: ["React", "Node.js", "Figma"] },
-  "estate-crm": { duration: "6-8 weeks", team: "4 members", tools: ["Next.js", "Figma", "Node.js"] },
-  "ecommerce-marketplace": { duration: "8-10 weeks", team: "5 members", tools: ["React", "Flutter", "Node.js"] },
 };
 
 export default function FeaturedWork() {
@@ -69,7 +52,6 @@ export default function FeaturedWork() {
   };
 
   const activeProject = slides[activeIndex];
-  const otherProjects = slides.filter((_, i) => i !== activeIndex);
 
   return (
     <section
@@ -142,55 +124,6 @@ export default function FeaturedWork() {
             ))}
           </div>
         </Reveal>
-
-        {/* Related Projects */}
-        {otherProjects.length > 0 && (
-          <Reveal delay={200}>
-            <div className="mt-16 lg:mt-20">
-              <div className="flex items-center justify-between mb-8 lg:mb-12">
-                <h3 className="text-[16px] font-inter font-bold text-[#10234B] lg:text-[18px]">
-                  Related Projects
-                </h3>
-                <Link
-                  to="/portfolio"
-                  className="inline-flex items-center gap-2 text-[#1670F5] font-inter text-xs font-medium underline underline-offset-2 hover:opacity-80 transition sm:text-sm"
-                >
-                  View all projects
-                  <ArrowRight size={12} className="text-[#1670F5]" aria-hidden="true" />
-                </Link>
-              </div>
-
-              <div className="flex gap-4 lg:gap-6 overflow-x-auto scrollbar-hide pb-4 lg:pb-8 snap-x snap-mandatory">
-                {otherProjects.map((project) => (
-                  <Link
-                    key={project.id}
-                    to={project.href}
-                    className="flex-shrink-0 w-[200px] h-[260px] rounded-[2rem] bg-[#f2f2f2] overflow-hidden shadow-[0_16px_32px_-8px_rgba(15,48,91,0.10)] transition-all duration-300 hover:shadow-[0_24px_48px_-12px_rgba(15,48,91,0.14)] snap-center group"
-                  >
-                    <div className="relative h-[150px] w-full overflow-hidden bg-[#092F58]">
-                      <img
-                        src={project.image}
-                        alt={project.imageAlt}
-                        className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="p-4 lg:p-5">
-                      <span className="text-[10px] font-inter font-medium uppercase tracking-wider text-[#526580] lg:text-xs">
-                        {COUNTRY_FLAGS[project.country ?? ""] ?? ""} {project.country}
-                      </span>
-                      <h3 className="mt-2 text-[14px] font-inter font-bold text-[#10234B] leading-tight lg:text-[16px]">
-                        {project.title}
-                      </h3>
-                      <p className="mt-1.5 text-[9px] font-inter text-[#526580] leading-relaxed line-clamp-2 lg:text-[10px]">
-                        {project.description}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        )}
       </div>
     </section>
   );
@@ -210,7 +143,6 @@ function CaseStudyCard({
   if (total <= 1 && !isActive) return null;
 
   const flag = COUNTRY_FLAGS[project.country ?? ""] ?? "";
-  const meta = PROJECT_META[project.id];
 
   return (
     <Link
@@ -257,50 +189,6 @@ function CaseStudyCard({
             {project.description}
           </p>
 
-          {/* Project meta: duration + team */}
-          {meta && (
-            <div className="flex gap-6 lg:gap-8 mb-8 lg:mb-10">
-              <div className="flex items-center gap-2">
-                <div className="h-5 w-5 rounded-full bg-[#e2e8f0] flex items-center justify-center">
-                  <Clock className="h-3 w-3 text-[#526580]" />
-                </div>
-                <span className="text-[11px] font-inter font-medium text-[#10234B] lg:text-base">
-                  {meta.duration}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="h-5 w-5 rounded-full bg-[#e2e8f0] flex items-center justify-center">
-                  <Users2 className="h-3 w-3 text-[#526580]" />
-                </div>
-                <span className="text-[11px] font-inter font-medium text-[#10234B] lg:text-base">
-                  {meta.team}
-                </span>
-              </div>
-            </div>
-          )}
-
-          {/* Tech stack */}
-          <div className="flex flex-wrap gap-2 mb-8 lg:mb-10">
-            {(meta?.tools ?? project.tags).map((tag) => {
-              const tool = TOOL_ICONS[tag];
-              return (
-                <span
-                  key={tag}
-                  className="inline-flex items-center gap-2 rounded-full border px-3 py-1 font-inter text-[10px] font-medium text-[#10234B] transition bg-white lg:text-xs lg:px-3.5 lg:py-1.5"
-                >
-                  {tool ? (
-                    <>
-                      <tool.icon size={11} strokeWidth={1.6} className={`text-[${tool.color}]`} />
-                      {tag}
-                    </>
-                  ) : (
-                    tag
-                  )}
-                </span>
-              );
-            })}
-          </div>
-
           <a
             href={project.href}
             className="inline-flex items-center gap-2 text-[#10234B] font-inter text-[11px] font-medium underline underline-offset-2 hover:opacity-80 transition lg:text-base"
@@ -314,47 +202,5 @@ function CaseStudyCard({
         </div>
       </div>
     </Link>
-  );
-}
-
-function Clock({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <circle cx="12" cy="12" r="10" />
-      <polyline points="12 6 12 12 16 14" />
-    </svg>
-  );
-}
-
-function Users2({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
-      <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-    </svg>
   );
 }
