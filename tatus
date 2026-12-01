@@ -1,0 +1,91 @@
+ api/config/routes.php                              |   2 [32m+[m[31m-[m
+ api/migrations/Version20261115190000.php           |  24 [32m+[m[31m-[m
+ api/migrations/Version20261128120000.php           |  67 [32m+++[m
+ api/migrations/Version20261129100000.php           | 109 [32m++++[m
+ api/migrations/Version20261129120000.php           |  26 [32m+[m
+ api/src/Controller/Admin/AdminToolsController.php  |  50 [32m+[m[31m-[m
+ api/src/Controller/Admin/FeedbackController.php    |  35 [32m+[m[31m-[m
+ api/src/Entity/FeedbackForm.php                    |   2 [32m+[m
+ api/src/Repository/FeedbackFormRepository.php      |  85 [32m++[m[31m-[m
+ api/src/Service/FeedbackFormService.php            |  50 [32m+[m[31m-[m
+ api/src/Service/UploadService.php                  |   5 [32m+[m
+ api/src/Support/EntityManagerFactory.php           |   6 [32m+[m[31m-[m
+ api/tests/PublicContentTest.php                    |  11 [32m+[m
+ cls                                                |  50 [32m++[m
+ docs/infinityfree-country-market-calling-code.sql  |  85 [32m+++[m
+ docs/infinityfree-country-market-dashboard.sql     |  39 [32m++[m
+ docs/infinityfree-country-market-flag-upload.sql   |   5 [32m+[m
+ docs/infinityfree-schema.sql                       |   2 [32m+[m[31m-[m
+ .../global-purple-map-callouts.webp                | Bin [31m49536[m -> [32m70470[m bytes
+ public/image/flags-map/american-map.webp           | Bin [31m163786[m -> [32m0[m bytes
+ public/image/flags-map/australian-map.webp         | Bin [31m126704[m -> [32m0[m bytes
+ public/image/flags-map/bahrain-map.webp            | Bin [31m148364[m -> [32m0[m bytes
+ public/image/flags-map/canadian-map.webp           | Bin [31m218376[m -> [32m0[m bytes
+ public/image/flags-map/german-map.webp             | Bin [31m122182[m -> [32m0[m bytes
+ public/image/flags-map/oman-map.webp               | Bin [31m106304[m -> [32m0[m bytes
+ public/image/flags-map/swiss-map.webp              | Bin [31m125128[m -> [32m0[m bytes
+ public/image/flags-map/turkish-map.webp            | Bin [31m148976[m -> [32m0[m bytes
+ public/image/flags-map/uae-map.webp                | Bin [31m125990[m -> [32m0[m bytes
+ public/image/flags-map/uk-map.webp                 | Bin [31m199078[m -> [32m0[m bytes
+ public/image/flags/australian-flag.webp            | Bin [31m10940[m -> [32m0[m bytes
+ public/image/flags/bahrain-flag.webp               | Bin [31m7118[m -> [32m0[m bytes
+ public/image/flags/canadian-flag.webp              | Bin [31m7234[m -> [32m0[m bytes
+ public/image/flags/german-flag.webp                | Bin [31m6514[m -> [32m0[m bytes
+ public/image/flags/omani-flag.webp                 | Bin [31m7208[m -> [32m0[m bytes
+ public/image/flags/switzerland-flag.webp           | Bin [31m6018[m -> [32m0[m bytes
+ public/image/flags/turkish-flag.webp               | Bin [31m7110[m -> [32m0[m bytes
+ public/image/flags/uae-flag.webp                   | Bin [31m7420[m -> [32m0[m bytes
+ public/image/flags/uk-flag.webp                    | Bin [31m8278[m -> [32m0[m bytes
+ public/image/flags/usa-flag.webp                   | Bin [31m9448[m -> [32m0[m bytes
+ src/components/analytics/Analytics.tsx             |  44 [31m--[m
+ src/components/layout/footer/CountryMapBadge.tsx   |  20 [32m+[m[31m-[m
+ src/components/shared/CtaBanner.tsx                |   6 [32m+[m[31m-[m
+ src/data/site.data.ts                              |   6 [31m-[m
+ src/features/about/components/GlobalPresence.tsx   |  13 [32m+[m[31m-[m
+ src/features/about/data/about-page.data.ts         |  13 [31m-[m
+ src/features/admin/api/countries.ts                |  29 [32m+[m[31m-[m
+ src/features/admin/api/feedback.test.ts            | 115 [32m++++[m
+ src/features/admin/api/feedback.ts                 | 106 [32m+++[m[31m-[m
+ src/features/admin/api/media.ts                    |   3 [32m+[m[31m-[m
+ src/features/admin/components/AdminLayout.tsx      |  98 [32m+++[m[31m-[m
+ .../admin/components/CountryMarketModal.tsx        | 387 [32m+++++++++++++[m
+ .../admin/components/CountryMarketTable.tsx        | 296 [32m++++++++++[m
+ .../admin/components/CountryMarketWorldMap.tsx     |  85 [32m+++[m
+ src/features/admin/components/ImageUploadField.tsx |  22 [32m+[m[31m-[m
+ .../components/feedback/FeedbackDetailModal.tsx    | 291 [32m++++++++++[m
+ .../components/feedback/FeedbackFiltersBar.tsx     | 119 [32m++++[m
+ .../components/feedback/FeedbackRowActionsMenu.tsx | 148 [32m+++++[m
+ .../admin/components/feedback/FeedbackStatsRow.tsx |  98 [32m++++[m
+ .../admin/components/feedback/FeedbackTable.tsx    | 292 [32m++++++++++[m
+ .../components/feedback/FeedbackUiPrimitives.tsx   | 127 [32m+++++[m
+ .../components/feedback/feedback.utils.test.tsx    | 101 [32m++++[m
+ .../admin/components/feedback/feedback.utils.ts    |  89 [32m+++[m
+ src/features/admin/pages/AdminCountriesPage.tsx    | 459 [32m++++++++++++++[m[31m--[m
+ src/features/admin/pages/AdminFeedbackPage.tsx     | 609 [32m+++++++++++++++++++[m[31m--[m
+ .../admin/utils/countryMarketExchangeRates.test.ts |  31 [32m++[m
+ .../admin/utils/countryMarketExchangeRates.ts      |  79 [32m+++[m
+ src/features/contact/components/OfficesSection.tsx |  10 [32m+[m[31m-[m
+ src/features/contact/data/contact-page.data.ts     |  36 [31m--[m
+ src/features/countries/countryMarketImages.ts      |  22 [32m+[m
+ src/features/countries/marketRegions.test.ts       |  57 [32m++[m
+ src/features/countries/marketRegions.ts            |  82 [32m+++[m
+ src/features/countries/useCountryMarkets.ts        |  13 [32m+[m[31m-[m
+ .../home/components/Works/FeaturedWork.tsx         | 463 [32m++++++[m[31m----------[m
+ src/features/home/components/home/hero.tsx         |   2 [32m+[m[31m-[m
+ .../home/components/shared/HomeDesktopCanvas.tsx   |  39 [32m++[m
+ .../components/tech-tools/TechToolsSection.tsx     | 265 [32m++++++[m[31m---[m
+ .../home/components/tech-tools/tech-tools.css      |  86 [32m+++[m
+ src/features/home/data/hero.data.ts                |  50 [31m--[m
+ src/features/home/data/works.data.ts               |   6 [32m+[m[31m-[m
+ src/features/home/styles/homepage-motion.css       |  20 [32m+[m
+ src/features/home/types/hero.types.ts              |   5 [31m-[m
+ src/features/home/types/services.types.ts          |   3 [32m+[m[31m-[m
+ src/features/home/types/works.types.ts             |   2 [32m+[m[31m-[m
+ .../portfolio/components/PortfolioGrid.tsx         |  61 [32m++[m[31m-[m
+ .../portfolio/components/PortfolioProjectCard.tsx  |  10 [32m+[m[31m-[m
+ src/lib/cookieConsent.ts                           |  49 [31m--[m
+ src/pages/HomePage.tsx                             |  38 [32m+[m[31m-[m
+ src/utils/resolveImageUrl.ts                       |   8 [32m+[m[31m-[m
+ tmp/tagbalance.js                                  |  16 [32m+[m
+ vite.config.ts                                     |   4 [32m+[m
+ 90 files changed, 4895 insertions(+), 791 deletions(-)

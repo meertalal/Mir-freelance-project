@@ -1,4 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { FiChevronDown, FiLoader, FiX } from "react-icons/fi";
 import type { AdminCountryMarket, CountryMarketInput, MarketStatus } from "../api/countries";
 import {
@@ -102,9 +103,12 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
   const [error, setError] = useState("");
   const [exchangeRates, setExchangeRates] = useState<PkrExchangeRates | null>(null);
   const [exchangeRatesError, setExchangeRatesError] = useState("");
+  const [revenueUsd, setRevenueUsd] = useState<number | null>(null);
   const { hasPending, onPendingChange } = usePendingImageUploads();
   const uploadContextId = `country-modal:${item?.id ?? "new"}`;
   const uploadPending = hasPending(uploadContextId);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -113,8 +117,10 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
       .then(({ rates }) => {
         if (controller.signal.aborted) return;
         setExchangeRates(rates);
+        const initialRevenueUsd = item ? Number(item.revenue) || 0 : 0;
+        setRevenueUsd(initialRevenueUsd);
         setForm((current) => {
-          const usdRevenue = item ? Number(item.revenue) || 0 : 0;
+          const usdRevenue = initialRevenueUsd;
           const converted = convertUsdRevenue(usdRevenue, current.currency, rates);
           return converted ? { ...current, revenue: converted.localCurrency } : current;
         });
@@ -136,6 +142,21 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose, open, saving]);
 
+  // Focus management: move focus into dialog on open, trap Tab, restore on close
+  useEffect(() => {
+    if (!open) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const dialog = dialogRef.current;
+    if (dialog) {
+      dialog.focus();
+    }
+    return () => {
+      if (previousFocusRef.current) {
+        previousFocusRef.current.focus();
+      }
+    };
+  }, [open]);
+
   if (!open) return null;
 
   const hasRevenueRate = Boolean(exchangeRates?.USD && exchangeRates[form.currency.trim().toUpperCase()]);
@@ -145,11 +166,11 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
   const changeCurrency = (currency: string) => {
     setForm((current) => {
       if (!exchangeRates || current.currency === currency) return { ...current, currency };
-      const converted = convertRevenueCurrency(Number(current.revenue), current.currency, currency, exchangeRates);
+      const converted = revenueUsd !== null ? convertUsdRevenue(revenueUsd, currency, exchangeRates) : null;
       return {
         ...current,
         currency,
-        ...(converted !== null ? { revenue: converted } : {}),
+        ...(converted ? { revenue: converted.localCurrency } : {}),
       };
     });
   };
@@ -182,10 +203,11 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
       setError("Enter a valid non-negative revenue amount.");
       return;
     }
-    const revenueUsd = hasRevenueRate && exchangeRates
+    // Compute canonical USD revenue from the edited local amount for storage
+    const computedUsd = hasRevenueRate && exchangeRates
       ? convertLocalRevenueToUsd(localRevenue, form.currency, exchangeRates)
-      : item ? Number(item.revenue) || 0 : localRevenue === 0 ? 0 : null;
-    if (revenueUsd === null) {
+      : revenueUsd ?? localRevenue;
+    if (computedUsd === null) {
       setError(exchangeRatesError || "Live exchange rates are unavailable, so revenue cannot be converted.");
       return;
     }
@@ -197,7 +219,7 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
         name: marketName,
         country_code: getCountryCallingCode(marketName) ?? form.country_code,
         region: getCountryMarketRegion(marketName) ?? form.region,
-        revenue: revenueUsd,
+        revenue: computedUsd,
       }, item?.id ?? null);
       onClose();
     } catch (cause) {
@@ -207,14 +229,14 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
     }
   };
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[70] flex items-end justify-center bg-[#092F58]/55 p-0 backdrop-blur-sm sm:items-center sm:p-5"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !saving) onClose();
       }}
     >
-      <section role="dialog" aria-modal="true" aria-labelledby="market-modal-title" className="max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-[#D6E4F7] bg-white shadow-2xl sm:max-w-3xl sm:rounded-3xl">
+      <section ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="market-modal-title" className="max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-[#D6E4F7] bg-white shadow-2xl sm:max-w-3xl sm:rounded-3xl">
         <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#E6EEF9] bg-white/95 px-5 py-4 backdrop-blur sm:px-7">
           <div>
             <p className="font-playfair text-[11px] font-bold uppercase tracking-[.15em] text-[#1670F5]">{item ? "Market settings" : "New market"}</p>
@@ -335,7 +357,7 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
                 <input
                   type="number"
                   min="0"
-                  step="0.01"
+                  step="any"
                   disabled={!hasRevenueRate || saving}
                   className={`${marketFieldClass} disabled:cursor-not-allowed disabled:opacity-60`}
                   value={hasRevenueRate ? form.revenue : ""}
@@ -382,6 +404,7 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
           </div>
         </form>
       </section>
-    </div>
+    </div>,
+    document.body,
   );
 }

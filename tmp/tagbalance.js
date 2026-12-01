@@ -1,5 +1,10 @@
 import fs from 'node:fs';
-const source = fs.readFileSync(process.argv[1], 'utf8');
+const [, , inputPath, outputPath] = process.argv;
+if (!inputPath || !outputPath) {
+  console.error("Usage: node tmp/tagbalance.js <input.tsx> <output.txt>");
+  process.exit(1);
+}
+const source = fs.readFileSync(inputPath, 'utf8');
 const tags = {};
 const regex = /<\/?([A-Za-z0-9_]+)[^>]*\/?>/g;
 let m;
@@ -13,4 +18,4 @@ const out = Object.entries(tags)
   .sort((a, b) => a[0].localeCompare(b[0]))
   .map(([k, v]) => `${k}: ${v > 0 ? '+' : ''}${v}`)
   .join('\n');
-fs.writeFileSync(process.argv[2], out);
+fs.writeFileSync(outputPath, out);

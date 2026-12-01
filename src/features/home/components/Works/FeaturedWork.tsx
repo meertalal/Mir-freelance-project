@@ -80,7 +80,7 @@ export default function FeaturedWork() {
             onBlurCapture={() => setPaused(false)}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="relative mx-auto w-[700px] min-h-[320px] lg:w-[800px] lg:min-h-[360px] xl:w-[850px] xl:min-h-[400px]"
+            className="relative mx-auto w-full max-w-[700px] min-h-[320px] lg:max-w-[800px] lg:min-h-[360px] xl:max-w-[850px] xl:min-h-[400px]"
           >
             <CaseStudyCard
               key={`case-study-${activeIndex}`}
@@ -92,7 +92,7 @@ export default function FeaturedWork() {
               type="button"
               aria-label="Previous case study"
               onClick={() => goToSlide(activeIndex - 1)}
-              className="absolute left-[-48px] top-1/2 -translate-y-1/2 z-20 h-[36px] w-[36px] rounded-full bg-[#1670F5] flex items-center justify-center shadow-[0_10px_24px_rgba(22,112,245,0.35)] transition hover:bg-[#0e5ed6] lg:left-[-60px]"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 h-[36px] w-[36px] rounded-full bg-[#1670F5] flex items-center justify-center shadow-[0_10px_24px_rgba(22,112,245,0.35)] transition hover:bg-[#0e5ed6] lg:left-[-60px]"
             >
               <ArrowRight size={16} className="rotate-180 text-white" aria-hidden="true" />
             </button>
@@ -100,7 +100,7 @@ export default function FeaturedWork() {
               type="button"
               aria-label="Next case study"
               onClick={() => goToSlide(activeIndex + 1)}
-              className="absolute right-[-48px] top-1/2 -translate-y-1/2 z-20 h-[36px] w-[36px] rounded-full bg-[#1670F5] flex items-center justify-center shadow-[0_10px_24px_rgba(22,112,245,0.35)] transition hover:bg-[#0e5ed6] lg:right-[-60px]"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 h-[36px] w-[36px] rounded-full bg-[#1670F5] flex items-center justify-center shadow-[0_10px_24px_rgba(22,112,245,0.35)] transition hover:bg-[#0e5ed6] lg:right-[-60px]"
             >
               <ArrowRight size={16} text-white aria-hidden="true" />
             </button>
@@ -151,15 +151,15 @@ function CaseStudyCard({
       className={[
         "block overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-[0_35px_70px_-20px_rgba(15,48,91,0.16)]",
         isActive ? "z-10 relative opacity-100 scale-100" : "z-0 opacity-0 scale-90 pointer-events-none",
-        "w-[700px] h-[320px] rounded-[2.5rem] bg-[#f2f2f2]",
-        isActive ? "lg:w-[800px] lg:h-[360px] lg:rounded-[3rem]" : "lg:w-[600px] lg:h-[280px] lg:rounded-[2.5rem]",
+        "w-full max-w-[700px] h-[320px] rounded-[2.5rem] bg-[#f2f2f2]",
+        isActive ? "lg:max-w-[800px] lg:h-[360px] lg:rounded-[3rem]" : "lg:max-w-[600px] lg:h-[280px] lg:rounded-[2.5rem]",
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      <div className="relative h-full w-full overflow-hidden flex items-center">
+      <div className="relative h-full w-full overflow-hidden flex flex-col lg:flex-row items-center">
         {/* Image on left */}
-        <div className="relative h-[300px] w-[300px] shrink-0 rounded-[2.5rem] bg-[#092F58] overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)]">
+        <div className="relative h-[260px] w-full shrink-0 rounded-[2.5rem] bg-[#092F58] overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] lg:h-[300px] lg:w-[300px] lg:rounded-[3rem]">
           <img
             src={project.image}
             alt={project.imageAlt}
@@ -172,7 +172,7 @@ function CaseStudyCard({
         </div>
 
         {/* Text on right */}
-        <div className="flex-1 pl-10 pr-8 pt-10 pb-10 lg:pl-12 lg:pr-10 lg:pt-12 lg:pb-12">
+        <div className="flex-1 pl-8 pr-8 pt-8 pb-8 lg:pl-12 lg:pr-10 lg:pt-12 lg:pb-12">
           {/* Country flag + country */}
           <div className="inline-flex items-center gap-2 mb-6 lg:mb-8">
             <span className="text-[16px]">{flag}</span>

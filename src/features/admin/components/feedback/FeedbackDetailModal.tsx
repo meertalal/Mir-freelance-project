@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { useEffect, type FormEvent } from "react";
 import { ArrowUpRight, Check, CircleX, Flag, Quote, X } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -71,7 +72,7 @@ export function FeedbackDetailModal({
     onSaveNote();
   };
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[70] flex items-end justify-center bg-[#092F58]/55 p-0 backdrop-blur-sm sm:items-center sm:p-5"
       onMouseDown={(event) => {
@@ -178,7 +179,7 @@ export function FeedbackDetailModal({
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               <button
                 type="button"
-                disabled={isWorking}
+                disabled={isWorking || converting}
                 onClick={() => onModerate(item, "approved")}
                 className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-3 font-inter text-sm font-bold transition disabled:opacity-50 ${
                   item.status === "approved"
@@ -190,7 +191,7 @@ export function FeedbackDetailModal({
               </button>
               <button
                 type="button"
-                disabled={isWorking}
+                disabled={isWorking || converting}
                 onClick={() => onModerate(item, "rejected", reason)}
                 className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-3 font-inter text-sm font-bold transition disabled:opacity-50 ${
                   item.status === "rejected"
@@ -202,7 +203,7 @@ export function FeedbackDetailModal({
               </button>
               <button
                 type="button"
-                disabled={isWorking}
+                disabled={isWorking || converting}
                 onClick={() => onModerate(item, "flagged", reason)}
                 className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-3 font-inter text-sm font-bold transition disabled:opacity-50 ${
                   item.status === "flagged"
@@ -276,16 +277,17 @@ export function FeedbackDetailModal({
             >
               Close
             </button>
-            <button
-              type="submit"
-              disabled={!note.trim() || isWorking}
-              className={feedbackPrimaryButtonClass}
+              <button
+                type="submit"
+                disabled={!note.trim() || isWorking || converting}
+                className={feedbackPrimaryButtonClass}
             >
               {workingId === item.id ? "Saving…" : "Save Note"}
             </button>
           </div>
         </form>
       </section>
-    </div>
+    </div>,
+    document.body,
   );
 }

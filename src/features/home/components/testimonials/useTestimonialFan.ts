@@ -30,8 +30,6 @@ export function useTestimonialFan(items: SiteTestimonial[]) {
   const animatingRef = useRef(false);
   const stepTimerRef = useRef<number | null>(null);
 
-  indexRef.current = index;
-
   const clearStepTimer = () => {
     if (stepTimerRef.current != null) {
       window.clearTimeout(stepTimerRef.current);
@@ -116,9 +114,11 @@ export function useTestimonialFan(items: SiteTestimonial[]) {
       return [{ item: items[0], slot: "center", key: items[0].id }];
     }
 
-    const prev = items[(index - 1 + total) % total];
-    const curr = items[index];
-    const next = items[(index + 1) % total];
+    const safeIndex = total > 0 ? Math.min(index, total - 1) : 0;
+
+    const prev = items[(safeIndex - 1 + total) % total];
+    const curr = items[safeIndex];
+    const next = items[(safeIndex + 1) % total];
 
     // Stable keys so cards animate between slots (suffix if left===right id)
     const leftKey = prev.id === next.id ? `${prev.id}-left` : prev.id;

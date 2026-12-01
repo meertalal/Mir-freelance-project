@@ -80,23 +80,27 @@ export async function exportFeedbackCsv(
   token: string,
   filters: { status?: FeedbackStatus; search?: string; rating?: number; from?: string },
 ) {
-  const firstPage = await listFeedback(token, { ...filters, page: 1, per_page: 100 });
-  const rows = [...firstPage.data];
-  const pageCount = Math.ceil(firstPage.meta.total / firstPage.meta.per_page);
-
-  for (let page = 2; page <= pageCount; page += 1) {
-    const result = await listFeedback(token, { ...filters, page, per_page: firstPage.meta.per_page });
-    rows.push(...result.data);
-  }
-
+  // Fetch total count first, then retrieve all records in a single page to avoid
+  // offset-pagination drift (duplicates/omissions when rows are inserted mid-export).
+  const countPage = await listFeedback(token, { ...filters, page: 1, per_page: 1 });
+  const total = countPage.meta.total;
   const escapeCell = (value: string | number) => {
     const raw = String(value);
     // Neutralize spreadsheet formula triggers before CSV quoting.
     const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
     return `"${safe.replaceAll('"', '""')}"`;
   };
+
+  const header = ["User", "Email", "Country", "Service", "Rating", "Feedback", "Status", "Date"].map(escapeCell).join(",");
+
+  if (total === 0) {
+    return [header].join("\r\n");
+  }
+  const all = await listFeedback(token, { ...filters, page: 1, per_page: total });
+  const rows = [...all.data];
+
   return [
-    ["User", "Email", "Country", "Service", "Rating", "Feedback", "Status", "Date"].map(escapeCell).join(","),
+    header,
     ...rows.map((row) => [
       row.author,
       row.email ?? "",
