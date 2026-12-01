@@ -151,15 +151,15 @@ function CaseStudyCard({
       className={[
         "block overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-[0_35px_70px_-20px_rgba(15,48,91,0.16)]",
         isActive ? "z-10 relative opacity-100 scale-100" : "z-0 opacity-0 scale-90 pointer-events-none",
-        "w-full max-w-[700px] h-[320px] rounded-[2.5rem] bg-[#f2f2f2]",
+        "w-full max-w-[700px] min-h-[320px] rounded-[2.5rem] bg-[#f2f2f2]",
         isActive ? "lg:max-w-[800px] lg:h-[360px] lg:rounded-[3rem]" : "lg:max-w-[600px] lg:h-[280px] lg:rounded-[2.5rem]",
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      <div className="relative h-full w-full overflow-hidden flex flex-col lg:flex-row items-center">
+      <div className="relative w-full overflow-hidden flex flex-col lg:flex-row items-center">
         {/* Image on left */}
-        <div className="relative h-[260px] w-full shrink-0 rounded-[2.5rem] bg-[#092F58] overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] lg:h-[300px] lg:w-[300px] lg:rounded-[3rem]">
+        <div className="relative h-[200px] w-full shrink-0 rounded-[2.5rem] bg-[#092F58] overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] lg:h-[300px] lg:w-[300px] lg:rounded-[3rem]">
           <img
             src={project.image}
             alt={project.imageAlt}
@@ -172,9 +172,9 @@ function CaseStudyCard({
         </div>
 
         {/* Text on right */}
-        <div className="flex-1 pl-8 pr-8 pt-8 pb-8 lg:pl-12 lg:pr-10 lg:pt-12 lg:pb-12">
+        <div className="flex-1 pl-8 pr-8 pt-6 pb-6 lg:pl-12 lg:pr-10 lg:pt-12 lg:pb-12">
           {/* Country flag + country */}
-          <div className="inline-flex items-center gap-2 mb-6 lg:mb-8">
+          <div className="inline-flex items-center gap-2 mb-4 lg:mb-8">
             <span className="text-[16px]">{flag}</span>
             <span className="font-inter text-xs font-medium uppercase tracking-wider text-[#526580] lg:text-sm">
               {project.country}

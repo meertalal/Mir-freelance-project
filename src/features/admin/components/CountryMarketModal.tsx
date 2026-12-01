@@ -103,7 +103,6 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
   const [error, setError] = useState("");
   const [exchangeRates, setExchangeRates] = useState<PkrExchangeRates | null>(null);
   const [exchangeRatesError, setExchangeRatesError] = useState("");
-  const [revenueUsd, setRevenueUsd] = useState<number | null>(null);
   const { hasPending, onPendingChange } = usePendingImageUploads();
   const uploadContextId = `country-modal:${item?.id ?? "new"}`;
   const uploadPending = hasPending(uploadContextId);
@@ -117,10 +116,8 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
       .then(({ rates }) => {
         if (controller.signal.aborted) return;
         setExchangeRates(rates);
-        const initialRevenueUsd = item ? Number(item.revenue) || 0 : 0;
-        setRevenueUsd(initialRevenueUsd);
         setForm((current) => {
-          const usdRevenue = initialRevenueUsd;
+          const usdRevenue = item ? Number(item.revenue) || 0 : 0;
           const converted = convertUsdRevenue(usdRevenue, current.currency, rates);
           return converted ? { ...current, revenue: converted.localCurrency } : current;
         });
@@ -157,16 +154,18 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
     };
   }, [open]);
 
-  if (!open) return null;
-
   const hasRevenueRate = Boolean(exchangeRates?.USD && exchangeRates[form.currency.trim().toUpperCase()]);
+
   const setField = <K extends keyof CountryMarketInput>(key: K, value: CountryMarketInput[K]) =>
     setForm((current) => ({ ...current, [key]: value }));
 
   const changeCurrency = (currency: string) => {
     setForm((current) => {
       if (!exchangeRates || current.currency === currency) return { ...current, currency };
-      const converted = revenueUsd !== null ? convertUsdRevenue(revenueUsd, currency, exchangeRates) : null;
+      if (!hasRevenueRate) return { ...current, currency };
+      const usd = convertLocalRevenueToUsd(Number(current.revenue), current.currency, exchangeRates);
+      if (usd === null) return { ...current, currency };
+      const converted = convertUsdRevenue(usd, currency, exchangeRates);
       return {
         ...current,
         currency,
@@ -174,6 +173,8 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
       };
     });
   };
+
+  if (!open) return null;
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -206,7 +207,7 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
     // Compute canonical USD revenue from the edited local amount for storage
     const computedUsd = hasRevenueRate && exchangeRates
       ? convertLocalRevenueToUsd(localRevenue, form.currency, exchangeRates)
-      : revenueUsd ?? localRevenue;
+      : localRevenue;
     if (computedUsd === null) {
       setError(exchangeRatesError || "Live exchange rates are unavailable, so revenue cannot be converted.");
       return;

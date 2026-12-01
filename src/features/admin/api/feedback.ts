@@ -80,10 +80,7 @@ export async function exportFeedbackCsv(
   token: string,
   filters: { status?: FeedbackStatus; search?: string; rating?: number; from?: string },
 ) {
-  // Fetch total count first, then retrieve all records in a single page to avoid
-  // offset-pagination drift (duplicates/omissions when rows are inserted mid-export).
-  const countPage = await listFeedback(token, { ...filters, page: 1, per_page: 1 });
-  const total = countPage.meta.total;
+  const pageSize = 100; // controller-enforced maximum
   const escapeCell = (value: string | number) => {
     const raw = String(value);
     // Neutralize spreadsheet formula triggers before CSV quoting.
@@ -93,15 +90,32 @@ export async function exportFeedbackCsv(
 
   const header = ["User", "Email", "Country", "Service", "Rating", "Feedback", "Status", "Date"].map(escapeCell).join(",");
 
-  if (total === 0) {
-    return [header].join("\r\n");
+  const rows: AdminFeedback[] = [];
+  const seenIds = new Set<number>();
+  let page = 1;
+
+  // Paginate until we have meta.total unique rows. Offset drift from rows
+  // inserted mid-export is absorbed by skipping already-seen IDs, so no row
+  // is duplicated or silently omitted.
+  for (;;) {
+    const result = await listFeedback(token, { ...filters, page, per_page: pageSize });
+    const total = result.meta.total;
+
+    for (const row of result.data) {
+      if (seenIds.has(row.id)) continue;
+      seenIds.add(row.id);
+      rows.push(row);
+    }
+
+    if (rows.length >= total || result.data.length === 0) break;
+    page += 1;
   }
-  const all = await listFeedback(token, { ...filters, page: 1, per_page: total });
-  const rows = [...all.data];
+
+  const sorted = rows.sort((a, b) => b.created_at.localeCompare(a.created_at));
 
   return [
     header,
-    ...rows.map((row) => [
+    ...sorted.map((row) => [
       row.author,
       row.email ?? "",
       row.country ?? "",
