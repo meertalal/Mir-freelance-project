@@ -162,8 +162,18 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
   const changeCurrency = (currency: string) => {
     setForm((current) => {
       if (!exchangeRates || current.currency === currency) return { ...current, currency };
-      if (!hasRevenueRate) return { ...current, currency };
-      const usd = convertLocalRevenueToUsd(Number(current.revenue), current.currency, exchangeRates);
+      const normalizedCurrentCurrency = current.currency.trim().toUpperCase();
+      const currentHasRate = Boolean(exchangeRates?.USD && exchangeRates[normalizedCurrentCurrency]);
+      if (!currentHasRate) {
+        const usd = Number(current.revenue);
+        const converted = convertUsdRevenue(usd, currency, exchangeRates);
+        return {
+          ...current,
+          currency,
+          ...(converted ? { revenue: converted.localCurrency } : {}),
+        };
+      }
+      const usd = convertLocalRevenueToUsd(Number(current.revenue), normalizedCurrentCurrency, exchangeRates);
       if (usd === null) return { ...current, currency };
       const converted = convertUsdRevenue(usd, currency, exchangeRates);
       return {
@@ -204,14 +214,13 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
       setError("Enter a valid non-negative revenue amount.");
       return;
     }
-    // Compute canonical USD revenue from the edited local amount for storage
+    // Compute canonical USD revenue for storage.
+    // When a rate is unavailable, the displayed amount is empty and the stored form.revenue
+    // is the canonical USD amount from the loaded item, so use it directly rather than
+    // treating the (empty) localRevenue as USD.
     const computedUsd = hasRevenueRate && exchangeRates
       ? convertLocalRevenueToUsd(localRevenue, form.currency, exchangeRates)
-      : localRevenue;
-    if (computedUsd === null) {
-      setError(exchangeRatesError || "Live exchange rates are unavailable, so revenue cannot be converted.");
-      return;
-    }
+      : Number(item?.revenue) || 0;
     setSaving(true);
     setError("");
     try {
