@@ -1,97 +1,228 @@
+import { useState } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { innerContainerClass, innerSectionClass } from "../../../../components/shared/section.styles";
 import Reveal from "../../../../components/shared/Reveal";
 import { techToolCategories, techToolsCopy } from "../../data/tech-tools.data";
-import TechCategoryCard from "./TechCategoryCard";
+import "./tech-tools.css";
 
 export default function TechToolsSection() {
+  const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
   const toolCount = techToolCategories.reduce(
     (total, category) => total + category.tools.length,
     0,
   );
+  const activeCategory = techToolCategories[activeCategoryIndex] ?? techToolCategories[0];
+
+  const changeCategory = (direction: -1 | 1) => {
+    setActiveCategoryIndex((current) => (
+      current + direction + techToolCategories.length
+    ) % techToolCategories.length);
+  };
 
   return (
     <section
       id="tech-tools"
       aria-labelledby="tech-tools-title"
-      className={`
-        ${innerSectionClass}
-        scroll-mt-20 sm:scroll-mt-24
-        bg-[#F7FAFF]
-        2xl:px-16
-        min-[1920px]:px-20
-        min-[2560px]:px-24
-      `}
+      className={`${innerSectionClass} scroll-mt-20 bg-[#F7FAFF] sm:scroll-mt-24`}
     >
-      <div className={`relative z-10 ${innerContainerClass}`}>
+      <div className={innerContainerClass}>
         <Reveal>
-        <div
-          className="relative isolate overflow-hidden rounded-[1.5rem] bg-[#08294D] px-5 py-8 shadow-[0_30px_80px_-30px_rgba(8,41,77,0.55)] ring-1 ring-inset ring-white/10 sm:rounded-[2rem] sm:px-8 sm:py-10 lg:px-12 lg:py-12 xl:px-14"
-          style={{
-            backgroundImage:
-              "radial-gradient(1000px 460px at 88% -12%, rgba(22,112,245,0.42), transparent 62%), radial-gradient(760px 420px at -6% 112%, rgba(125,211,252,0.16), transparent 58%)",
-          }}
-        >
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-0"
+            className="relative isolate overflow-hidden rounded-[1.5rem] bg-[#08294D] px-5 py-8 shadow-[0_30px_80px_-30px_rgba(8,41,77,0.55)] ring-1 ring-inset ring-white/10 sm:rounded-[2rem] sm:px-8 sm:py-10 lg:px-11 lg:py-12"
             style={{
               backgroundImage:
-                "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.09) 1px, transparent 0)",
-              backgroundSize: "24px 24px",
-              maskImage:
-                "linear-gradient(180deg, black 0%, transparent 85%)",
-              WebkitMaskImage:
-                "linear-gradient(180deg, black 0%, transparent 85%)",
+                "radial-gradient(960px 460px at 88% -12%, rgba(22,112,245,0.42), transparent 62%), radial-gradient(760px 420px at -6% 112%, rgba(125,211,252,0.16), transparent 58%)",
             }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#1670F5]/30 blur-3xl"
-          />
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-0"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.09) 1px, transparent 0)",
+                backgroundSize: "24px 24px",
+                maskImage: "linear-gradient(180deg, black 0%, transparent 85%)",
+                WebkitMaskImage: "linear-gradient(180deg, black 0%, transparent 85%)",
+              }}
+            />
 
-          <header className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-3">
-                <span
-                  aria-hidden="true"
-                  className="h-px w-8 shrink-0 bg-[#7DD3FC] sm:w-10"
-                />
-                <p className="font-playfair text-[11px] font-bold uppercase tracking-[0.14em] text-[#93C5FD] sm:text-xs sm:tracking-[0.16em]">
-                  {techToolsCopy.eyebrow}
+            <header className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+              <div className="max-w-2xl">
+                <div className="flex items-center gap-3">
+                  <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#7DD3FC] sm:w-10" />
+                  <p className="font-playfair text-[11px] font-bold uppercase tracking-[0.14em] text-[#93C5FD] sm:text-xs sm:tracking-[0.16em]">
+                    {techToolsCopy.eyebrow}
+                  </p>
+                </div>
+
+                <h2
+                  id="tech-tools-title"
+                  className="mt-3 font-montserrat text-2xl font-bold leading-tight tracking-tight text-white min-[480px]:text-3xl sm:text-[34px] lg:text-[40px]"
+                >
+                  {techToolsCopy.title}
+                </h2>
+
+                <p className="mt-3 max-w-xl font-inter text-sm leading-relaxed text-[#B9D1EC] sm:text-base">
+                  {techToolsCopy.description}
                 </p>
               </div>
 
-              <h2
-                id="tech-tools-title"
-                className="mt-3 font-montserrat text-2xl font-bold leading-tight tracking-tight text-white min-[480px]:text-3xl sm:text-[34px] lg:text-[40px]"
-              >
-                {techToolsCopy.title}
-              </h2>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 font-inter text-xs font-medium text-[#C9DCF2] backdrop-blur-sm">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#7DD3FC]" />
+                  {toolCount} tools · {techToolCategories.length} categories
+                </span>
+                <Link
+                  to="/contact"
+                  className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 font-inter text-sm font-bold text-[#092F58] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#EAF2FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08294D]"
+                >
+                  Start a conversation
+                  <ArrowRight
+                    aria-hidden="true"
+                    size={15}
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  />
+                </Link>
+              </div>
+            </header>
 
-              <p className="mt-3 max-w-2xl font-inter text-sm leading-relaxed text-[#A9C4E4] sm:text-base">
-                {techToolsCopy.description}
-              </p>
+            <div className="relative z-10 mt-8 grid gap-5 lg:grid-cols-12 lg:items-stretch lg:gap-6">
+              <div role="tablist" aria-label="Technology categories" className="grid gap-2.5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+                {techToolCategories.map((category, index) => {
+                  const Icon = category.Icon;
+                  const active = index === activeCategoryIndex;
+                  return (
+                    <button
+                      key={category.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveCategoryIndex(index)}
+                      className={`group flex w-full items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition ${
+                        active
+                          ? "border-white bg-white text-[#10234B] shadow-[0_14px_32px_rgba(4,21,43,0.35)]"
+                          : "border-white/12 bg-white/[0.06] text-white hover:border-white/25 hover:bg-white/[0.11]"
+                      }`}
+                    >
+                      <span
+                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition ${
+                          active
+                            ? "bg-[#EAF2FF] text-[#1670F5]"
+                            : "bg-white/10 text-[#93C5FD] group-hover:bg-white/15"
+                        }`}
+                      >
+                        <Icon size={19} aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className={`truncate font-montserrat text-sm font-bold ${active ? "text-[#10234B]" : "text-white"}`}>
+                          {category.title}
+                        </p>
+                        <p className={`mt-0.5 truncate font-inter text-xs ${active ? "text-[#526580]" : "text-[#A9C4E4]"}`}>
+                          {category.tools.map((tool) => tool.name).join(" · ")}
+                        </p>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-lg px-2 py-1 font-inter text-[11px] font-bold tabular-nums ${
+                          active ? "bg-[#EAF2FF] text-[#092F58]" : "bg-white/10 text-[#C9DCF2]"
+                        }`}
+                      >
+                        {category.tools.length}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {activeCategory && (
+                <div
+                  key={activeCategory.id}
+                  role="tabpanel"
+                  className="tech-category-detail flex flex-col justify-between rounded-2xl border border-[#DCE8F8] bg-white p-5 shadow-2xl sm:p-7 lg:col-span-7"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E6EEF9] pb-4">
+                      <div>
+                        <p className="font-inter text-[11px] font-bold uppercase tracking-[0.14em] text-[#1670F5]">
+                          Category {activeCategoryIndex + 1} of {techToolCategories.length}
+                        </p>
+                        <h3 className="mt-1 font-montserrat text-xl font-bold text-[#10234B] sm:text-2xl">
+                          {activeCategory.title}
+                        </h3>
+                        <p className="mt-1.5 font-inter text-sm leading-6 text-[#526580]">
+                          {activeCategory.description}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          aria-label="Previous technology category"
+                          onClick={() => changeCategory(-1)}
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#D6E4F7] bg-[#F7FAFF] text-[#10234B] transition hover:border-[#1670F5]/40 hover:bg-[#EAF2FF]"
+                        >
+                          <ChevronLeft size={17} />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Next technology category"
+                          onClick={() => changeCategory(1)}
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#D6E4F7] bg-[#F7FAFF] text-[#10234B] transition hover:border-[#1670F5]/40 hover:bg-[#EAF2FF]"
+                        >
+                          <ChevronRight size={17} />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                      {activeCategory.tools.map((tool, index) => (
+                        <div
+                          key={tool.id}
+                          style={{ animationDelay: `${index * 60}ms` }}
+                          className="tech-orbit-enter group flex items-center gap-3.5 rounded-2xl border border-[#DCE8F8] bg-[#F7FAFF] p-4 transition duration-300 hover:-translate-y-0.5 hover:border-[#B8D3F6] hover:bg-white hover:shadow-[0_12px_28px_rgba(9,47,88,0.08)]"
+                        >
+                          <span
+                            className="inline-flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border border-[#DCE8F8] p-2.5 shadow-xs transition-transform duration-300 group-hover:scale-105"
+                            style={{ backgroundColor: tool.bg }}
+                          >
+                            {tool.image ? (
+                              <img
+                                src={tool.image}
+                                alt={tool.name}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-full w-full object-contain"
+                              />
+                            ) : (
+                              <span className="font-montserrat text-sm font-bold" style={{ color: tool.color }}>
+                                {tool.name.slice(0, 2)}
+                              </span>
+                            )}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="truncate font-montserrat text-sm font-bold text-[#10234B] sm:text-base">
+                              {tool.name}
+                            </p>
+                            <p className="mt-0.5 truncate font-inter text-xs text-[#526580]">
+                              {activeCategory.title}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E6EEF9] bg-[#F7FAFF] px-4 py-3">
+                    <span className="font-inter text-xs font-medium text-[#526580]">
+                      Production-proven stack for fast, secure delivery
+                    </span>
+                    <span className="font-montserrat text-xs font-bold text-[#092F58]">
+                      {toolCount} Total Technologies
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
-
-            <p className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 font-inter text-xs font-medium text-[#C9DCF2] backdrop-blur-sm sm:text-[13px]">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-[#7DD3FC]"
-              />
-              {toolCount} tools across {techToolCategories.length} categories
-            </p>
-          </header>
-
-          <ul className="relative z-10 mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-            {techToolCategories.map((category, index) => (
-              <li key={category.id} className="min-w-0">
-                <Reveal delay={index * 70} className="h-full">
-                  <TechCategoryCard category={category} />
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
+          </div>
         </Reveal>
       </div>
     </section>

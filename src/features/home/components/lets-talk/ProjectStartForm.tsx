@@ -1,83 +1,38 @@
-import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
 import { ArrowRight, LoaderCircle, Mail } from "lucide-react";
 import CountrySearchSelect from "./CountrySearchSelect";
+import { useProjectStartForm } from "./useProjectStartForm";
 import {
   budgetRanges,
   countries,
   letsTalkCopy,
   letsTalkProjectTypes,
 } from "../../data/lets-talk.data";
-import {
-  submitContactForm,
-  type ContactPayload,
-} from "../../../../services/contact.service";
 
 const fieldClass =
   "w-full min-h-12 rounded-xl border border-[#DCE6F2] bg-[#F8FAFD] px-4 py-3 text-base text-[#172B4D] outline-none transition duration-200 placeholder:text-[#91A0B5] hover:border-[#B9CBE0] focus:border-[#1670F5] focus:bg-white focus:ring-4 focus:ring-[#1670F5]/10 sm:text-sm";
 const labelClass =
   "mb-2 block font-inter text-xs font-bold tracking-[0.025em] text-[#344968]";
 
-const initialForm: ContactPayload = {
-  fullName: "",
-  email: "",
-  phone: "",
-  company: "",
-  projectType: "",
-  budgetRange: "",
-  message: "",
-  country: "",
-  countryPhone: "",
-};
-
 type ProjectStartFormProps = {
   title?: string;
   subtitle?: string;
 };
 
+/** Contact-page form look (unchanged visually). Logic lives in useProjectStartForm. */
 export default function ProjectStartForm({
   title = letsTalkCopy.formTitle,
   subtitle = letsTalkCopy.formSubtitle,
 }: ProjectStartFormProps) {
-  const [form, setForm] = useState<ContactPayload>(initialForm);
-  const [phoneCountry, setPhoneCountry] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
-    "idle",
-  );
-  const [feedback, setFeedback] = useState("");
-  const navigate = useNavigate();
-
-  const updateField = (field: keyof ContactPayload, value: string) => {
-    setForm((current) => ({ ...current, [field]: value }));
-  };
-
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    const phoneDigits = form.phone.replace(/\D/g, "");
-    if (form.phone.trim() !== "" && (phoneDigits.length < 7 || phoneDigits.length > 15)) {
-      setStatus("error");
-      setFeedback("Please enter a valid phone number.");
-      return;
-    }
-
-    setStatus("loading");
-    setFeedback("");
-
-    try {
-      await submitContactForm(form);
-      setForm(initialForm);
-      setPhoneCountry("");
-      navigate("/thank-you");
-    } catch (error) {
-      setStatus("error");
-      setFeedback(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again.",
-      );
-    }
-  };
+  const {
+    form,
+    phoneCountry,
+    status,
+    feedback,
+    updateField,
+    selectCountry,
+    selectPhoneCountry,
+    handleSubmit,
+  } = useProjectStartForm();
 
   return (
     <form
@@ -108,7 +63,9 @@ export default function ProjectStartForm({
 
       <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-5">
         <label className="block min-w-0">
-          <span className={labelClass}>Your Name <span className="text-[#1670F5]">*</span></span>
+          <span className={labelClass}>
+            Your Name <span className="text-[#1670F5]">*</span>
+          </span>
           <input
             required
             name="fullName"
@@ -121,7 +78,9 @@ export default function ProjectStartForm({
         </label>
 
         <label className="block min-w-0">
-          <span className={labelClass}>Email Address <span className="text-[#1670F5]">*</span></span>
+          <span className={labelClass}>
+            Email Address <span className="text-[#1670F5]">*</span>
+          </span>
           <input
             required
             type="email"
@@ -170,7 +129,9 @@ export default function ProjectStartForm({
         </label>
 
         <label className="block min-w-0">
-          <span className={labelClass}>Project Type <span className="text-[#1670F5]">*</span></span>
+          <span className={labelClass}>
+            Project Type <span className="text-[#1670F5]">*</span>
+          </span>
           <select
             required
             name="projectType"
@@ -205,21 +166,13 @@ export default function ProjectStartForm({
         </label>
 
         <div className="min-w-0">
-          <label
-            htmlFor="start-form-country"
-            className={labelClass}
-          >
+          <label htmlFor="start-form-country" className={labelClass}>
             Country
           </label>
           <CountrySearchSelect
             id="start-form-country"
             value={form.country ?? ""}
-            onChange={(countryName) => {
-              updateField("country", countryName);
-              setPhoneCountry(countryName);
-              const match = countries.find((country) => country.name === countryName);
-              updateField("countryPhone", match?.phoneCode ?? "");
-            }}
+            onChange={(countryName) => selectCountry(countryName)}
             countries={countries}
           />
         </div>
@@ -231,14 +184,7 @@ export default function ProjectStartForm({
               <CountrySearchSelect
                 id="start-form-phone-country"
                 value={phoneCountry}
-                onChange={(countryName) => {
-                  setPhoneCountry(countryName);
-                  const match = countries.find(
-                    (country) => country.name === countryName,
-                  );
-                  updateField("country", countryName);
-                  updateField("countryPhone", match?.phoneCode ?? "");
-                }}
+                onChange={selectPhoneCountry}
                 countries={countries}
                 placeholder="Select your country code"
                 showDialCode
@@ -260,7 +206,9 @@ export default function ProjectStartForm({
         </fieldset>
 
         <label className="block min-w-0 sm:col-span-2">
-          <span className={labelClass}>Project Details <span className="text-[#1670F5]">*</span></span>
+          <span className={labelClass}>
+            Project Details <span className="text-[#1670F5]">*</span>
+          </span>
           <textarea
             required
             name="message"

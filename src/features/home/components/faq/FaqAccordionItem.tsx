@@ -1,54 +1,75 @@
-import { ChevronDown } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import type { HomeFaqItem } from "../../data/faq.data";
+import {
+  faqItemBaseClass,
+  faqItemClosedClass,
+  faqItemOpenClass,
+  faqToggleClosedClass,
+  faqToggleOpenClass,
+} from "./faq.styles";
 
 type FaqAccordionItemProps = {
   item: HomeFaqItem;
+  index: number;
   isOpen: boolean;
   onToggle: () => void;
 };
 
+/** FAQ row: index · question · +/- — expand stays clean (SRP). */
 export default function FaqAccordionItem({
   item,
+  index,
   isOpen,
   onToggle,
 }: FaqAccordionItemProps) {
-  const Icon = item.Icon;
+  const panelId = `faq-panel-${item.id}`;
+  const buttonId = `faq-button-${item.id}`;
 
   return (
     <div
-      className={[
-        "overflow-hidden rounded-2xl border bg-white shadow-sm transition-colors duration-300",
-        isOpen ? "border-[#C9DEFF] bg-[#F7FAFF]" : "border-slate-100",
-      ].join(" ")}
+      className={`${faqItemBaseClass} ${isOpen ? faqItemOpenClass : faqItemClosedClass}`}
     >
       <button
+        id={buttonId}
         type="button"
         aria-expanded={isOpen}
+        aria-controls={panelId}
         onClick={onToggle}
-        className="flex w-full items-center gap-3 px-4 py-4 text-left sm:gap-4 sm:px-5"
+        className="group flex w-full items-center gap-3 px-4 py-4 text-left sm:gap-4 sm:px-6 sm:py-5"
       >
-        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#1670F5] sm:h-10 sm:w-10">
-          <Icon size={18} aria-hidden="true" />
+        <span
+          aria-hidden="true"
+          className="w-6 shrink-0 font-inter text-sm font-medium tabular-nums text-[#91A0B5] sm:w-7 sm:text-base"
+        >
+          {index}
         </span>
-        <span className="min-w-0 flex-1 font-montserrat text-sm font-bold text-[#10234B] sm:text-base">
+
+        <span className="min-w-0 flex-1 font-montserrat text-sm font-bold leading-snug text-[#10234B] sm:text-base">
           {item.question}
         </span>
-        <ChevronDown
-          size={18}
+
+        <span
+          className={isOpen ? faqToggleOpenClass : faqToggleClosedClass}
           aria-hidden="true"
-          className={`shrink-0 text-[#1670F5] transition duration-300 ${
-            isOpen ? "rotate-180" : ""
-          }`}
-        />
+        >
+          {isOpen ? (
+            <X size={16} strokeWidth={2.2} />
+          ) : (
+            <Plus size={16} strokeWidth={2.2} />
+          )}
+        </span>
       </button>
 
       <div
-        className={`grid transition-[grid-template-rows] duration-300 ${
+        id={panelId}
+        role="region"
+        aria-labelledby={buttonId}
+        className={`grid transition-[grid-template-rows] duration-300 ease-out ${
           isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
-        <div className="overflow-hidden">
-          <p className="px-4 pb-4 font-inter text-sm leading-relaxed text-slate-600 sm:px-5 sm:pl-[4.25rem]">
+        <div className="min-h-0 overflow-hidden">
+          <p className="px-4 pb-5 font-inter text-sm leading-relaxed text-[#526987] sm:px-6 sm:pl-[3.5rem] sm:pr-16 sm:pb-6">
             {item.answer}
           </p>
         </div>

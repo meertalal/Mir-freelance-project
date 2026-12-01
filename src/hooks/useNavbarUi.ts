@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 const DESKTOP_NAV_QUERY = "(min-width: 1280px)";
-const SCROLL_SHRINK_AT = 40;
+/** Expand pill bar slightly after this scroll offset. */
+const SCROLL_EXPAND_AT = 40;
 
 export default function useNavbarUi() {
   const { pathname } = useLocation();
@@ -11,7 +12,7 @@ export default function useNavbarUi() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > SCROLL_SHRINK_AT);
+    const handleScroll = () => setIsScrolled(window.scrollY > SCROLL_EXPAND_AT);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);

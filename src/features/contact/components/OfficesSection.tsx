@@ -6,6 +6,7 @@ import Reveal from "../../../components/shared/Reveal";
 import { useSiteSettings } from "../../site-settings/useSiteSettings";
 import { innerContainerClass } from "../../../components/shared/section.styles";
 import { useCountryMarkets } from "../../countries/useCountryMarkets";
+import { countryMarketRegions } from "../../countries/marketRegions";
 
 const actionClass =
   "group flex min-h-14 items-center gap-3 rounded-xl border border-[#E6EEF9] bg-white px-3.5 py-3 transition duration-300 hover:-translate-y-0.5 hover:border-[#BFD6F5] hover:shadow-[0_10px_24px_rgba(15,48,91,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8] sm:px-4";
@@ -19,14 +20,17 @@ const factIconClass =
 export default function OfficesSection() {
   const contact = useSiteSettings();
   const markets = useCountryMarkets().filter((country) => country.show_in_coverage);
-  const regionRank = ["Americas", "Europe", "Middle East", "Asia-Pacific"];
+  const regionRank: readonly string[] = countryMarketRegions;
   const remoteRegions = [...new Set(markets.map((country) => country.region))].sort((a, b) => {
     const rankA = regionRank.indexOf(a);
     const rankB = regionRank.indexOf(b);
     return (rankA < 0 ? regionRank.length : rankA) - (rankB < 0 ? regionRank.length : rankB);
   }).map((region) => {
     const regionMarkets = markets.filter((country) => country.region === region);
-    const coverageRank: Record<string, string[]> = { Europe: ["UK", "Germany", "Switzerland"] };
+    const coverageRank: Record<string, string[]> = {
+      "Western Europe": ["UK", "United Kingdom", "Germany", "Switzerland"],
+      "North America": ["USA", "Canada", "Mexico"],
+    };
     const preferredOrder = coverageRank[region] ?? [];
     regionMarkets.sort((a, b) => {
       const rankA = preferredOrder.indexOf(a.name);
@@ -37,7 +41,7 @@ export default function OfficesSection() {
       id: region.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
       title: region,
       countries: regionMarkets.map((country) => country.name).join(", "),
-      flags: regionMarkets.map((country) => country.flag_image),
+      flags: regionMarkets.map((country) => country.flag_image).filter(Boolean),
     };
   });
 

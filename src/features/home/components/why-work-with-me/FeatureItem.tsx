@@ -2,6 +2,7 @@ import type {
   FeatureItemProps,
   FeatureIcon,
 } from "../../types/why-work.types";
+import { whyWorkIconBadgeClass, whyWorkPillClass } from "./why-work.styles";
 
 const iconPaths: Record<FeatureIcon, string> = {
   communication:
@@ -14,75 +15,56 @@ const iconPaths: Record<FeatureIcon, string> = {
     "M4 13v-2a8 8 0 0 1 16 0v2m-16-1H3v5h4v-5H4Zm16 0h1v5h-4v-5h3Zm-4 7a4 4 0 0 1-4 2h-1",
 };
 
+/**
+ * Timeline step (image layout) on light blue section.
+ */
 export default function FeatureItem({
   feature,
+  index,
+  stemClassName,
 }: FeatureItemProps) {
   return (
-    <article
-      className="
-        group relative flex h-full flex-col items-center
-        rounded-2xl border border-[#E6EEF9] bg-white
-        px-5 py-6 text-center
-        shadow-[0_10px_28px_rgba(15,48,91,0.05)]
-        transition duration-300
-        hover:-translate-y-1 hover:border-[#C9DEFF]
-        hover:shadow-[0_18px_40px_rgba(15,48,91,0.10)]
-        motion-reduce:transition-none
-        sm:px-6 sm:py-7
-        2xl:px-7 2xl:py-8
-      "
-    >
+    <article className="group relative flex h-full min-w-[11.5rem] flex-1 flex-col items-center transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 sm:min-w-0">
+      <div className="mb-2 flex min-h-[3.25rem] flex-col items-center justify-end px-1 text-center sm:mb-2.5 sm:min-h-[3.75rem]">
+        <h3 className="font-montserrat text-sm font-bold leading-snug text-[#10234B] sm:text-base">
+          {feature.title}
+        </h3>
+        <p className="mt-0.5 max-w-[12rem] font-inter text-[11px] leading-snug text-[#526987] sm:text-xs">
+          {feature.description}
+        </p>
+      </div>
+
       <span
         aria-hidden="true"
-        className="
-          absolute inset-x-8 top-0 h-0.5 rounded-full
-          bg-gradient-to-r from-transparent via-[#1670F5]/70 to-transparent
-          opacity-0 transition-opacity duration-300 group-hover:opacity-100
-        "
+        className="relative z-[1] h-3 w-3 shrink-0 rounded-full border-2 border-[#1670F5] bg-white shadow-[0_0_0_4px_rgba(22,112,245,0.12)] transition duration-300 group-hover:scale-110"
+      />
+
+      <span
+        aria-hidden="true"
+        className={`w-px shrink-0 bg-gradient-to-b from-[#1670F5]/50 to-[#D6E4F7] ${stemClassName}`}
       />
 
       <div
-        className="
-          flex h-12 w-12 shrink-0 items-center justify-center
-          rounded-2xl bg-gradient-to-br from-[#EAF2FF] to-[#DCE9FF]
-          text-[#1670F5] ring-1 ring-[#D6E4F7]
-          transition duration-300
-          group-hover:from-[#092f58] group-hover:to-[#0f3d6e] group-hover:text-white
-          2xl:h-14 2xl:w-14
-        "
+        className={`${whyWorkPillClass} mt-1 transition duration-300 group-hover:border-[#B8D3F6] group-hover:shadow-[0_10px_24px_rgba(15,48,91,0.1)]`}
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="h-6 w-6 2xl:h-7 2xl:w-7"
-          aria-hidden="true"
-        >
-          <path d={iconPaths[feature.icon]} />
-        </svg>
+        <span className="truncate font-inter text-[10px] font-semibold uppercase tracking-[0.12em] text-[#344968] sm:text-[11px]">
+          {String(index + 1).padStart(2, "0")} · {feature.title.split(" ")[0]}
+        </span>
+        <span className={`${whyWorkIconBadgeClass} transition duration-300 group-hover:scale-105`}>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-4 w-4"
+            aria-hidden="true"
+          >
+            <path d={iconPaths[feature.icon]} />
+          </svg>
+        </span>
       </div>
-
-      <h3
-        className="
-          mt-4 font-montserrat text-sm font-bold leading-snug text-[#10234B]
-          2xl:mt-5 2xl:text-base
-        "
-      >
-        {feature.title}
-      </h3>
-
-      <p
-        className="
-          mt-2 font-inter text-xs leading-relaxed text-[#5B7291]
-          sm:text-[13px]
-          2xl:text-sm
-        "
-      >
-        {feature.description}
-      </p>
     </article>
   );
 }

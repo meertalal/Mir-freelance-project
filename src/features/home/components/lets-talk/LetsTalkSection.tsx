@@ -1,11 +1,18 @@
-import SectionHeader from "../../../../components/shared/SectionHeader";
 import Reveal from "../../../../components/shared/Reveal";
-import { innerContainerClass, innerSectionClass } from "../../../../components/shared/section.styles";
+import SectionHeader from "../../../../components/shared/SectionHeader";
+import {
+  innerContainerClass,
+  innerSectionClass,
+} from "../../../../components/shared/section.styles";
 import { letsTalkCopy } from "../../data/lets-talk.data";
+import ContactDetailsRow from "./ContactDetailsRow";
+import LetsTalkContactForm from "./LetsTalkContactForm";
 import LetsTalkSteps from "./LetsTalkSteps";
-import LetsTalkActions from "./LetsTalkActions";
-import ProjectStartForm from "./ProjectStartForm";
 
+/**
+ * Let's Talk — out of outer card.
+ * Left: header + steps + contacts · Right: form
+ */
 export default function LetsTalkSection() {
   return (
     <section
@@ -13,45 +20,40 @@ export default function LetsTalkSection() {
       aria-labelledby="lets-talk-title"
       className={`
         ${innerSectionClass}
-        bg-[#F4F8FF]
+        bg-[#F7FAFF]
         2xl:px-16
         min-[1920px]:px-20
         min-[2560px]:px-24
       `}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-blue-100/70 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-16 top-0 h-72 w-72 rounded-full bg-blue-100/80 blur-3xl"
-      />
+      <div className={`${innerContainerClass} relative z-10`}>
+        <div
+          className="
+            grid grid-cols-1 items-start gap-8
+            sm:gap-10
+            lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]
+            lg:gap-12 xl:gap-14
+          "
+        >
+          <Reveal className="flex min-w-0 flex-col gap-7 lg:gap-8">
+            <div className="[&>header]:mb-0">
+              <SectionHeader
+                align="left"
+                titleId="lets-talk-title"
+                eyebrow={letsTalkCopy.eyebrow}
+                title={letsTalkCopy.title}
+                description={letsTalkCopy.description}
+              />
+            </div>
 
-      <div
-        className={`
-          ${innerContainerClass}
-          relative z-10 grid grid-cols-1 items-start gap-10
-          lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12
-          min-[1920px]:gap-16
-        `}
-      >
-        <Reveal className="min-w-0">
-          <SectionHeader
-            align="center"
-            alignLg="left"
-            titleId="lets-talk-title"
-            eyebrow={letsTalkCopy.eyebrow}
-            title={letsTalkCopy.title}
-            description={letsTalkCopy.description}
-          />
-          <LetsTalkSteps />
-          <LetsTalkActions />
-        </Reveal>
+            <LetsTalkSteps />
+            <ContactDetailsRow />
+          </Reveal>
 
-        <Reveal delay={140}>
-          <ProjectStartForm />
-        </Reveal>
+          <Reveal delay={100} className="min-w-0">
+            <LetsTalkContactForm />
+          </Reveal>
+        </div>
       </div>
     </section>
   );

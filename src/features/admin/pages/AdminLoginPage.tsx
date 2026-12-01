@@ -52,7 +52,7 @@ export default function AdminLoginPage() {
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#F3F7FC] px-4 py-10">
       <div className="pointer-events-none absolute -left-32 -top-36 h-[440px] w-[440px] rounded-full bg-[#2B7CFF]/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-48 -right-24 h-[520px] w-[520px] rounded-full bg-[#0B3A6B]/10 blur-3xl" />
-      <div className="relative w-full max-w-[960px] overflow-hidden rounded-[28px] border border-white bg-white shadow-[0_30px_90px_rgba(11,45,82,0.14)] lg:grid lg:grid-cols-[0.92fr_1.08fr]">
+      <div className="relative w-full max-w-[960px] overflow-hidden rounded-[28px] border border-white bg-white shadow-[0_30px_90px_rgba(11,45,82,0.14)] motion-safe:animate-page-reveal lg:grid lg:grid-cols-[0.92fr_1.08fr]">
         <div className="relative hidden min-h-[570px] flex-col justify-between overflow-hidden bg-gradient-to-br from-[#092F58] via-[#0B3A6B] to-[#1766B5] p-10 text-white lg:flex">
           <div className="absolute -right-24 top-24 h-72 w-72 rounded-full border border-white/10" />
           <div className="absolute -right-8 top-40 h-56 w-56 rounded-full border border-white/10" />

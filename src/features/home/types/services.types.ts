@@ -23,7 +23,8 @@ export interface ServicesSectionProps {
 
 export interface ServiceCardProps {
   service: Service;
-  index?: number;
+  featured?: boolean;
+  active?: boolean;
 }
 
 export interface ServiceStatsProps {

@@ -10,7 +10,11 @@ type CountrySearchSelectProps = {
   placeholder?: string;
   showDialCode?: boolean;
   panelClassName?: string;
+  triggerClassName?: string;
 };
+
+const defaultTriggerClass =
+  "flex min-h-11 w-full items-center justify-between rounded-xl border border-slate-200 bg-[#F7FAFF] py-3 text-left text-base text-slate-800 outline-none transition focus:border-[#1670F5] focus:bg-white focus:ring-2 focus:ring-[#1670F5]/20 focus:shadow-[0_0_0_1px_#1670F5] sm:text-sm";
 
 export default function CountrySearchSelect({
   id,
@@ -20,6 +24,7 @@ export default function CountrySearchSelect({
   placeholder = "Select a country",
   showDialCode = false,
   panelClassName = "",
+  triggerClassName,
 }: CountrySearchSelectProps) {
   const [open, setOpen] = useState(false);
   const [dropUp, setDropUp] = useState(false);
@@ -112,9 +117,11 @@ export default function CountrySearchSelect({
             ? `${selectedCountry.name} (${selectedCountry.phoneCode})`
             : undefined
         }
-        className={`flex min-h-11 w-full items-center justify-between rounded-xl border border-slate-200 bg-[#F7FAFF] py-3 text-left text-base text-slate-800 outline-none transition focus:border-[#1670F5] focus:bg-white focus:ring-2 focus:ring-[#1670F5]/20 focus:shadow-[0_0_0_1px_#1670F5] sm:text-sm ${
-          showDialCode ? "gap-1.5 px-2.5" : "gap-2 px-3.5"
-        }`}
+        className={
+          triggerClassName
+            ? triggerClassName
+            : `${defaultTriggerClass} ${showDialCode ? "gap-1.5 px-2.5" : "gap-2 px-3.5"}`
+        }
         aria-haspopup="listbox"
         aria-expanded={open}
       >

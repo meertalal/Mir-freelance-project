@@ -6,6 +6,7 @@ import Seo from "../seo/Seo";
 import PageLoader from "../shared/PageLoader";
 import CookieConsent from "../shared/CookieConsent";
 import SeoRedirectHandler from "../seo/SeoRedirectHandler";
+import AutoRevealRoot from "../shared/AutoRevealRoot";
 
 export default function MainLayout() {
   const location = useLocation();
@@ -33,7 +34,9 @@ export default function MainLayout() {
       <Navbar />
       <main>
         <Suspense fallback={<PageLoader />}>
-          <Outlet />
+          <AutoRevealRoot mode="site">
+            <Outlet />
+          </AutoRevealRoot>
         </Suspense>
       </main>
       <Footer />
