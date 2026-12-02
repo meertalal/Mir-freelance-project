@@ -72,7 +72,7 @@ export function FeedbackDetailModal({
     onSaveNote();
   };
 
-  return createPortal(
+  const modal = (
     <div
       className="fixed inset-0 z-[70] flex items-end justify-center bg-[#092F58]/55 p-0 backdrop-blur-sm sm:items-center sm:p-5"
       onMouseDown={(event) => {
@@ -287,7 +287,9 @@ export function FeedbackDetailModal({
           </div>
         </form>
       </section>
-    </div>,
-    document.body,
+    </div>
   );
+
+  if (typeof document === "undefined") return modal;
+  return createPortal(modal, document.body);
 }
