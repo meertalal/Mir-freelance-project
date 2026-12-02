@@ -1,12 +1,13 @@
 import type { SelectHTMLAttributes } from "react";
 import { ArrowRight, ChevronDown, LoaderCircle } from "lucide-react";
 import CountrySearchSelect from "./CountrySearchSelect";
-import LetsTalkField, {
+import LetsTalkField from "./LetsTalkField";
+import {
   letsTalkCountryTriggerClass,
   letsTalkFieldClass,
   letsTalkLabelClass,
   letsTalkTextareaClass,
-} from "./LetsTalkField";
+} from "./lets-talk.styles";
 import { letsTalkSelectClass } from "./lets-talk.styles";
 import { useProjectStartForm } from "./useProjectStartForm";
 import {

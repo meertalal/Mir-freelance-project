@@ -1,13 +1,6 @@
 import type { ReactNode } from "react";
 import { letsTalkLabelClass } from "./lets-talk.styles";
 
-export {
-  letsTalkFieldClass,
-  letsTalkLabelClass,
-  letsTalkCountryTriggerClass,
-  letsTalkTextareaClass,
-} from "./lets-talk.styles";
-
 type LetsTalkFieldProps = {
   label: string;
   required?: boolean;

@@ -218,9 +218,9 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
     // When a rate is unavailable, the displayed amount is empty and the stored form.revenue
     // is the canonical USD amount from the loaded item, so use it directly rather than
     // treating the (empty) localRevenue as USD.
-    const computedUsd = hasRevenueRate && exchangeRates
+    const computedUsd = (hasRevenueRate && exchangeRates
       ? convertLocalRevenueToUsd(localRevenue, form.currency, exchangeRates)
-      : Number(item?.revenue) || 0;
+      : null) ?? (Number(item?.revenue) || 0);
     setSaving(true);
     setError("");
     try {
