@@ -15,6 +15,7 @@ export const BlogPostPage = lazy(() => import("../pages/BlogPostPage"));
 export const LegalPage = lazy(() => import("../pages/LegalPage"));
 export const ThankYouPage = lazy(() => import("../pages/ThankYouPage"));
 export const NotFoundPage = lazy(() => import("../pages/NotFoundPage"));
+export const FiveUPage = lazy(() => import("../pages/FiveUPage"));
 
 // Admin
 export const AdminLoginPage = lazy(

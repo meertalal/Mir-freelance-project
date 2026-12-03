@@ -37,9 +37,19 @@ import {
   ServiceDetailPage,
   ServicesPage,
   ThankYouPage,
+  FiveUPage,
 } from "./lazy-pages";
 
 export const router = createBrowserRouter([
+  {
+    path: "/5u",
+    element: (
+      <Suspense fallback={<PageLoader />}>
+        <FiveUPage />
+      </Suspense>
+    ),
+    errorElement: <RouteErrorPage />,
+  },
   {
     path: "/",
     element: <MainLayout />,

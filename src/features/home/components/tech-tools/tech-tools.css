@@ -1,3 +1,14 @@
+.tech-section-header {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .tech-section-header {
+    max-width: none;
+  }
+}
+
 .tech-orbit-node {
   animation: techOrbitFloat 4.5s ease-in-out infinite;
 }
