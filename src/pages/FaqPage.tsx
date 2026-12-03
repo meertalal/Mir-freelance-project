@@ -1,17 +1,13 @@
 import { Headset, HelpCircle, MessageSquare, Rocket, Wallet } from "lucide-react";
 import { useMemo } from "react";
-import { Link } from "react-router-dom";
-import PageHeroCompact from "../components/shared/PageHeroCompact";
-import CtaBanner from "../components/shared/CtaBanner";
 import JsonLd from "../components/seo/JsonLd";
-import FaqCategory from "../features/faq/components/FaqCategory";
-import {
-  faqCategories,
-  faqPageCopy,
-} from "../features/faq/data/faq-page.data";
+import FaqHero from "../features/faq/components/FaqHero";
+import FaqSection from "../features/faq/components/FaqSection";
+import { faqCategories } from "../features/faq/data/faq-page.data";
 import type { FaqPageItem } from "../features/faq/data/faq-page.data";
 import { siteUrl } from "../data/seo.data";
 import { innerContainerClass } from "../components/shared/section.styles";
+import LinkButton from "../components/ui/LinkButton";
 import { useFaqs } from "../features/faq/useFaqs";
 
 const categoryIcons = { "Getting Started": Rocket, "Services & Pricing": Wallet, "Process & Communication": MessageSquare, "Support & Aftercare": Headset };
@@ -46,22 +42,7 @@ export default function FaqPage() {
   return (
     <>
       <JsonLd data={faqStructuredData} />
-      <PageHeroCompact
-        eyebrow={faqPageCopy.eyebrow}
-        eyebrowIcon={HelpCircle}
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "FAQ" }]}
-        title={faqPageCopy.title}
-        highlight={faqPageCopy.highlight}
-        subtitle={faqPageCopy.subtitle}
-        description={faqPageCopy.description}
-        chips={faqPageCopy.chips}
-        primaryCta={{
-          label: "Get a Free Quote",
-          href: "/contact",
-          showArrow: true,
-        }}
-        secondaryCta={{ label: "View Pricing", href: "/pricing" }}
-      />
+      <FaqHero />
 
       <section
         aria-label="FAQ categories"
@@ -74,27 +55,19 @@ export default function FaqPage() {
             Jump to
           </span>
           {categories.map((category) => (
-            <Link
+            <LinkButton
               key={category.id}
               to={"/faq#" + category.id}
-              className="inline-flex min-h-9 items-center rounded-full border border-[#DCE9FF] bg-[#F7FAFF] px-3.5 font-inter text-xs font-semibold text-[#0f2c56] transition hover:border-[#5882E8] hover:bg-white hover:text-[#1670F5]"
+              variant="secondary"
+              className="!min-h-9 !rounded-full !px-3.5 !text-xs !font-semibold !normal-case !tracking-normal"
             >
               {category.title}
-            </Link>
+            </LinkButton>
           ))}
         </div>
       </section>
 
-      {categories.map((category, index) => (
-        <FaqCategory key={category.id} category={category} index={index} />
-      ))}
-
-      <CtaBanner
-        centered
-        eyebrow="Still Have Questions?"
-        title="Ask Me Anything Before You Commit"
-        description="No pressure and no sales script. Send your question and I will reply within one business day."
-      />
+      <FaqSection categories={categories} />
     </>
   );
 }

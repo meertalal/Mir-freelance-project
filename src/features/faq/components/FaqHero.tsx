@@ -1,0 +1,115 @@
+import {
+  BadgeHelp,
+  CheckCircle2,
+  HeartHandshake,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import LinkButton from "../../../components/ui/LinkButton";
+
+const trustItems = [
+  { label: "Quick Answers", Icon: BadgeHelp },
+  { label: "Transparent Process", Icon: CheckCircle2 },
+  { label: "Friendly Support", Icon: HeartHandshake },
+] as const;
+
+export default function FaqHero() {
+  return (
+    <section
+      aria-labelledby="faq-hero-title"
+      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F5F9FF_58%,#F7FAFF_100%)] px-4 py-8 min-[480px]:px-5 sm:px-6 sm:py-12 lg:px-8 lg:py-14 xl:px-12 xl:py-16"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_48%,rgba(217,233,255,0.58)_0%,rgba(217,233,255,0.18)_28%,transparent_54%)]"
+      />
+
+      <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-8 md:gap-10 lg:grid-cols-[1fr_1fr] lg:gap-8 xl:gap-12">
+        <div className="relative z-10 min-w-0 motion-safe:animate-page-reveal">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-6 flex items-center gap-2 font-inter text-xs text-[#526987] sm:text-sm"
+          >
+            <Link to="/" className="transition-colors hover:text-[#092F58]">
+              Home
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="font-semibold text-[#10234B]">
+              FAQ
+            </span>
+          </nav>
+
+          <p className="font-inter text-xs font-semibold uppercase tracking-[0.16em] text-[#2878D8]">
+            FREQUENTLY ASKED QUESTIONS
+          </p>
+
+          <h1
+            id="faq-hero-title"
+            className="mt-4 max-w-[650px] font-sora text-[2.375rem] font-bold leading-[1.1] tracking-[-0.035em] text-[#102B50] sm:text-5xl lg:text-[3.5rem] 2xl:text-[4rem]"
+          >
+            <span className="block">Have Questions?</span>
+            <span className="block">We&apos;re Here to Help</span>
+          </h1>
+
+          <p className="mt-5 max-w-[590px] font-inter text-[15px] leading-7 text-[#64748B] sm:text-[17px] sm:leading-[1.7]">
+            Find quick answers about our services, processes, pricing, and
+            project delivery. If you still need help, feel free to reach out to
+            us anytime.
+          </p>
+
+          <div className="mt-7 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:items-center">
+            <LinkButton
+              to="/contact"
+              showArrow
+              className="!min-h-12 !rounded-full !border-[#102B50] !bg-[#102B50] !px-6 !text-sm !font-semibold !normal-case !tracking-normal hover:!border-[#2878D8] hover:!bg-[#2878D8]"
+            >
+              Contact Us
+            </LinkButton>
+            <LinkButton
+              to="/contact#book-a-call"
+              variant="secondary"
+              className="!min-h-12 !rounded-full !px-6 !text-sm !font-semibold !normal-case !tracking-normal !text-[#102B50] !shadow-[0_8px_24px_rgba(15,48,91,0.08)]"
+            >
+              Ask a Question
+            </LinkButton>
+          </div>
+
+          <ul className="mt-7 flex flex-wrap items-center gap-y-3 font-inter text-xs font-medium text-[#526987] sm:text-[13px]">
+            {trustItems.map(({ label, Icon }, index) => (
+              <li key={label} className="flex items-center">
+                <span className="inline-flex items-center gap-2 pr-4 sm:pr-5">
+                  <Icon
+                    size={16}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                    className="shrink-0 text-[#2878D8]"
+                  />
+                  {label}
+                </span>
+                {index < trustItems.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="mr-4 hidden h-5 w-px bg-[#D7E3F2] sm:mr-5 sm:block"
+                  />
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="relative isolate mx-auto w-full max-w-[700px] min-w-0 motion-safe:animate-page-reveal lg:max-w-none">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[12%] z-0 rounded-full bg-[#DCEBFF]/70 blur-3xl"
+          />
+          <img
+            src="/image/faqs-page/3d-laptop-faq-illustration.webp"
+            alt="Laptop displaying frequently asked questions, surrounded by floating support and question icons"
+            loading="eager"
+            decoding="async"
+            className="relative z-10 h-auto max-h-[560px] w-full object-contain"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
