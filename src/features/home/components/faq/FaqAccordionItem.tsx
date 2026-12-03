@@ -9,10 +9,12 @@ import {
 } from "./faq.styles";
 
 type FaqAccordionItemProps = {
-  item: HomeFaqItem;
+  item: Pick<HomeFaqItem, "id" | "question" | "answer">;
   index: number;
   isOpen: boolean;
   onToggle: () => void;
+  idPrefix?: string;
+  anchorId?: string;
 };
 
 /** FAQ row: index · question · +/- — expand stays clean (SRP). */
@@ -21,13 +23,17 @@ export default function FaqAccordionItem({
   index,
   isOpen,
   onToggle,
+  idPrefix,
+  anchorId,
 }: FaqAccordionItemProps) {
-  const panelId = `faq-panel-${item.id}`;
-  const buttonId = `faq-button-${item.id}`;
+  const itemId = idPrefix ?? item.id;
+  const panelId = `faq-panel-${itemId}`;
+  const buttonId = `faq-button-${itemId}`;
 
   return (
     <div
-      className={`${faqItemBaseClass} ${isOpen ? faqItemOpenClass : faqItemClosedClass}`}
+      id={anchorId}
+      className={`${faqItemBaseClass} ${isOpen ? faqItemOpenClass : faqItemClosedClass} ${anchorId ? "scroll-mt-24" : ""}`}
     >
       <button
         id={buttonId}
