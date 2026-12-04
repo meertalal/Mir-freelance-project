@@ -65,6 +65,3 @@ export const floatingCardIcons = {
   layers: Layers3,
   globe: Globe2,
 } as const;
-
-// Type for floating card icon keys
-export type FloatingCardIconKey = keyof typeof floatingCardIcons;

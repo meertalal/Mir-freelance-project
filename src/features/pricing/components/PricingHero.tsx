@@ -1,6 +1,7 @@
 import { BadgeCheck, Clock3, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import LinkButton from "../../../components/ui/LinkButton";
+import { compactPageHeroFromTopClass, pageHeroViewportClass, pageHeroViewportContentClass } from "../../../components/shared/section.styles";
 
 const trustItems = [
   { label: "Clear & Transparent", Icon: ShieldCheck },
@@ -12,14 +13,14 @@ export default function PricingHero() {
   return (
     <section
       aria-labelledby="pricing-hero-title"
-      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F5F9FF_58%,#F7FAFF_100%)] px-4 py-8 min-[480px]:px-5 sm:px-6 sm:py-12 lg:px-8 lg:py-14 xl:px-12 xl:py-16"
+      className={`relative isolate overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F5F9FF_58%,#F7FAFF_100%)] px-4 py-8 min-[480px]:px-5 sm:px-6 sm:py-12 lg:px-8 lg:py-14 xl:px-12 xl:py-16 ${compactPageHeroFromTopClass} ${pageHeroViewportClass}`}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_48%,rgba(217,233,255,0.58)_0%,rgba(217,233,255,0.18)_28%,transparent_54%)]"
       />
 
-      <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-8 md:gap-10 lg:grid-cols-[0.94fr_1.06fr] lg:gap-8 xl:gap-12">
+      <div className={`relative mx-auto grid w-full max-w-[1280px] items-center gap-8 md:gap-10 lg:grid-cols-[0.94fr_1.06fr] lg:gap-8 xl:gap-12 ${pageHeroViewportContentClass}`}>
         <div className="relative z-10 min-w-0 motion-safe:animate-page-reveal">
           <nav
             aria-label="Breadcrumb"

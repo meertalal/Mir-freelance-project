@@ -1,6 +1,6 @@
 import { apiRequest } from "./client";
 
-export type SiteSettingsSocial = {
+type SiteSettingsSocial = {
   linkedin: string;
   github: string;
   x: string;
@@ -9,7 +9,7 @@ export type SiteSettingsSocial = {
   youtube: string;
 };
 
-export type SiteSettingsSeo = {
+type SiteSettingsSeo = {
   title: string;
   description: string;
   og_image: string;

@@ -9,6 +9,9 @@ import { useSiteSettings } from "../../site-settings/useSiteSettings";
 import {
   innerContainerClass,
   innerSectionClass,
+  pageHeroFromTopClass,
+  pageHeroViewportClass,
+  pageHeroViewportContentClass,
 } from "../../../components/shared/section.styles";
 
 const floatCardClass =
@@ -26,7 +29,7 @@ export default function AboutHero() {
   const review = useTestimonials()[0];
 
   return (
-    <section className={`${innerSectionClass} bg-[#F7FAFF]`}>
+    <section className={`${innerSectionClass} ${pageHeroFromTopClass} ${pageHeroViewportClass} bg-[#F7FAFF]`}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <img
           src="/image/background-image/global-network-wave-background.webp"
@@ -36,7 +39,7 @@ export default function AboutHero() {
         <div className="absolute inset-0 bg-gradient-to-b from-white/55 via-white/15 to-white/60" />
       </div>
 
-      <div className={`${innerContainerClass} relative`}>
+      <div className={`${innerContainerClass} relative ${pageHeroViewportContentClass}`}>
         <div className="mx-auto max-w-3xl text-center motion-safe:animate-page-reveal">
           <div className="flex items-center justify-center gap-2 sm:gap-3">
             <span aria-hidden="true" className="h-px w-5 shrink-0 bg-[#092f58] sm:w-8" />

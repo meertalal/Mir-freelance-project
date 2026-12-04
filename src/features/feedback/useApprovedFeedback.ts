@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { apiUrl } from "../admin/api/client";
 
-export type PublicFeedback = {
+type PublicFeedback = {
   id: number;
   author: string;
   role: string;

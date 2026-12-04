@@ -3,7 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import LinkButton from "../ui/LinkButton";
 import SocialFollowRow from "./SocialFollowRow";
 import type { TrustItem } from "./TrustRow";
-import { innerContainerClass, innerSectionClass } from "./section.styles";
+import { innerContainerClass, innerSectionClass, pageHeroFromTopClass, pageHeroViewportClass, pageHeroViewportContentClass } from "./section.styles";
 
 type HeroCta = {
   label: string;
@@ -77,7 +77,7 @@ export default function PageHeroCentered({
   return (
     <section
       aria-labelledby="page-hero-title"
-      className={innerSectionClass + " bg-[linear-gradient(180deg,#FFFFFF_0%,#F5F9FF_55%,#F7FAFF_100%)]"}
+      className={innerSectionClass + " " + pageHeroFromTopClass + " " + pageHeroViewportClass + " bg-[linear-gradient(180deg,#FFFFFF_0%,#F5F9FF_55%,#F7FAFF_100%)]"}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <img
@@ -104,7 +104,7 @@ export default function PageHeroCentered({
         })}
       </div>
 
-      <div className={innerContainerClass + " relative"}>
+      <div className={innerContainerClass + " relative " + pageHeroViewportContentClass}>
         <div className="mx-auto max-w-4xl text-center motion-safe:animate-page-reveal">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#D6E4F7] bg-white/90 px-3.5 py-1.5 shadow-[0_4px_16px_rgba(15,48,91,0.06)] backdrop-blur-sm">
             <EyebrowIcon size={14} aria-hidden="true" className="text-[#1670F5]" />

@@ -7,9 +7,9 @@ import {
 } from "react";
 import type { SiteTestimonial } from "../../../content/useContent";
 
-export type FanSlot = "left" | "center" | "right";
+type FanSlot = "left" | "center" | "right";
 
-export type FanSlide = {
+type FanSlide = {
   item: SiteTestimonial;
   slot: FanSlot;
   key: string;

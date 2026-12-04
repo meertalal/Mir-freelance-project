@@ -3,7 +3,7 @@ import { defaultImage, siteName, siteUrl } from "../data/seo.data";
 import { apiUrl } from "../features/admin/api/client";
 import { resolveImageUrl } from "../utils/resolveImageUrl";
 
-export type PageSeo = {
+type PageSeo = {
   title: string;
   description: string;
   path: string;

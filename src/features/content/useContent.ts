@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { sharedServices, sharedTestimonials } from "../../data/site.data";
 
-export type SiteService = {
+type SiteService = {
   id: string;
   title: string;
   description: string;

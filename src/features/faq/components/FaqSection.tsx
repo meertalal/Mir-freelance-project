@@ -27,24 +27,9 @@ export default function FaqSection({ categories }: FaqSectionProps) {
   );
 
   return (
-    <section
-      aria-labelledby="faq-common-questions-title"
-      className="bg-[#F7FAFF] px-4 py-12 min-[480px]:px-5 sm:px-6 sm:py-16 lg:py-20"
-    >
+    <section className="bg-[#F7FAFF] px-4 py-12 min-[480px]:px-5 sm:px-6 sm:py-16 lg:py-20">
       <div className="mx-auto w-full max-w-[880px]">
-        <header className="text-center">
-          <p className="font-inter text-[11px] font-semibold uppercase tracking-[0.17em] text-[#2878D8] sm:text-xs">
-            FAQS
-          </p>
-          <h2
-            id="faq-common-questions-title"
-            className="mt-3 font-sora text-3xl font-bold leading-tight tracking-[-1.5px] text-[#102B50] sm:text-[2.625rem] lg:text-5xl"
-          >
-            Common Questions
-          </h2>
-        </header>
-
-        <div className="mt-8 flex flex-col gap-3 sm:mt-10">
+        <div className="flex flex-col gap-3">
           {categories.map((category, index) => (
             <FaqCategory
               key={category.id}

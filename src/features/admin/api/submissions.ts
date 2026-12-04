@@ -23,7 +23,7 @@ export type ContactSubmission = {
   deleted_at: string | null;
 };
 
-export type SubmissionListMeta = {
+type SubmissionListMeta = {
   total: number;
   page: number;
   per_page: number;

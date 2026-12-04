@@ -10,7 +10,7 @@ export type AdminFeedback = {
 
 export type FeedbackStatus = "all" | "pending" | "reviewed" | "approved" | "rejected" | "flagged";
 
-export type PaginatedFeedback = {
+type PaginatedFeedback = {
   data: AdminFeedback[];
   meta: {
     total: number;
@@ -29,8 +29,6 @@ const statuses: Record<FeedbackStatus, string | undefined> = {
   rejected: "rejected",
   flagged: "flagged",
 };
-
-export { apiRequest };
 
 export function listFeedback(
   token: string,

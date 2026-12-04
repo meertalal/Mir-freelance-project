@@ -4,7 +4,7 @@ import { apiUrl } from "../admin/api/client";
 import { blogPosts as fallbackBlogPosts, type BlogPost } from "../blog/data/blog.data";
 import { caseStudies as fallbackCaseStudies, type CaseStudy } from "../portfolio/data/case-studies.data";
 
-export type SiteBlogPost = BlogPost & {
+type SiteBlogPost = BlogPost & {
   coverImage?: string;
   coverImageAlt?: string;
   authorName?: string;

@@ -16,9 +16,14 @@ import {
 } from "../../../components/shared/section.styles";
 import { submitFeedback } from "../../feedback/feedback.service";
 import { useApprovedFeedback } from "../../feedback/useApprovedFeedback";
+import {
+  letsTalkFieldClass,
+  letsTalkLabelClass,
+  letsTalkSelectClass,
+  letsTalkTextareaClass,
+} from "../../home/components/lets-talk/lets-talk.styles";
 
-const fieldClass =
-  "w-full min-h-11 rounded-xl border border-slate-200 bg-[#F7FAFF] px-3.5 py-3 text-base text-slate-800 outline-none transition focus:border-[#1670F5] focus:bg-white focus:ring-2 focus:ring-[#1670F5]/20 sm:text-sm";
+const fieldClass = letsTalkFieldClass;
 
 const initialForm = { fullName: "", email: "", company: "", designation: "", service: "", message: "" };
 
@@ -101,17 +106,8 @@ export default function ServicesFeedback() {
     <section
       id="client-feedback"
       aria-labelledby="client-feedback-title"
-      className={`${innerSectionClass} bg-[#EAF2FF]`}
+      className={`${innerSectionClass} bg-[#F7FAFF]`}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-8 h-64 w-64 rounded-full bg-white/60 blur-3xl motion-safe:animate-float-soft"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-[#DCE9FF]/70 blur-3xl"
-      />
-
       <div
         className={`relative z-10 ${innerContainerClass} grid items-start gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16`}
       >
@@ -197,25 +193,28 @@ export default function ServicesFeedback() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="rounded-[1.75rem] border border-[#E6EEF9] bg-white p-5 shadow-[0_18px_50px_rgba(15,48,91,0.08)] sm:p-7 lg:p-8"
+            className="rounded-[1.35rem] bg-[#EEF4FB] p-6 sm:p-7 lg:p-8"
           >
-            <div className="mb-6 flex items-start gap-3">
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#1670F5]">
+            <div className="mb-6 flex items-start gap-3 border-b border-[#D9E4F0] pb-5 sm:mb-7">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#092f58] text-white">
                 <MessageSquareQuote size={20} aria-hidden="true" />
               </span>
               <div>
+                <p className="mb-1 font-playfair text-[10px] font-bold uppercase tracking-[0.16em] text-[#526987]">
+                  Client feedback
+                </p>
                 <h3 className="font-montserrat text-xl font-bold text-[#10234B] sm:text-2xl">
                   {servicesFeedbackCopy.formTitle}
                 </h3>
-                <p className="mt-1 font-inter text-sm text-slate-500">
+                <p className="mt-1.5 font-inter text-sm leading-relaxed text-[#526987]">
                   {servicesFeedbackCopy.formSubtitle}
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2">
               <label className="block">
-                <span className="mb-1.5 block font-inter text-sm font-semibold text-slate-700 sm:text-xs">
+                <span className={letsTalkLabelClass}>
                   Your Name *
                 </span>
                 <input
@@ -232,7 +231,7 @@ export default function ServicesFeedback() {
               </label>
 
               <label className="block">
-                <span className="mb-1.5 block font-inter text-sm font-semibold text-slate-700 sm:text-xs">
+                <span className={letsTalkLabelClass}>
                   Email Address *
                 </span>
                 <input
@@ -248,7 +247,7 @@ export default function ServicesFeedback() {
               </label>
 
               <label className="block">
-                <span className="mb-1.5 block font-inter text-sm font-semibold text-slate-700 sm:text-xs">
+                <span className={letsTalkLabelClass}>
                   Organization / Company
                 </span>
                 <input
@@ -262,7 +261,7 @@ export default function ServicesFeedback() {
               </label>
 
               <label className="block">
-                <span className="mb-1.5 block font-inter text-sm font-semibold text-slate-700 sm:text-xs">
+                <span className={letsTalkLabelClass}>
                   Designation
                 </span>
                 <input
@@ -278,7 +277,7 @@ export default function ServicesFeedback() {
               </label>
 
               <label className="block sm:col-span-2">
-                <span className="mb-1.5 block font-inter text-sm font-semibold text-slate-700 sm:text-xs">
+                <span className={letsTalkLabelClass}>
                   Service Provided
                 </span>
                 <select
@@ -287,7 +286,7 @@ export default function ServicesFeedback() {
                   onChange={(event) =>
                     updateField("service", event.target.value)
                   }
-                  className={fieldClass}
+                  className={letsTalkSelectClass}
                 >
                   <option value="">Select a service</option>
                   {services.map((service) => (
@@ -299,7 +298,7 @@ export default function ServicesFeedback() {
               </label>
 
               <fieldset className="sm:col-span-2">
-                <legend className="mb-1.5 block font-inter text-sm font-semibold text-slate-700 sm:text-xs">
+                <legend className={letsTalkLabelClass}>
                   Your Rating *
                 </legend>
                 <div
@@ -342,7 +341,7 @@ export default function ServicesFeedback() {
               </fieldset>
 
               <label className="block sm:col-span-2">
-                <span className="mb-1.5 block font-inter text-sm font-semibold text-slate-700 sm:text-xs">
+                <span className={letsTalkLabelClass}>
                   Your Feedback *
                 </span>
                 <textarea
@@ -350,7 +349,7 @@ export default function ServicesFeedback() {
                   name="message"
                   value={form.message}
                   onChange={(event) => updateField("message", event.target.value)}
-                  className={`${fieldClass} min-h-32 resize-y`}
+                  className={`${letsTalkTextareaClass} min-h-32 resize-y`}
                   placeholder="Tell me about your experience working with me..."
                 />
               </label>
@@ -359,7 +358,7 @@ export default function ServicesFeedback() {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="group mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#092f58] px-5 font-inter text-sm font-bold text-white transition hover:bg-[#0f3d6e] disabled:cursor-not-allowed disabled:opacity-70"
+              className="group mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#092f58] px-7 font-inter text-sm font-semibold text-white transition duration-200 hover:bg-[#0f3d6e] disabled:cursor-not-allowed disabled:opacity-70"
             >
               {status === "loading" ? (
                 <>

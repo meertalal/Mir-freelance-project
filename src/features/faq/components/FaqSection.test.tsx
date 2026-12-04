@@ -19,8 +19,6 @@ describe("FaqSection", () => {
       .replace(/\s+/g, " ");
     const items = faqCategories.flatMap((category) => category.items);
 
-    expect(text).toContain("FAQS");
-    expect(text).toContain("Common Questions");
     expect(text).toContain("Have any other questions?");
     expect(html).toContain('href="/contact"');
     const controlIds = Array.from(

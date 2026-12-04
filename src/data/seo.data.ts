@@ -13,7 +13,7 @@ export type Breadcrumb = {
   path: string;
 };
 
-export type RouteSeo = {
+type RouteSeo = {
   title: string;
   description: string;
   path: string;
@@ -126,7 +126,7 @@ export const routeSeo: Record<string, RouteSeo> = {
   },
 };
 
-export function absoluteUrl(path: string) {
+function absoluteUrl(path: string) {
   return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
 }
 

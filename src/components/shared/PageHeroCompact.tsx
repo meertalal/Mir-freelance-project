@@ -3,7 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import { Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import LinkButton from "../ui/LinkButton";
-import { innerContainerClass, innerSectionClass } from "./section.styles";
+import { innerContainerClass, innerSectionClass, pageHeroFromTopClass, pageHeroViewportClass, pageHeroViewportContentClass } from "./section.styles";
 
 type HeroCta = {
   label: string;
@@ -41,7 +41,7 @@ type PageHeroCompactProps = {
   media?: HeroMedia;
 };
 
-const sectionClass = innerSectionClass + " bg-[linear-gradient(180deg,#FFFFFF_0%,#F3F8FF_60%,#F7FAFF_100%)]";
+const sectionClass = innerSectionClass + " " + pageHeroFromTopClass + " " + pageHeroViewportClass + " bg-[linear-gradient(180deg,#FFFFFF_0%,#F3F8FF_60%,#F7FAFF_100%)]";
 
 export default function PageHeroCompact({
   eyebrow,
@@ -83,7 +83,7 @@ export default function PageHeroCompact({
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#E3ECF8_1px,transparent_1px),linear-gradient(to_bottom,#E3ECF8_1px,transparent_1px)] [background-size:64px_64px] opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_5%,transparent_62%)]" />
       </div>
 
-      <div className={innerContainerClass + " relative"}>
+      <div className={innerContainerClass + " relative " + pageHeroViewportContentClass}>
         <div className="mx-auto max-w-4xl text-center motion-safe:animate-page-reveal">
           {breadcrumbs && breadcrumbs.length > 0 && (
             <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center justify-center gap-2 font-inter text-xs text-[#526987] sm:text-sm">

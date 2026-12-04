@@ -2,7 +2,7 @@ const API_URL = (
   (import.meta.env.VITE_API_URL as string | undefined) || ""
 ).replace(/\/+$/, "");
 
-export const TOKEN_STORAGE_KEY = "mir-talal-admin-token";
+const TOKEN_STORAGE_KEY = "mir-talal-admin-token";
 
 export class ApiError extends Error {
   readonly status: number;

@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { brand } from "../../data/site.data";
 
-export type SiteSettingsView = {
+type SiteSettingsView = {
   email: string;
   phone: string;
   whatsappHref: string;

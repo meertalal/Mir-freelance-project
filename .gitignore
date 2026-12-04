@@ -28,9 +28,11 @@ dist-ssr
 .claude/
 .cursor/
 .windsurf/
+.aider.tags.cache.v4/
 
 # Build info and local environment files
 *.tsbuildinfo
 .env
 .env.local
 .env.*.local
+.aider*

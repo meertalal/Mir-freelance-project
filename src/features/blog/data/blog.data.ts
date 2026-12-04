@@ -7,7 +7,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export type BlogSection = {
+type BlogSection = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
@@ -292,7 +292,3 @@ export const blogPosts: BlogPost[] = [
     ],
   },
 ];
-
-export function getBlogPost(slug: string | undefined) {
-  return blogPosts.find((post) => post.slug === slug);
-}
