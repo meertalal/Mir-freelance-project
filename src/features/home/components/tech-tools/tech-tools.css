@@ -1,86 +1,25 @@
-.tech-orbit-node {
-  animation: techOrbitFloat 4.5s ease-in-out infinite;
+.tech-orbit-spin {
+  animation: tech-orbit-spin 36s linear infinite;
 }
 
-.tech-orbit-enter {
-  animation: techOrbitEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.tech-orbit-face {
+  animation: tech-orbit-spin 36s linear infinite reverse;
 }
 
-.tech-orbit-enter-up {
-  animation-name: techOrbitEnterUp;
-}
-
-.tech-orbit-enter-down {
-  animation-name: techOrbitEnterDown;
-}
-
-.tech-category-detail {
-  animation: techCategoryDetailReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes techOrbitFloat {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: translate3d(0, -7px, 0);
-  }
-}
-
-@keyframes techOrbitEnter {
-  from {
-    opacity: 0;
-    transform: scale(0.72);
-  }
-
+@keyframes tech-orbit-spin {
   to {
-    opacity: 1;
-    transform: scale(1);
+    transform: rotate(360deg);
   }
 }
 
-@keyframes techOrbitEnterUp {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.72);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes techOrbitEnterDown {
-  from {
-    opacity: 0;
-    transform: translate3d(0, -12px, 0) scale(0.72);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes techCategoryDetailReveal {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 8px, 0);
-  }
-
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+.tech-paused .tech-orbit-spin,
+.tech-paused .tech-orbit-face {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tech-orbit-node,
-  .tech-orbit-enter,
-  .tech-category-detail {
+  .tech-orbit-spin,
+  .tech-orbit-face {
     animation: none;
   }
 }

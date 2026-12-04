@@ -20,15 +20,9 @@ final class FeedbackController
 
     public function submit(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        $body = $request->getParsedBody();
-
-        if (!is_array($body)) {
-            throw new \App\Support\ValidationException(['body' => 'A JSON body is required.']);
-        }
-
         $this->rateLimits->enforce('feedback', ClientIp::fromRequest($request), 5, 3600, 'Too many feedback submissions. Please try again in an hour.');
 
-        $this->feedbackForms->create($body);
+        $this->feedbackForms->create(Json::body($request));
 
         return Json::write($response, [
             'message' => 'Thanks! Your feedback has been submitted for review.',

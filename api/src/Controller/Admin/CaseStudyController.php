@@ -5,60 +5,47 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Service\CaseStudyService;
-use App\Support\Json;
-use Psr\Http\Message\ResponseInterface;
-use Psr\Http\Message\ServerRequestInterface;
 
-final class CaseStudyController
+final class CaseStudyController extends AdminResourceController
 {
-    public function __construct(private readonly CaseStudyService $caseStudies) {}
-
-    public function index(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+    public function __construct(private readonly CaseStudyService $caseStudies)
     {
-        return Json::write($response, [
-            'data' => $this->caseStudies->adminList(),
-            'meta' => [
-                'status_counts' => $this->caseStudies->statusCounts(),
-            ],
-        ]);
     }
 
-    public function show(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    protected function records(): array
     {
-        return Json::write($response, [
-            'data' => $this->caseStudies->get((int) $args['id'])->toArray(),
-        ]);
+        return $this->caseStudies->adminList();
     }
 
-    public function store(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+    protected function read(int $id): array
     {
-        $caseStudy = $this->caseStudies->create($this->body($request));
-
-        return Json::write($response, ['data' => $caseStudy->toArray()], 201);
+        return $this->caseStudies->get($id)->toArray();
     }
 
-    public function update(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    protected function storeRecord(array $input): array
     {
-        $caseStudy = $this->caseStudies->update((int) $args['id'], $this->body($request));
-
-        return Json::write($response, ['data' => $caseStudy->toArray()]);
+        return $this->caseStudies->create($input)->toArray();
     }
 
-    public function destroy(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    protected function updateRecord(int $id, array $input): array
     {
-        $this->caseStudies->delete((int) $args['id']);
-
-        return Json::write($response, ['message' => 'Case study deleted.']);
+        return $this->caseStudies->update($id, $input)->toArray();
     }
 
-    /** @return array<string, mixed> */
-    private function body(ServerRequestInterface $request): array
+    protected function deleteRecord(int $id): void
     {
-        $body = $request->getParsedBody();
-        if (!is_array($body)) {
-            throw new \App\Support\ValidationException(['body' => 'A JSON body is required.']);
-        }
+        $this->caseStudies->delete($id);
+    }
 
-        return $body;
+    protected function deletedMessage(): string
+    {
+        return 'Case study deleted.';
+    }
+
+    protected function indexMeta(): ?array
+    {
+        return [
+            'status_counts' => $this->caseStudies->statusCounts(),
+        ];
     }
 }

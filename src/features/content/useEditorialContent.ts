@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { Bot, Code2, Gauge, Rocket, ClipboardList, PenLine, type LucideIcon } from "lucide-react";
-import { apiUrl } from "../admin/api/client";
+import { publicJson } from "../admin/api/client";
 import { blogPosts as fallbackBlogPosts, type BlogPost } from "../blog/data/blog.data";
 import { caseStudies as fallbackCaseStudies, type CaseStudy } from "../portfolio/data/case-studies.data";
 
@@ -89,17 +89,19 @@ function readTime(text: string) {
 }
 
 function mapBlog(row: BlogRow, index: number): SiteBlogPost {
-  const article = parseArticle(row.body || row.excerpt, row.excerpt);
+  const excerpt = row.excerpt ?? "";
+  const body = row.body || excerpt;
+  const article = parseArticle(body, excerpt);
   const date = new Date(row.updated_at || row.created_at);
   const validDate = Number.isNaN(date.getTime()) ? new Date() : date;
   return {
     slug: row.slug,
     title: row.title,
-    excerpt: row.excerpt,
+    excerpt,
     category: row.category,
     date: validDate.toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" }),
     dateTime: validDate.toISOString().slice(0, 10),
-    readTime: readTime(row.body || row.excerpt),
+    readTime: readTime(body),
     Icon: iconMap[row.icon] ?? PenLine,
     coverClass: coverClasses[index % coverClasses.length],
     coverImage: row.cover_image,
@@ -141,12 +143,16 @@ const emit = () => listeners.forEach((listener) => listener());
 
 async function loadBlogFeed() {
   try {
-    const response = await fetch(apiUrl("/api/blog"), { headers: { Accept: "application/json" } });
-    if (!response.ok) return;
-    const blogPayload = await response.json();
+    const blogPayload = await publicJson<{ data?: BlogRow[] }>("/api/blog");
     if (Array.isArray(blogPayload?.data)) {
       const remoteRows = blogPayload.data as BlogRow[];
-      const remotePosts: SiteBlogPost[] = remoteRows.map((row, index) => mapBlog(row, index));
+      const remotePosts: SiteBlogPost[] = remoteRows.flatMap((row, index) => {
+        try {
+          return row?.slug && row.title ? [mapBlog(row, index)] : [];
+        } catch {
+          return [];
+        }
+      });
       const remoteSlugs = new Set(remotePosts.map((post) => post.slug));
       posts = [...remotePosts, ...fallbackBlogPosts.filter((post) => !remoteSlugs.has(post.slug))];
       blogRemote = true;
@@ -158,26 +164,28 @@ async function loadBlogFeed() {
 
 async function loadCaseStudyFeed() {
   try {
-    const response = await fetch(apiUrl("/api/case-studies"), { headers: { Accept: "application/json" } });
-    if (!response.ok) return;
-    const casePayload = await response.json();
+    const casePayload = await publicJson<{ data?: CaseStudyRow[] }>("/api/case-studies");
     if (Array.isArray(casePayload?.data)) {
       const remoteRows = casePayload.data as CaseStudyRow[];
-      const remoteStudies: SiteCaseStudy[] = remoteRows.map((row) => {
-        const tags = row.project_type.split(/[,|]/).map((tag) => tag.trim()).filter(Boolean);
-        return {
+      const remoteStudies: SiteCaseStudy[] = remoteRows.flatMap((row) => {
+        if (!row?.slug || !row.title) return [];
+        const projectType = row.project_type ?? "";
+        const tags = projectType.split(/[,|]/).map((tag) => tag.trim()).filter(Boolean);
+        const updated = new Date(row.updated_at);
+        const year = Number.isNaN(updated.getTime()) ? "" : String(updated.getFullYear());
+        return [{
           id: row.slug, slug: row.slug, title: row.title, excerpt: row.excerpt,
           coverImage: row.cover_image, coverImageAlt: row.cover_image_alt,
           body: row.body,
-          industry: row.project_type || "Project", year: new Date(row.updated_at).getFullYear().toString(),
+          industry: projectType || "Project", year,
           duration: "", services: tags, overview: row.body || row.excerpt,
           challenge: row.challenge, challengePoints: [], solution: row.solution,
           solutionPoints: [], stack: [], results: row.results ? [{ value: row.results, label: "Results" }] : [],
-          deliverables: [], testimonialId: "", projectType: row.project_type,
+          deliverables: [], testimonialId: "", projectType,
           clientCompany: row.client_company, clientName: row.client_name,
           clientRole: row.client_role, clientWebsite: row.client_website,
           managedByCms: true,
-        };
+        }];
       });
       const remoteSlugs = new Set(remoteStudies.map((study) => study.slug));
       studies = [...remoteStudies, ...fallbackStudies.filter((study) => !remoteSlugs.has(study.slug))];

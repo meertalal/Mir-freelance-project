@@ -3,10 +3,6 @@ import {
   PenLine,
   Code2,
   Rocket,
-  Zap,
-  ShieldCheck,
-  Clock3,
-  RefreshCw,
 } from "lucide-react";
 
 export const workingProcessCopy = {
@@ -52,28 +48,5 @@ export const workingProcessSteps = [
       "Launch your project smoothly and provide ongoing support, updates and maintenance.",
     duration: "Ongoing",
     Icon: Rocket,
-  },
-] as const;
-
-export const workingProcessHighlights = [
-  {
-    id: "transparent",
-    title: "Transparent & Collaborative",
-    Icon: Zap,
-  },
-  {
-    id: "quality",
-    title: "Quality-First Approach",
-    Icon: ShieldCheck,
-  },
-  {
-    id: "delivery",
-    title: "On-Time Delivery",
-    Icon: Clock3,
-  },
-  {
-    id: "support",
-    title: "Ongoing Support",
-    Icon: RefreshCw,
   },
 ] as const;

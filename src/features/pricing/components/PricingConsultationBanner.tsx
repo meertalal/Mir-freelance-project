@@ -5,7 +5,13 @@ import { pricingConsultationCopy } from "../data/pricing.data";
 /**
  * Pastel-gradient contact CTA banner positioned beneath the pricing cards.
  */
-export default function PricingConsultationBanner() {
+export default function PricingConsultationBanner({
+  ctaLabel = pricingConsultationCopy.ctaLabel,
+  ctaHref = pricingConsultationCopy.ctaHref,
+}: {
+  ctaLabel?: string;
+  ctaHref?: string;
+}) {
   return (
     <div className="pricing-consultation-gradient mt-5 rounded-[22px] px-6 py-9 text-center sm:mt-6 sm:rounded-[26px] sm:px-10 sm:py-11">
       <div className="flex items-center justify-center">
@@ -34,10 +40,10 @@ export default function PricingConsultationBanner() {
 
       <div className="mt-6 flex justify-center">
         <Link
-          to={pricingConsultationCopy.ctaHref}
+          to={ctaHref}
           className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#092F58] px-7 py-3 font-inter text-[13.5px] font-semibold text-white no-underline transition-colors duration-200 hover:bg-[#1670F5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8]"
         >
-          {pricingConsultationCopy.ctaLabel}
+          {ctaLabel}
         </Link>
       </div>
     </div>

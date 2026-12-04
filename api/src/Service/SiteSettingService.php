@@ -6,10 +6,13 @@ namespace App\Service;
 
 use App\Entity\SiteSetting;
 use App\Repository\SiteSettingRepository;
+use App\Support\ReadsInput;
 use App\Support\ValidationException;
 
 final class SiteSettingService
 {
+    use ReadsInput;
+
     private const URL_FIELDS = [
         'whatsapp_href' => 'WhatsApp link',
         'linkedin' => 'LinkedIn URL',
@@ -132,15 +135,6 @@ final class SiteSettingService
         $this->settings->save($settings);
 
         return $settings;
-    }
-
-    private function text(mixed $value): string
-    {
-        if (!is_scalar($value)) {
-            return '';
-        }
-
-        return trim((string) $value);
     }
 
     private function isHttpUrl(string $value): bool

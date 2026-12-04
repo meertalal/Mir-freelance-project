@@ -7,7 +7,6 @@ namespace App\Controller;
 use App\Service\ContactService;
 use App\Support\ClientIp;
 use App\Support\Json;
-use App\Support\ValidationException;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -19,14 +18,8 @@ final class ContactController
 
     public function submit(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        $body = $request->getParsedBody();
-
-        if (!is_array($body)) {
-            throw new ValidationException(['body' => 'A JSON body is required.']);
-        }
-
         $this->contacts->submit(
-            $body,
+            Json::body($request),
             ClientIp::fromRequest($request),
             mb_substr($request->getHeaderLine('User-Agent'), 0, 500),
         );

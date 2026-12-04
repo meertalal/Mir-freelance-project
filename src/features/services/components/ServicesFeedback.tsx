@@ -15,6 +15,7 @@ import {
   innerSectionClass,
 } from "../../../components/shared/section.styles";
 import { submitFeedback } from "../../feedback/feedback.service";
+import { AppSelect } from "../../../components/ui/AppSelect";
 import { useApprovedFeedback } from "../../feedback/useApprovedFeedback";
 
 const fieldClass =
@@ -281,21 +282,13 @@ export default function ServicesFeedback() {
                 <span className="mb-1.5 block font-inter text-sm font-semibold text-slate-700 sm:text-xs">
                   Service Provided
                 </span>
-                <select
+                <AppSelect
                   name="service"
+                  label="Service provided"
                   value={form.service}
-                  onChange={(event) =>
-                    updateField("service", event.target.value)
-                  }
-                  className={fieldClass}
-                >
-                  <option value="">Select a service</option>
-                  {services.map((service) => (
-                    <option key={service.id} value={service.title}>
-                      {service.title}
-                    </option>
-                  ))}
-                </select>
+                  onChange={(value) => updateField("service", value)}
+                  options={[{ value: "", label: "Select a service" }, ...services.map((service) => ({ value: service.title, label: service.title }))]}
+                />
               </label>
 
               <fieldset className="sm:col-span-2">

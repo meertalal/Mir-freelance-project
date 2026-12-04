@@ -7,10 +7,13 @@ namespace App\Service;
 use App\Entity\Testimonial;
 use App\Repository\TestimonialRepository;
 use App\Support\ApiException;
+use App\Support\ReadsInput;
 use App\Support\ValidationException;
 
 final class TestimonialService
 {
+    use ReadsInput;
+
     public function __construct(private readonly TestimonialRepository $testimonials)
     {
     }
@@ -140,16 +143,7 @@ final class TestimonialService
         $testimonial->setRating($rating);
         $testimonial->setSortOrder($sortOrder);
 
-        $published = $input['is_published'] ?? true;
-        $testimonial->setPublished(
-            is_bool($published)
-                ? $published
-                : in_array(strtolower((string) $published), ['1', 'true', 'yes', 'on'], true),
-        );
+        $testimonial->setPublished($this->bool($input['is_published'] ?? true));
     }
 
-    private function text(mixed $value): string
-    {
-        return is_scalar($value) ? trim((string) $value) : '';
-    }
 }

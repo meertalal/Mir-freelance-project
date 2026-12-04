@@ -125,7 +125,7 @@ export function FeedbackRowActionsMenu({
                 type="button"
                 role="menuitem"
                 onClick={() => runAction(() => onConvert(item))}
-                className="block w-full rounded-lg px-3 py-2 text-left font-inter text-xs font-semibold text-[#1670F5] hover:bg-[#EAF2FF]"
+                className="block w-full rounded-lg px-3 py-2 text-left font-inter text-xs font-semibold text-[#2878D8] hover:bg-[#EAF2FF]"
               >
                 Convert to Testimonial
               </button>

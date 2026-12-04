@@ -39,6 +39,18 @@ export function apiUrl(path: string) {
   return `${API_URL}${path}`;
 }
 
+export async function publicJson<T>(path: string): Promise<T | null> {
+  try {
+    const response = await fetch(apiUrl(path), {
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) return null;
+    return (await response.json()) as T;
+  } catch {
+    return null;
+  }
+}
+
 export async function apiRequest<T>(
   path: string,
   options: RequestOptions = {},

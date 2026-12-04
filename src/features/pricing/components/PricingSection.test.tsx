@@ -37,7 +37,7 @@ describe("PricingSection", () => {
     expect(text).toContain("Contact Sales");
     expect(text).toContain("Have a website project in mind?");
     expect(text).toContain("Share your requirements and get a clear estimate.");
-    expect(text).toContain("Contact About Your Project");
+    expect(text).toContain("Get Started");
     expect(html).toContain('aria-pressed="true"');
     expect(html).toContain('href="/contact?plan=starter-plan"');
     expect(html).toContain('href="/contact"');

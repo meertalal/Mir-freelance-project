@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { Mail, RefreshCw } from "lucide-react";
 import { useAdminAuth } from "../context/adminAuth";
 import {
   listSubmissions,
@@ -8,14 +8,8 @@ import {
   type SubmissionStatus,
 } from "../api/submissions";
 import { ApiError } from "../api/client";
-import StatusBadge from "../components/StatusBadge";
-import {
-  adminCardClass,
-  adminFieldClass,
-  adminHeadingClass,
-  adminSecondaryButtonClass,
-  adminSubheadingClass,
-} from "../admin.styles";
+import { FeedbackMetricCard, feedbackSecondaryButtonClass } from "../components/feedback/FeedbackUiPrimitives";
+import { ModuleActions, ModuleHeader, ModulePager, ModuleSearch, ModuleTable, ModuleTabs, moduleCellClass, moduleHeadClass, moduleTableClass } from "../components/module/AdminListChrome";
 
 const statuses: SubmissionStatus[] = ["new", "read", "archived"];
 
@@ -28,6 +22,7 @@ function formatDate(value: string) {
 
 export default function AdminSubmissionsPage() {
   const { token } = useAdminAuth();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const rawStatus = searchParams.get("status");
   const status = statuses.includes(rawStatus as SubmissionStatus)
@@ -40,6 +35,7 @@ export default function AdminSubmissionsPage() {
   const [data, setData] = useState<SubmissionListResult | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [reloadVersion, setReloadVersion] = useState(0);
 
   useEffect(() => {
     if (!token) return;
@@ -64,7 +60,7 @@ export default function AdminSubmissionsPage() {
     return () => {
       cancelled = true;
     };
-  }, [token, page, status, search]);
+  }, [token, page, status, search, reloadVersion]);
 
   useEffect(() => {
     const trimmed = searchInput.trim();
@@ -119,159 +115,35 @@ export default function AdminSubmissionsPage() {
   const total = data?.meta.total ?? 0;
   const pages = data?.meta.pages ?? 0;
 
+  const allCount = counts ? counts.new + counts.read + counts.archived : 0;
+  const statusLabel = (value: SubmissionStatus) => value === "new" ? "New" : value === "read" ? "Read" : "Archived";
+
   return (
-    <div>
-      <h1 className={adminHeadingClass}>Messages</h1>
-      <p className={adminSubheadingClass}>
-        Every inquiry sent through the website contact form.
-      </p>
-
-      <div className="relative mt-5 max-w-md">
-        <Search
-          size={16}
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-slate-400"
-        />
-        <input
-          type="search"
-          value={searchInput}
-          onChange={(event) => setSearchInput(event.target.value)}
-          placeholder="Search name, email, company or message"
-          aria-label="Search messages"
-          className={`${adminFieldClass} pr-10 pl-10`}
-        />
-        {searchInput !== "" && (
-          <button
-            type="button"
-            onClick={() => setSearchInput("")}
-            aria-label="Clear search"
-            className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-          >
-            <X size={14} aria-hidden="true" />
-          </button>
-        )}
+    <div className="space-y-5">
+      <ModuleHeader eyebrow="Messages / Overview" title="Message Submissions" description="Manage and respond to messages, inquiries, and contact form submissions from your website." actions={<button type="button" onClick={() => { setLoading(true); setReloadVersion((version) => version + 1); }} className={feedbackSecondaryButtonClass}><RefreshCw size={15} className={loading ? "animate-spin" : ""} />Refresh</button>} />
+      {error && <p role="alert" className="rounded-xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</p>}
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <FeedbackMetricCard label="Total Messages" value={String(allCount)} detail="All submissions from website" tone="bg-[#EAF2FF] text-[#2878D8]" icon={<Mail size={20} />} />
+        <FeedbackMetricCard label="New Messages" value={String(counts?.new ?? 0)} detail="Unread and not yet replied" tone="bg-[#EAF2FF] text-[#2878D8]" icon={<Mail size={20} />} />
+        <FeedbackMetricCard label="Read" value={String(counts?.read ?? 0)} detail="Opened by the team" tone="bg-amber-50 text-amber-700" icon={<Mail size={20} />} />
+        <FeedbackMetricCard label="Archived" value={String(counts?.archived ?? 0)} detail="Closed submissions" tone="bg-[#EAF2FF] text-[#2878D8]" icon={<Mail size={20} />} />
+      </section>
+      <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+        <ModuleTabs value={status ?? "all"} onChange={(value) => setStatus(value === "all" ? null : value as SubmissionStatus)} tabs={[{ value: "all", label: "All Messages", count: allCount }, ...statuses.map((value) => ({ value, label: statusLabel(value), count: counts?.[value] ?? 0 }))]} />
+        <ModuleSearch value={searchInput} onChange={setSearchInput} placeholder="Search messages..." />
       </div>
-
-      <div className="mt-4 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => setStatus(null)}
-          className={`rounded-full px-3.5 py-2 font-inter text-sm font-semibold transition ${
-            status === null
-              ? "bg-[#092F58] text-white"
-              : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
-          }`}
-        >
-          All
-          {counts && (
-            <span className="ml-1.5 opacity-70">
-              {counts.new + counts.read + counts.archived}
-            </span>
-          )}
-        </button>
-
-        {statuses.map((value) => (
-          <button
-            key={value}
-            type="button"
-            onClick={() => setStatus(value)}
-            className={`rounded-full px-3.5 py-2 font-inter text-sm font-semibold capitalize transition ${
-              status === value
-                ? "bg-[#092F58] text-white"
-                : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
-            }`}
-          >
-            {value}
-            {counts && <span className="ml-1.5 opacity-70">{counts[value]}</span>}
-          </button>
-        ))}
-      </div>
-
-      <div className={`${adminCardClass} mt-5 overflow-hidden`}>
-        {loading && (
-          <p className="px-5 py-6 font-inter text-sm text-slate-500">Loading...</p>
-        )}
-
-        {!loading && error && (
-          <p className="px-5 py-6 font-inter text-sm text-rose-700">{error}</p>
-        )}
-
-        {!loading && !error && data && data.data.length === 0 && (
-          <p className="px-5 py-6 font-inter text-sm text-slate-500">
-            No messages in this view.
-          </p>
-        )}
-
-        {!loading && !error && data && data.data.length > 0 && (
-          <ul className="divide-y divide-slate-100">
-            {data.data.map((submission) => (
-              <li key={submission.id}>
-                <Link
-                  to={`/admin/submissions/${submission.id}`}
-                  className="grid gap-2 px-5 py-4 transition hover:bg-slate-50 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,0.8fr)_auto_auto] sm:items-center sm:gap-4"
-                >
-                  <div className="min-w-0">
-                    <p className="truncate font-inter text-sm font-semibold text-[#10234B]">
-                      {submission.full_name}
-                    </p>
-                    <p className="truncate font-inter text-xs text-slate-500">
-                      {submission.email}
-                    </p>
-                  </div>
-
-                  <div className="min-w-0">
-                    <p className="truncate font-inter text-sm text-slate-700">
-                      {submission.project_type}
-                    </p>
-                    <p className="font-inter text-xs text-slate-500">
-                      {submission.budget_range || "No budget given"}
-                    </p>
-                  </div>
-
-                  <p className="truncate font-inter text-xs text-slate-500">
-                    {submission.country || "Country not given"}
-                  </p>
-
-                  <p className="font-inter text-xs text-slate-500">
-                    {formatDate(submission.created_at)}
-                  </p>
-
-                  <StatusBadge status={submission.status} />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-
-      {!loading && !error && pages > 1 && (
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <p className="font-inter text-sm text-slate-500">
-            Page {page} of {pages} · {total} message{total === 1 ? "" : "s"}
-          </p>
-
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => goToPage(page - 1)}
-              disabled={page <= 1}
-              className={adminSecondaryButtonClass}
-            >
-              <ChevronLeft size={16} aria-hidden="true" />
-              Previous
-            </button>
-            <button
-              type="button"
-              onClick={() => goToPage(page + 1)}
-              disabled={page >= pages}
-              className={adminSecondaryButtonClass}
-            >
-              Next
-              <ChevronRight size={16} aria-hidden="true" />
-            </button>
+      <ModuleTable title="Message List" description="View, manage, and respond to all contact form submissions." footer={<ModulePager page={page} pageCount={Math.max(pages, 1)} from={total ? (page - 1) * 20 + 1 : 0} to={Math.min(page * 20, total)} total={total} noun="messages" onPage={goToPage} />}>
+        {loading && <p className="px-6 py-10 text-center text-sm">Loading...</p>}
+        {!loading && data && data.data.length === 0 && <p className="px-6 py-12 text-center font-sora text-sm font-bold text-[#102B50]">No messages in this view.</p>}
+        {!loading && data && data.data.length > 0 && (
+          <div className="overflow-x-auto">
+            <table className={moduleTableClass}>
+              <thead className={moduleHeadClass}><tr className="border-b border-[#E6EEF9]"><th className="px-5 py-3.5 text-left">Sender</th><th className="px-4 py-3.5 text-left">Subject / Message</th><th className="px-4 py-3.5 text-left">Service</th><th className="px-4 py-3.5 text-left">Status</th><th className="px-4 py-3.5 text-left">Received</th><th className="w-16 px-5 py-3.5"><span className="sr-only">Actions</span></th></tr></thead>
+              <tbody className="divide-y divide-[#E6EEF9]">{data.data.map((submission) => <tr key={submission.id} className="bg-white hover:bg-[#F6FAFF]"><td className={moduleCellClass}><p className="font-semibold text-[#102B50]">{submission.full_name}</p><p className="mt-0.5 text-xs">{submission.email}</p></td><td className={`${moduleCellClass} max-w-xs`}><p className="font-semibold text-[#102B50]">{submission.subject || submission.project_type}</p><p className="mt-0.5 line-clamp-1 text-xs">{submission.message}</p></td><td className={moduleCellClass}><span className="inline-flex rounded-full bg-[#EAF2FF] px-2.5 py-1 text-[11px] font-semibold text-[#2878D8]">{submission.project_type || "General"}</span></td><td className={moduleCellClass}><span className="inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold capitalize text-emerald-700 ring-1 ring-inset ring-emerald-200">{statusLabel(submission.status)}</span></td><td className={moduleCellClass}>{formatDate(submission.created_at)}</td><td className="px-5 py-3.5 text-right"><ModuleActions label={`Actions for ${submission.full_name}`} actions={[{ label: "Open", onClick: () => navigate(`/admin/submissions/${submission.id}`) }]} /></td></tr>)}</tbody>
+            </table>
           </div>
-        </div>
-      )}
+        )}
+      </ModuleTable>
     </div>
   );
 }

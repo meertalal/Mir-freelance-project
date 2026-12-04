@@ -15,6 +15,7 @@ export const BlogPostPage = lazy(() => import("../pages/BlogPostPage"));
 export const LegalPage = lazy(() => import("../pages/LegalPage"));
 export const ThankYouPage = lazy(() => import("../pages/ThankYouPage"));
 export const NotFoundPage = lazy(() => import("../pages/NotFoundPage"));
+export const StatusPage = lazy(() => import("../pages/StatusPage"));
 
 // Admin
 export const AdminLoginPage = lazy(
@@ -40,6 +41,12 @@ export const AdminTestimonialsPage = lazy(
 );
 export const AdminServicesPage = lazy(
   () => import("../features/admin/pages/AdminServicesPage"),
+);
+export const AdminPricingPage = lazy(
+  () => import("../features/admin/pages/AdminPricingPage"),
+);
+export const AdminPricingSettingsPage = lazy(
+  () => import("../features/admin/pages/AdminPricingSettingsPage"),
 );
 export const AdminPortfolioPage = lazy(() => import("../features/admin/pages/AdminPortfolioPage"));
 export const AdminBlogPage = lazy(() => import("../features/admin/pages/AdminBlogPage"));

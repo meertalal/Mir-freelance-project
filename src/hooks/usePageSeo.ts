@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { defaultImage, siteName, siteUrl } from "../data/seo.data";
-import { apiUrl } from "../features/admin/api/client";
+import { publicJson } from "../features/admin/api/client";
 import { resolveImageUrl } from "../utils/resolveImageUrl";
 
 export type PageSeo = {
@@ -68,9 +68,8 @@ export default function usePageSeo(seo: PageSeo | null) {
     apply(seo);
     let cancelled = false;
     const query = new URLSearchParams({ path: seo.path });
-    void fetch(apiUrl(`/api/seo/page?${query}`), { headers: { Accept: "application/json" } })
-      .then((response) => response.ok ? response.json() : null)
-      .then((payload: { data?: { title?: string; description?: string; og_title?: string; og_description?: string; og_image?: string } | null } | null) => {
+    void publicJson<{ data?: { title?: string; description?: string; og_title?: string; og_description?: string; og_image?: string } | null }>(`/api/seo/page?${query}`)
+      .then((payload) => {
         if (cancelled || !payload?.data) return;
         const remote = payload.data;
         apply({ ...seo, title: remote.title || seo.title, description: remote.description || seo.description, image: remote.og_image || seo.image, imageAlt: remote.og_title || seo.imageAlt });

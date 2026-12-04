@@ -5,61 +5,40 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Service\ServiceCatalogService;
-use App\Support\Json;
-use App\Support\ValidationException;
-use Psr\Http\Message\ResponseInterface;
-use Psr\Http\Message\ServerRequestInterface;
 
-final class ServiceController
+final class ServiceController extends AdminResourceController
 {
     public function __construct(private readonly ServiceCatalogService $services)
     {
     }
 
-    public function index(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+    protected function records(): array
     {
-        return Json::write($response, ['data' => $this->services->adminList()]);
+        return $this->services->adminList();
     }
 
-    public function show(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    protected function read(int $id): array
     {
-        return Json::write($response, [
-            'data' => $this->services->get((int) $args['id'])->toArray(),
-        ]);
+        return $this->services->get($id)->toArray();
     }
 
-    public function store(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+    protected function storeRecord(array $input): array
     {
-        $service = $this->services->create($this->body($request));
-
-        return Json::write($response, ['data' => $service->toArray()], 201);
+        return $this->services->create($input)->toArray();
     }
 
-    public function update(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    protected function updateRecord(int $id, array $input): array
     {
-        $service = $this->services->update((int) $args['id'], $this->body($request));
-
-        return Json::write($response, ['data' => $service->toArray()]);
+        return $this->services->update($id, $input)->toArray();
     }
 
-    public function destroy(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    protected function deleteRecord(int $id): void
     {
-        $this->services->delete((int) $args['id']);
-
-        return Json::write($response, ['message' => 'Service deleted.']);
+        $this->services->delete($id);
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    private function body(ServerRequestInterface $request): array
+    protected function deletedMessage(): string
     {
-        $body = $request->getParsedBody();
-
-        if (!is_array($body)) {
-            throw new ValidationException(['body' => 'A JSON body is required.']);
-        }
-
-        return $body;
+        return 'Service deleted.';
     }
 }

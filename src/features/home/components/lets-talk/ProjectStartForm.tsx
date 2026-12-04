@@ -1,4 +1,5 @@
 import { ArrowRight, LoaderCircle, Mail } from "lucide-react";
+import { AppSelect } from "../../../../components/ui/AppSelect";
 import CountrySearchSelect from "./CountrySearchSelect";
 import { useProjectStartForm } from "./useProjectStartForm";
 import {
@@ -132,37 +133,25 @@ export default function ProjectStartForm({
           <span className={labelClass}>
             Project Type <span className="text-[#1670F5]">*</span>
           </span>
-          <select
+          <AppSelect
             required
             name="projectType"
+            label="Project type"
             value={form.projectType}
-            onChange={(event) => updateField("projectType", event.target.value)}
-            className={`${fieldClass} cursor-pointer`}
-          >
-            <option value="">Select a service</option>
-            {letsTalkProjectTypes.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
+            onChange={(value) => updateField("projectType", value)}
+            options={[{ value: "", label: "Select a service" }, ...letsTalkProjectTypes.map((type) => ({ value: type, label: type }))]}
+          />
         </label>
 
         <label className="block min-w-0">
           <span className={labelClass}>Budget Range</span>
-          <select
+          <AppSelect
             name="budgetRange"
-            value={form.budgetRange}
-            onChange={(event) => updateField("budgetRange", event.target.value)}
-            className={`${fieldClass} cursor-pointer`}
-          >
-            <option value="">Select a budget</option>
-            {budgetRanges.map((range) => (
-              <option key={range} value={range}>
-                {range}
-              </option>
-            ))}
-          </select>
+            label="Budget range"
+            value={form.budgetRange ?? ""}
+            onChange={(value) => updateField("budgetRange", value)}
+            options={[{ value: "", label: "Select a budget" }, ...budgetRanges.map((range) => ({ value: range, label: range }))]}
+          />
         </label>
 
         <div className="min-w-0">

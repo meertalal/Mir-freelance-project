@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { GripVertical, LoaderCircle, Plus, Trash2 } from "lucide-react";
+import { LoaderCircle, Plus, RefreshCw, Star } from "lucide-react";
 import { useAdminAuth } from "../context/adminAuth";
 import ImageUploadField from "../components/ImageUploadField";
 import usePendingImageUploads from "../hooks/usePendingImageUploads";
@@ -13,17 +13,17 @@ import {
 } from "../api/content";
 import { ApiError } from "../api/client";
 import { saveContentOrder } from "../api/tools";
-import { moveItem } from "../utils/order";
 import {
   adminCardClass,
-  adminDangerButtonClass,
   adminFieldClass,
-  adminHeadingClass,
   adminLabelClass,
-  adminPrimaryButtonClass,
-  adminSecondaryButtonClass,
-  adminSubheadingClass,
 } from "../admin.styles";
+import { FeedbackMetricCard, feedbackPrimaryButtonClass, feedbackSecondaryButtonClass } from "../components/feedback/FeedbackUiPrimitives";
+import { ModuleActions, ModuleHeader, ModulePager, ModuleSearch, ModuleTable, ModuleTabs, PublishPill, formatUpdated, moduleCellClass, moduleHeadClass, moduleTableClass } from "../components/module/AdminListChrome";
+import { usePublishFilter } from "../hooks/usePublishFilter";
+
+const testimonialSearch = (item: AdminTestimonial) => `${item.author} ${item.company} ${item.quote}`;
+const testimonialPublished = (item: AdminTestimonial) => item.is_published;
 
 const emptyForm: TestimonialInput = {
   author: "",
@@ -61,8 +61,6 @@ export default function AdminTestimonialsPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState<TestimonialInput>(emptyForm);
   const [saving, setSaving] = useState(false);
-  const [workingId, setWorkingId] = useState<number | null>(null);
-  const [dragId, setDragId] = useState<number | null>(null);
   const [orderSaving, setOrderSaving] = useState(false);
   const { hasPending, onPendingChange } = usePendingImageUploads();
   const uploadContextId = `testimonial:${editingId ?? "new"}:${formGeneration}`;
@@ -154,7 +152,6 @@ export default function AdminTestimonialsPage() {
     if (!token) return;
     if (!window.confirm(`Delete the testimonial from ${item.author}?`)) return;
 
-    setWorkingId(item.id);
     setError("");
     setNotice("");
 
@@ -168,8 +165,6 @@ export default function AdminTestimonialsPage() {
           ? cause.message
           : "Could not delete the testimonial.",
       );
-    } finally {
-      setWorkingId(null);
     }
   };
 
@@ -181,19 +176,26 @@ export default function AdminTestimonialsPage() {
     finally { setOrderSaving(false); }
   };
 
+  const { tab, setTab, query, setQuery, setPage, publishedCount, filtered, view } = usePublishFilter(items, testimonialSearch, testimonialPublished);
+  const average = items.length ? (items.reduce((sum, item) => sum + item.rating, 0) / items.length).toFixed(1) : "0.0";
+  const reload = () => {
+    if (!token) return;
+    setLoading(true);
+    listTestimonials(token).then((result) => setItems(result.data)).catch((cause) => setError(cause instanceof ApiError ? cause.message : "Could not load testimonials.")).finally(() => setLoading(false));
+  };
+
   return (
-    <div>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className={adminHeadingClass}>Testimonials</h1>
-          <p className={adminSubheadingClass}>
-            Client quotes shown on the home, about, portfolio and contact pages.
-          </p>
-        </div>
-        <div className="flex gap-2">{items.length > 1 && <button type="button" disabled={orderSaving} onClick={saveOrder} className={adminSecondaryButtonClass}>{orderSaving ? "Saving…" : "Save order"}</button>}<button type="button" onClick={startCreate} className={adminPrimaryButtonClass}>
-          <Plus size={16} aria-hidden="true" />
-          New testimonial
-        </button></div>
+    <div className="space-y-5">
+      <ModuleHeader eyebrow="Testimonials / Overview" title="Testimonial Management" description="Create, edit, and manage client testimonials for your website." actions={<><button type="button" onClick={reload} className={feedbackSecondaryButtonClass}><RefreshCw size={15} className={loading ? "animate-spin" : ""} />Refresh</button>{items.length > 1 && <button type="button" disabled={orderSaving} onClick={saveOrder} className={feedbackSecondaryButtonClass}>{orderSaving ? "Saving…" : "Save order"}</button>}<button type="button" onClick={startCreate} className={feedbackPrimaryButtonClass}><Plus size={16} />Add Testimonial</button></>} />
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <FeedbackMetricCard label="Total Testimonials" value={String(items.length)} detail="All testimonials in your system" tone="bg-[#EAF2FF] text-[#2878D8]" icon={<Star size={20} />} />
+        <FeedbackMetricCard label="Published" value={String(publishedCount)} detail="Visible on your website" tone="bg-[#EAF2FF] text-[#2878D8]" icon={<Star size={20} />} />
+        <FeedbackMetricCard label="Drafts" value={String(items.length - publishedCount)} detail="Not published yet" tone="bg-amber-50 text-amber-700" icon={<Star size={20} />} />
+        <FeedbackMetricCard label="Average Rating" value={average} detail="Based on saved testimonials" tone="bg-[#EAF2FF] text-[#2878D8]" icon={<Star size={20} />} />
+      </section>
+      <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+        <ModuleTabs value={tab} onChange={setTab} tabs={[{ value: "all", label: "All Testimonials", count: items.length }, { value: "published", label: "Published", count: publishedCount }, { value: "draft", label: "Drafts", count: items.length - publishedCount }]} />
+        <ModuleSearch value={query} onChange={setQuery} placeholder="Search testimonials..." />
       </div>
 
       {notice && (
@@ -323,14 +325,14 @@ export default function AdminTestimonialsPage() {
           </div>
 
           <div className="mt-5 flex gap-2">
-            <button type="submit" disabled={saving || imageUploadPending} className={adminPrimaryButtonClass}>
+            <button type="submit" disabled={saving || imageUploadPending} className={feedbackPrimaryButtonClass}>
               {saving && <LoaderCircle className="animate-spin" size={16} />}
               {editingId === null ? "Add testimonial" : "Save changes"}
             </button>
             <button
               type="button"
               onClick={() => setFormOpen(false)}
-              className={adminSecondaryButtonClass}
+              className={feedbackSecondaryButtonClass}
             >
               Cancel
             </button>
@@ -338,70 +340,18 @@ export default function AdminTestimonialsPage() {
         </form>
       )}
 
-      <div className={`${adminCardClass} mt-5 overflow-hidden`}>
-        {loading && (
-          <p className="px-5 py-6 font-inter text-sm text-slate-500">Loading...</p>
+      <ModuleTable title="Testimonials" description="Manage client reviews and success stories." footer={<ModulePager page={view.page} pageCount={view.pageCount} from={view.from} to={view.to} total={view.total} noun="testimonials" onPage={setPage} />}>
+        {loading && <p className="px-6 py-10 text-center text-sm">Loading...</p>}
+        {!loading && filtered.length === 0 && <p className="px-6 py-12 text-center font-sora text-sm font-bold text-[#102B50]">No testimonials match this view.</p>}
+        {!loading && filtered.length > 0 && (
+          <div className="overflow-x-auto">
+            <table className={moduleTableClass}>
+              <thead className={moduleHeadClass}><tr className="border-b border-[#E6EEF9]"><th className="px-5 py-3.5 text-left">Client</th><th className="px-4 py-3.5 text-left">Testimonial</th><th className="px-4 py-3.5 text-left">Rating</th><th className="px-4 py-3.5 text-left">Status</th><th className="px-4 py-3.5 text-left">Added</th><th className="w-16 px-5 py-3.5"><span className="sr-only">Actions</span></th></tr></thead>
+              <tbody className="divide-y divide-[#E6EEF9]">{view.rows.map((item) => <tr key={item.id} className="bg-white hover:bg-[#F6FAFF]"><td className={moduleCellClass}><p className="font-semibold text-[#102B50]">{item.author}</p><p className="mt-0.5 text-xs">{[item.role, item.company].filter(Boolean).join(", ")}</p></td><td className={`${moduleCellClass} max-w-xs`}><p className="line-clamp-2">{item.quote}</p></td><td className={moduleCellClass}><span className="text-amber-400">{"★".repeat(item.rating)}{"☆".repeat(Math.max(0, 5 - item.rating))}</span></td><td className={moduleCellClass}><PublishPill published={item.is_published} /></td><td className={moduleCellClass}>{formatUpdated(item.updated_at)}</td><td className="px-5 py-3.5 text-right"><ModuleActions label={`Actions for ${item.author}`} actions={[{ label: "Edit", onClick: () => startEdit(item) }, { label: "Delete", danger: true, onClick: () => void handleDelete(item) }]} /></td></tr>)}</tbody>
+            </table>
+          </div>
         )}
-
-        {!loading && items.length === 0 && (
-          <p className="px-5 py-6 font-inter text-sm text-slate-500">
-            No testimonials yet.
-          </p>
-        )}
-
-        {!loading && items.length > 0 && (
-          <ul className="divide-y divide-slate-100">
-            {items.map((item) => (
-              <li
-                key={item.id}
-                draggable
-                onDragStart={() => setDragId(item.id)}
-                onDragOver={(event) => event.preventDefault()}
-                onDrop={() => { if (dragId !== null) setItems((current) => moveItem(current, dragId, item.id)); }}
-                onDragEnd={() => setDragId(null)}
-                className={`flex flex-wrap items-start justify-between gap-3 px-5 py-4 ${dragId === item.id ? "opacity-40" : ""}`}
-              >
-                <GripVertical size={17} className="mt-1 shrink-0 cursor-grab text-slate-300" aria-label="Drag to reorder" />
-                <div className="min-w-0">
-                  <p className="font-inter text-sm font-semibold text-[#10234B]">
-                    {item.author}
-                    {item.company && (
-                      <span className="ml-2 font-normal text-slate-500">
-                        {item.company}
-                      </span>
-                    )}
-                  </p>
-                  <p className="mt-1 line-clamp-2 max-w-xl font-inter text-xs text-slate-500">
-                    {item.quote}
-                  </p>
-                  <p className="mt-1 font-inter text-xs text-slate-400">
-                    Order {item.sort_order} · {item.is_published ? "Published" : "Hidden"}
-                  </p>
-                </div>
-
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => startEdit(item)}
-                    className={adminSecondaryButtonClass}
-                  >
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete(item)}
-                    disabled={workingId === item.id}
-                    className={adminDangerButtonClass}
-                  >
-                    <Trash2 size={16} aria-hidden="true" />
-                    Delete
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+      </ModuleTable>
     </div>
   );
 }

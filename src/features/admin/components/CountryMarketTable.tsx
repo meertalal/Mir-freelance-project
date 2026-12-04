@@ -15,6 +15,7 @@ import { resolveImageUrl } from "../../../utils/resolveImageUrl";
 import { siteUrl } from "../../../data/seo.data";
 import { getCountryCurrency } from "../../countries/marketRegions";
 import { convertUsdRevenue, fetchLatestPkrExchangeRates, getPkrRate, type PkrExchangeRates } from "../utils/countryMarketExchangeRates";
+import { AppSelect } from "../../../components/ui/AppSelect";
 
 type SortKey = "revenue" | "customers" | "currency";
 type Props = {
@@ -170,17 +171,17 @@ export default function CountryMarketTable({ countries, selectedRegion, loading,
   };
 
   const sortButton = (label: string, key: SortKey) => (
-    <button type="button" onClick={() => toggleSort(key)} className="inline-flex items-center gap-1.5 text-left font-semibold text-[#344968] transition hover:text-[#1670F5]">
+    <button type="button" onClick={() => toggleSort(key)} className="inline-flex items-center gap-1.5 text-left font-semibold text-[#344968] transition hover:text-[#2878D8]">
       {label}{sortKey === key ? <FiArrowDown size={13} className={ascending ? "rotate-180" : ""}/> : <FiChevronsDown size={13} className="text-slate-300"/>}
     </button>
   );
 
   return (
-    <section id="country-market-list" className="overflow-hidden rounded-2xl border border-[#D6E4F7] bg-white shadow-[0_12px_36px_rgba(9,47,88,0.06)]">
+    <section id="country-market-list" className="overflow-hidden rounded-2xl border border-[#E1EAF6] bg-white shadow-[0_12px_36px_rgba(9,47,88,0.06)]">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6EEF9] px-5 py-4 sm:px-6">
         <div>
-          <h2 className="font-montserrat text-base font-bold text-[#10234B]">Country market list</h2>
-          <p className="mt-1 font-inter text-xs text-[#526580]">
+          <h2 className="font-sora text-base font-bold text-[#102B50]">Country market list</h2>
+          <p className="mt-1 font-inter text-xs text-[#64748B]">
             {filtered.length} {filtered.length === 1 ? "market" : "markets"} · revenue in local currency, with live PKR rates
             {formattedRateUpdatedAt ? ` · Updated ${formattedRateUpdatedAt} UTC` : ""}
           </p>
@@ -188,16 +189,11 @@ export default function CountryMarketTable({ countries, selectedRegion, loading,
         <div className="flex w-full flex-wrap gap-2 sm:w-auto">
           <label className="relative min-w-[180px] flex-1 sm:w-56 sm:flex-none">
             <span className="sr-only">Search countries</span>
-            <FiSearch size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#91A0B5]"/>
-            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search country…" className="h-10 w-full rounded-xl border border-[#D6E4F7] bg-[#F7FAFF] pl-9 pr-3 font-inter text-sm text-[#10234B] outline-none transition placeholder:text-[#91A0B5] focus:border-[#1670F5] focus:bg-white focus:ring-4 focus:ring-[#1670F5]/10"/>
+            <FiSearch size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#2878D8]"/>
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search country…" className="h-11 w-full rounded-xl border border-[#E1EAF6] bg-[#F7FAFF] pl-9 pr-3 font-inter text-sm text-[#102B50] outline-none transition placeholder:text-[#91A0B5] focus:border-[#2878D8] focus:bg-white focus:ring-4 focus:ring-[#2878D8]/10"/>
           </label>
-          <select aria-label="Filter by status" value={status} onChange={(event) => setStatus(event.target.value as "all" | MarketStatus)} className="h-10 min-w-32 rounded-xl border border-[#D6E4F7] bg-[#F7FAFF] px-3 font-inter text-sm text-[#10234B] outline-none focus:border-[#1670F5] focus:bg-white">
-            <option value="all">All status</option>
-            <option value="active">Active</option>
-            <option value="planned">Planned</option>
-            <option value="paused">Paused</option>
-          </select>
-          <button type="button" onClick={() => exportCsv(filtered, rates)} className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[#D6E4F7] bg-white px-3.5 font-inter text-sm font-semibold text-[#092F58] transition hover:border-[#1670F5]/35 hover:bg-[#F6FAFF]">
+          <AppSelect label="Filter by status" value={status} onChange={(value) => setStatus(value as "all" | MarketStatus)} className="min-w-36" options={[{ value: "all", label: "All status" }, { value: "active", label: "Active" }, { value: "planned", label: "Planned" }, { value: "paused", label: "Paused" }]} />
+          <button type="button" onClick={() => exportCsv(filtered, rates)} className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#E1EAF6] bg-white px-3.5 font-inter text-sm font-semibold text-[#102B50] transition hover:border-[#2878D8]/35 hover:bg-[#F6FAFF]">
             <FiDownload size={15}/>Export
           </button>
         </div>
@@ -211,24 +207,24 @@ export default function CountryMarketTable({ countries, selectedRegion, loading,
       )}
 
       {loading ? (
-        <div className="px-6 py-12 text-center font-inter text-sm text-[#526580]">Loading country markets…</div>
+        <div className="px-6 py-12 text-center font-inter text-sm text-[#64748B]">Loading country markets…</div>
       ) : filtered.length === 0 ? (
         <div className="px-6 py-12 text-center">
-          <p className="font-semibold text-[#10234B]">{countries.length ? "No markets match these filters." : "No country markets yet."}</p>
-          <p className="mt-1 font-inter text-sm text-[#526580]">Adjust your search or add a country market to get started.</p>
+          <p className="font-semibold text-[#102B50]">{countries.length ? "No markets match these filters." : "No country markets yet."}</p>
+          <p className="mt-1 font-inter text-sm text-[#64748B]">Adjust your search or add a country market to get started.</p>
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[940px] border-collapse text-left">
             <thead className="bg-[#F7FAFF] font-inter text-[11px] uppercase tracking-wide">
               <tr>
-                <th scope="col" className="px-5 py-3.5 font-bold text-[#526580]">Country</th>
-                <th scope="col" className="px-4 py-3.5 font-bold text-[#526580]">Flag</th>
-                <th scope="col" className="px-4 py-3.5 font-bold text-[#526580]">Market status</th>
+                <th scope="col" className="px-5 py-3.5 font-bold text-[#64748B]">Country</th>
+                <th scope="col" className="px-4 py-3.5 font-bold text-[#64748B]">Flag</th>
+                <th scope="col" className="px-4 py-3.5 font-bold text-[#64748B]">Market status</th>
                 <th scope="col" className="px-4 py-3.5">{sortButton("Revenue", "revenue")}</th>
                 <th scope="col" className="px-4 py-3.5">{sortButton("Customers", "customers")}</th>
                 <th scope="col" className="px-4 py-3.5">{sortButton("Currency", "currency")}</th>
-                <th scope="col" className="px-4 py-3.5 text-right font-bold text-[#526580]">Actions</th>
+                <th scope="col" className="px-4 py-3.5 text-right font-bold text-[#64748B]">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E6EEF9] text-sm">
@@ -240,14 +236,14 @@ export default function CountryMarketTable({ countries, selectedRegion, loading,
                 return (
                   <tr key={country.id} id={`market-row-${country.id}`} className="group transition hover:bg-[#F6FAFF]">
                     <td className="px-5 py-3.5">
-                      <p className="font-inter font-semibold text-[#10234B]">{canonicalName(country.name)}</p>
+                      <p className="font-inter font-semibold text-[#102B50]">{canonicalName(country.name)}</p>
                       <p className="mt-0.5 font-inter text-xs text-[#71819A]">{country.country_code || "Calling code not set"} · {country.region}</p>
                     </td>
                     <td className="px-4 py-3.5">
                       {country.flag_image && <img src={resolveImageUrl(country.flag_image, siteUrl)} alt={`${canonicalName(country.name)} flag`} className="h-8 w-8 rounded-full object-cover shadow-sm ring-1 ring-slate-900/5"/>}
                     </td>
                     <td className="px-4 py-3.5"><StatusBadge status={country.market_status}/></td>
-                    <td className="whitespace-nowrap px-4 py-3.5 font-inter tabular-nums text-[#10234B]">
+                    <td className="whitespace-nowrap px-4 py-3.5 font-inter tabular-nums text-[#102B50]">
                       {revenue ? (
                         <>
                           <p className="font-semibold">{formatMarketCurrency(revenue.localCurrency, currency)}</p>
@@ -259,7 +255,7 @@ export default function CountryMarketTable({ countries, selectedRegion, loading,
                     </td>
                     <td className="whitespace-nowrap px-4 py-3.5 tabular-nums text-slate-600">{count.format(metrics.customers)}</td>
                     <td className="whitespace-nowrap px-4 py-3.5">
-                      <p className="font-inter font-semibold text-[#10234B]">{currency}</p>
+                      <p className="font-inter font-semibold text-[#102B50]">{currency}</p>
                       <p className="mt-0.5 font-inter text-xs font-medium text-[#71819A]">
                         {pkrRate !== null
                           ? `1 ${currency} = ${pkrRateFormat.format(Math.trunc(pkrRate))} PKR`
@@ -268,10 +264,10 @@ export default function CountryMarketTable({ countries, selectedRegion, loading,
                     </td>
                     <td className="px-4 py-3.5">
                       <div className="flex justify-end gap-1.5">
-                        <button type="button" onClick={() => onAnalytics(country)} aria-label={`View ${canonicalName(country.name)} analytics`} title="View analytics" className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF2FF] text-[#1670F5] transition hover:bg-[#DCE9FF]"><FiBarChart2 size={16}/></button>
-                        <button type="button" onClick={() => onEdit(country)} aria-label={`Edit ${canonicalName(country.name)}`} title="Edit market" className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F6FAFF] text-[#526580] transition hover:bg-[#EAF2FF] hover:text-[#092F58]"><FiEdit2 size={15}/></button>
+                        <button type="button" onClick={() => onAnalytics(country)} aria-label={`View ${canonicalName(country.name)} analytics`} title="View analytics" className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF2FF] text-[#2878D8] transition hover:bg-[#DCE9FF]"><FiBarChart2 size={16}/></button>
+                        <button type="button" onClick={() => onEdit(country)} aria-label={`Edit ${canonicalName(country.name)}`} title="Edit market" className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F6FAFF] text-[#64748B] transition hover:bg-[#EAF2FF] hover:text-[#2878D8]"><FiEdit2 size={15}/></button>
                         <div className="relative">
-                          <button type="button" onClick={(event) => toggleActionsMenu(event, country.id)} aria-label={`More actions for ${canonicalName(country.name)}`} aria-expanded={openMenu?.countryId === country.id} className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F6FAFF] text-[#526580] transition hover:bg-[#EAF2FF]"><FiMoreVertical size={17}/></button>
+                          <button type="button" onClick={(event) => toggleActionsMenu(event, country.id)} aria-label={`More actions for ${canonicalName(country.name)}`} aria-expanded={openMenu?.countryId === country.id} className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F6FAFF] text-[#64748B] transition hover:bg-[#EAF2FF]"><FiMoreVertical size={17}/></button>
                           {openMenu?.countryId === country.id && createPortal(
                             <>
                               <button type="button" aria-label="Close actions menu" className="fixed inset-0 z-[60] cursor-default" onClick={() => setOpenMenu(null)}/>

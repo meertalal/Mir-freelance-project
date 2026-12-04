@@ -5,61 +5,40 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Service\TestimonialService;
-use App\Support\Json;
-use App\Support\ValidationException;
-use Psr\Http\Message\ResponseInterface;
-use Psr\Http\Message\ServerRequestInterface;
 
-final class TestimonialController
+final class TestimonialController extends AdminResourceController
 {
     public function __construct(private readonly TestimonialService $testimonials)
     {
     }
 
-    public function index(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+    protected function records(): array
     {
-        return Json::write($response, ['data' => $this->testimonials->adminList()]);
+        return $this->testimonials->adminList();
     }
 
-    public function show(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    protected function read(int $id): array
     {
-        return Json::write($response, [
-            'data' => $this->testimonials->get((int) $args['id'])->toArray(),
-        ]);
+        return $this->testimonials->get($id)->toArray();
     }
 
-    public function store(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+    protected function storeRecord(array $input): array
     {
-        $testimonial = $this->testimonials->create($this->body($request));
-
-        return Json::write($response, ['data' => $testimonial->toArray()], 201);
+        return $this->testimonials->create($input)->toArray();
     }
 
-    public function update(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    protected function updateRecord(int $id, array $input): array
     {
-        $testimonial = $this->testimonials->update((int) $args['id'], $this->body($request));
-
-        return Json::write($response, ['data' => $testimonial->toArray()]);
+        return $this->testimonials->update($id, $input)->toArray();
     }
 
-    public function destroy(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    protected function deleteRecord(int $id): void
     {
-        $this->testimonials->delete((int) $args['id']);
-
-        return Json::write($response, ['message' => 'Testimonial deleted.']);
+        $this->testimonials->delete($id);
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    private function body(ServerRequestInterface $request): array
+    protected function deletedMessage(): string
     {
-        $body = $request->getParsedBody();
-
-        if (!is_array($body)) {
-            throw new ValidationException(['body' => 'A JSON body is required.']);
-        }
-
-        return $body;
+        return 'Testimonial deleted.';
     }
 }

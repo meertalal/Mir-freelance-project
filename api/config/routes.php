@@ -3,11 +3,16 @@
 declare(strict_types=1);
 
 use App\Controller\Admin\AccountController;
-use App\Controller\Admin\AdminToolsController;
+use App\Controller\Admin\AdminOpsController;
 use App\Controller\Admin\BlogController;
+use App\Controller\Admin\CountryMarketController;
+use App\Controller\Admin\FaqController as AdminFaqController;
+use App\Controller\Admin\SeoController;
 use App\Controller\Admin\CaseStudyController;
 use App\Controller\Admin\ContactSubmissionController;
 use App\Controller\Admin\FeedbackController as AdminFeedbackController;
+use App\Controller\Admin\PricingPlanController as AdminPricingPlanController;
+use App\Controller\Admin\PricingSettingsController as AdminPricingSettingsController;
 use App\Controller\Admin\ServiceController as AdminServiceController;
 use App\Controller\Admin\SiteSettingController as AdminSiteSettingController;
 use App\Controller\Admin\TestimonialController as AdminTestimonialController;
@@ -16,6 +21,8 @@ use App\Controller\BlogController as PublicBlogController;
 use App\Controller\ContactController;
 use App\Controller\FeedbackController;
 use App\Controller\HealthController;
+use App\Controller\PricingPlanController;
+use App\Controller\PricingSettingsController;
 use App\Controller\ServiceController;
 use App\Controller\SiteSettingController;
 use App\Controller\TestimonialController;
@@ -33,15 +40,17 @@ return static function (App $app, ContainerInterface $container): void {
     $app->post('/api/contact', ContactController::class . ':submit');
     $app->get('/api/site-settings', SiteSettingController::class . ':show');
     $app->get('/api/services', ServiceController::class . ':index');
+    $app->get('/api/pricing-plans', PricingPlanController::class . ':index');
+    $app->get('/api/pricing-settings', PricingSettingsController::class . ':show');
     $app->get('/api/testimonials', TestimonialController::class . ':index');
     $app->get('/api/case-studies', \App\Controller\CaseStudyController::class . ':index');
     $app->get('/api/case-studies/{slug}', \App\Controller\CaseStudyController::class . ':show');
     $app->get('/api/blog', PublicBlogController::class . ':index');
     $app->get('/api/blog/{slug}', PublicBlogController::class . ':show');
-    $app->get('/api/faqs', AdminToolsController::class . ':publicFaqs');
-    $app->get('/api/countries/markets', AdminToolsController::class . ':publicCountries');
-    $app->get('/api/seo/page', AdminToolsController::class . ':publicSeoPage');
-    $app->get('/api/seo/redirects', AdminToolsController::class . ':publicRedirects');
+    $app->get('/api/faqs', AdminFaqController::class . ':publicIndex');
+    $app->get('/api/countries/markets', CountryMarketController::class . ':publicIndex');
+    $app->get('/api/seo/page', SeoController::class . ':publicPage');
+    $app->get('/api/seo/redirects', SeoController::class . ':publicRedirects');
 
     // Image uploads require an admin token; uploaded files are managed through content forms.
     $app->group('/api/uploads', function (RouteCollectorProxy $group): void {
@@ -58,25 +67,25 @@ return static function (App $app, ContainerInterface $container): void {
         $group->get('/auth/me', AuthController::class . ':me');
         $group->patch('/admin/account/password', AccountController::class . ':changePassword');
 
-        $group->get('/admin/insights', AdminToolsController::class . ':insights');
-        $group->patch('/admin/content-order', AdminToolsController::class . ':reorderContent');
-        $group->get('/admin/audit-log', AdminToolsController::class . ':audit');
-        $group->get('/admin/backup', AdminToolsController::class . ':backup');
-        $group->get('/admin/faqs', AdminToolsController::class . ':faqs');
-        $group->get('/admin/countries', AdminToolsController::class . ':countries');
-        $group->post('/admin/countries', AdminToolsController::class . ':createCountry');
-        $group->patch('/admin/countries/order', AdminToolsController::class . ':reorderCountries');
-        $group->patch('/admin/countries/{id:[0-9]+}', AdminToolsController::class . ':updateCountry');
-        $group->delete('/admin/countries/{id:[0-9]+}', AdminToolsController::class . ':deleteCountry');
-        $group->post('/admin/faqs', AdminToolsController::class . ':createFaq');
-        $group->patch('/admin/faqs/order', AdminToolsController::class . ':reorderFaqs');
-        $group->patch('/admin/faqs/{id:[0-9]+}', AdminToolsController::class . ':updateFaq');
-        $group->delete('/admin/faqs/{id:[0-9]+}', AdminToolsController::class . ':deleteFaq');
-        $group->get('/admin/seo/pages', AdminToolsController::class . ':seoPages');
-        $group->put('/admin/seo/pages', AdminToolsController::class . ':saveSeoPage');
-        $group->get('/admin/seo/redirects', AdminToolsController::class . ':redirects');
-        $group->post('/admin/seo/redirects', AdminToolsController::class . ':createRedirect');
-        $group->delete('/admin/seo/redirects/{id:[0-9]+}', AdminToolsController::class . ':deleteRedirect');
+        $group->get('/admin/insights', AdminOpsController::class . ':insights');
+        $group->patch('/admin/content-order', AdminOpsController::class . ':reorderContent');
+        $group->get('/admin/audit-log', AdminOpsController::class . ':audit');
+        $group->get('/admin/backup', AdminOpsController::class . ':backup');
+        $group->get('/admin/faqs', AdminFaqController::class . ':index');
+        $group->get('/admin/countries', CountryMarketController::class . ':index');
+        $group->post('/admin/countries', CountryMarketController::class . ':store');
+        $group->patch('/admin/countries/order', CountryMarketController::class . ':reorder');
+        $group->patch('/admin/countries/{id:[0-9]+}', CountryMarketController::class . ':update');
+        $group->delete('/admin/countries/{id:[0-9]+}', CountryMarketController::class . ':destroy');
+        $group->post('/admin/faqs', AdminFaqController::class . ':store');
+        $group->patch('/admin/faqs/order', AdminFaqController::class . ':reorder');
+        $group->patch('/admin/faqs/{id:[0-9]+}', AdminFaqController::class . ':update');
+        $group->delete('/admin/faqs/{id:[0-9]+}', AdminFaqController::class . ':destroy');
+        $group->get('/admin/seo/pages', SeoController::class . ':pages');
+        $group->put('/admin/seo/pages', SeoController::class . ':savePage');
+        $group->get('/admin/seo/redirects', SeoController::class . ':redirects');
+        $group->post('/admin/seo/redirects', SeoController::class . ':createRedirect');
+        $group->delete('/admin/seo/redirects/{id:[0-9]+}', SeoController::class . ':deleteRedirect');
 
         $group->get('/admin/site-settings', AdminSiteSettingController::class . ':show');
         $group->put('/admin/site-settings', AdminSiteSettingController::class . ':update');
@@ -86,6 +95,14 @@ return static function (App $app, ContainerInterface $container): void {
         $group->get('/admin/services/{id:[0-9]+}', AdminServiceController::class . ':show');
         $group->patch('/admin/services/{id:[0-9]+}', AdminServiceController::class . ':update');
         $group->delete('/admin/services/{id:[0-9]+}', AdminServiceController::class . ':destroy');
+
+        $group->get('/admin/pricing-plans', AdminPricingPlanController::class . ':index');
+        $group->post('/admin/pricing-plans', AdminPricingPlanController::class . ':store');
+        $group->patch('/admin/pricing-plans/bulk-publication', AdminPricingPlanController::class . ':bulkPublication');
+        $group->patch('/admin/pricing-plans/{id:[0-9]+}', AdminPricingPlanController::class . ':update');
+        $group->delete('/admin/pricing-plans/{id:[0-9]+}', AdminPricingPlanController::class . ':destroy');
+        $group->get('/admin/pricing-settings', AdminPricingSettingsController::class . ':show');
+        $group->put('/admin/pricing-settings', AdminPricingSettingsController::class . ':update');
 
         $group->get('/admin/testimonials', AdminTestimonialController::class . ':index');
         $group->post('/admin/testimonials', AdminTestimonialController::class . ':store');

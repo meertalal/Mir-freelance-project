@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { brand } from "../../data/site.data";
+import { publicJson } from "../admin/api/client";
 
 export type SiteSettingsView = {
   email: string;
@@ -23,10 +24,6 @@ type SettingsResponse = {
   };
 };
 
-const API_URL = (
-  (import.meta.env.VITE_API_URL as string | undefined) || ""
-).replace(/\/+$/, "");
-
 const fallback: SiteSettingsView = {
   email: brand.email,
   phone: brand.phone,
@@ -47,14 +44,8 @@ function emit() {
 
 async function load() {
   try {
-    const response = await fetch(`${API_URL}/api/site-settings`, {
-      headers: { Accept: "application/json" },
-    });
-
-    if (!response.ok) return;
-
-    const payload = (await response.json()) as SettingsResponse;
-    const data = payload.data;
+    const payload = await publicJson<SettingsResponse>("/api/site-settings");
+    const data = payload?.data;
 
     if (!data) return;
 

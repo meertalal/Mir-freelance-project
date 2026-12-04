@@ -17,7 +17,7 @@ describe("PricingHero", () => {
     expect(text).toContain("Home");
     expect(text).toContain("Pricing");
     expect(text).toContain("PRICING &amp; PACKAGES");
-    expect(text).toContain("Flexible Pricing for Your Next Project");
+    expect(text).toContain("Flexible Pricing for Your Project");
     expect(text).toContain("Get a Free Quote");
     expect(text).toContain("View Packages");
     expect(text).toContain("Clear &amp; Transparent");

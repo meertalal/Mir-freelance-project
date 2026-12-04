@@ -3,16 +3,22 @@ import type { PricingServiceType } from "../data/pricing.data";
 type PricingServiceToggleProps = {
   selectedService: PricingServiceType;
   onChange: (next: PricingServiceType) => void;
+  visible: Record<PricingServiceType, boolean>;
+  counts: Record<PricingServiceType, number>;
 };
 
 export default function PricingServiceToggle({
   selectedService,
   onChange,
+  visible,
+  counts,
 }: PricingServiceToggleProps) {
-  const serviceOptions: { value: PricingServiceType; label: string }[] = [
+  const serviceOptions = ([
     { value: "website", label: "Website" },
     { value: "hourly", label: "Hourly" },
-  ];
+  ] as const).filter((option) => visible[option.value]);
+
+  if (serviceOptions.length < 2) return null;
 
   return (
     <div
@@ -36,6 +42,9 @@ export default function PricingServiceToggle({
             ].join(" ")}
           >
             {option.label}
+            <span className={`ml-2 rounded-full px-2 py-0.5 text-[10px] ${isSelected ? "bg-white/15 text-white" : "bg-white text-[#526987]"}`}>
+              {counts[option.value]}
+            </span>
           </button>
         );
       })}

@@ -1,9 +1,22 @@
-import { Check, Zap } from "lucide-react";
+import { BarChart3, Bot, BriefcaseBusiness, Check, Cloud, Code2, Database, Palette, Smartphone, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { PricingPlan } from "../data/pricing.data";
 
 type PricingCardProps = {
   plan: PricingPlan;
+  currencyFormat?: "symbol" | "code";
+};
+
+const planIcons = {
+  zap: Zap,
+  code2: Code2,
+  smartphone: Smartphone,
+  bot: Bot,
+  database: Database,
+  palette: Palette,
+  cloud: Cloud,
+  chart: BarChart3,
+  briefcase: BriefcaseBusiness,
 };
 
 function GrowthColorfulIcon() {
@@ -40,10 +53,15 @@ function GrowthColorfulIcon() {
 /**
  * Single pricing package card supporting Starter and elevated Growth variants.
  */
-export default function PricingCard({ plan }: PricingCardProps) {
-  const ctaTarget = `${plan.ctaHref}?plan=${encodeURIComponent(plan.id)}`;
-  const formattedPrice =
-    plan.priceLabel ?? `$${plan.price.toLocaleString("en-US")}`;
+export default function PricingCard({ plan, currencyFormat = "symbol" }: PricingCardProps) {
+  const ctaTarget = `${plan.ctaHref}${plan.ctaHref.includes("?") ? "&" : "?"}plan=${encodeURIComponent(plan.id)}`;
+  const formattedPrice = plan.priceLabel ?? new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: plan.currency || "USD",
+    currencyDisplay: currencyFormat,
+    maximumFractionDigits: Number.isInteger(plan.price) ? 0 : 2,
+  }).format(plan.price);
+  const PlanIcon = planIcons[plan.icon as keyof typeof planIcons] ?? Zap;
 
   return (
     <article
@@ -63,10 +81,10 @@ export default function PricingCard({ plan }: PricingCardProps) {
               : "bg-white text-[#1670F5] ring-1 ring-[#D9E7FB]",
           ].join(" ")}
         >
-          {plan.featured ? (
+          {plan.featured && plan.icon === "zap" ? (
             <GrowthColorfulIcon />
           ) : (
-            <Zap size={18} strokeWidth={2} aria-hidden="true" />
+            <PlanIcon size={18} strokeWidth={2} aria-hidden="true" />
           )}
         </span>
 
@@ -88,13 +106,27 @@ export default function PricingCard({ plan }: PricingCardProps) {
         <span className="font-poppins text-[2.35rem] font-semibold leading-none tracking-[-0.03em] text-[#092F58] tabular-nums sm:text-[2.7rem]">
           {formattedPrice}
         </span>
+        {plan.originalPrice !== undefined && plan.originalPrice > plan.price && (
+          <s className="font-inter text-sm text-[#91A0B5]">
+            {new Intl.NumberFormat("en-US", {
+              style: "currency",
+              currency: plan.currency || "USD",
+              currencyDisplay: currencyFormat,
+              maximumFractionDigits: Number.isInteger(plan.originalPrice) ? 0 : 2,
+            }).format(plan.originalPrice)}
+          </s>
+        )}
         <span className="font-inter text-xs font-normal text-[#64748B] sm:text-[13px]">
           {plan.priceInterval}
         </span>
       </div>
-      {plan.alternatePrice && (
+      {(plan.alternatePrice || plan.minBillableHours || plan.estimatedHours) && (
         <p className="mt-2 font-inter text-sm font-medium text-[#526987]">
-          {plan.alternatePrice}
+          {[
+            plan.alternatePrice,
+            plan.minBillableHours ? `Minimum ${plan.minBillableHours} hours` : "",
+            plan.estimatedHours ? `Estimated ${plan.estimatedHours} hours` : "",
+          ].filter(Boolean).join(" · ")}
         </p>
       )}
 

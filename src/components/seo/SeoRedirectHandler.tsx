@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { apiUrl } from "../../features/admin/api/client";
+import { publicJson } from "../../features/admin/api/client";
 
 type RedirectRow = { from_path: string; to_path: string; status_code: number };
 export default function SeoRedirectHandler() {
@@ -10,10 +10,8 @@ export default function SeoRedirectHandler() {
   const skippedPath = useRef("");
   useEffect(() => {
     let cancelled = false;
-    void fetch(apiUrl("/api/seo/redirects"), { headers: { Accept: "application/json" } })
-      .then((response) => response.ok ? response.json() : null)
-      .then((payload: { data?: RedirectRow[] } | null) => { if (!cancelled) setRedirects(payload?.data ?? []); })
-      .catch(() => { if (!cancelled) setRedirects([]); });
+    void publicJson<{ data?: RedirectRow[] }>("/api/seo/redirects")
+      .then((payload) => { if (!cancelled) setRedirects(payload?.data ?? []); });
     return () => { cancelled = true; };
   }, []);
   useEffect(() => {

@@ -23,8 +23,8 @@ export default function FaqHero() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_48%,rgba(217,233,255,0.58)_0%,rgba(217,233,255,0.18)_28%,transparent_54%)]"
       />
 
-      <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-8 md:gap-10 lg:grid-cols-[1fr_1fr] lg:gap-8 xl:gap-12">
-        <div className="relative z-10 min-w-0 motion-safe:animate-page-reveal">
+      <div className="relative mx-auto grid w-full max-w-[1280px] items-center gap-8 md:grid-cols-[1fr_1fr] md:gap-10 lg:gap-8 xl:gap-12">
+        <div className="relative z-10 min-w-0 text-left motion-safe:animate-page-reveal">
           <nav
             aria-label="Breadcrumb"
             className="mb-6 flex items-center gap-2 font-inter text-xs text-[#526987] sm:text-sm"
@@ -44,13 +44,13 @@ export default function FaqHero() {
 
           <h1
             id="faq-hero-title"
-            className="mt-4 max-w-[650px] font-sora text-[2.375rem] font-bold leading-[1.1] tracking-[-0.035em] text-[#102B50] sm:text-5xl lg:text-[3.5rem] 2xl:text-[4rem]"
+            className="mt-4 max-w-[650px] font-sora text-[2.375rem] font-bold leading-[1.1] tracking-[-0.035em] text-[#102B50] sm:text-5xl md:text-[2.5rem] lg:text-[3.5rem] 2xl:text-[4rem]"
           >
             <span className="block">Have Questions?</span>
             <span className="block">We&apos;re Here to Help</span>
           </h1>
 
-          <p className="mt-5 max-w-[590px] font-inter text-[15px] leading-7 text-[#64748B] sm:text-[17px] sm:leading-[1.7]">
+          <p className="mt-5 max-w-[590px] font-inter text-[15px] leading-7 text-[#64748B] sm:text-[17px] sm:leading-[1.7] md:text-[15px] md:leading-7 lg:text-[17px] lg:leading-[1.7]">
             Find quick answers about our services, processes, pricing, and
             project delivery. If you still need help, feel free to reach out to
             us anytime.
@@ -60,14 +60,14 @@ export default function FaqHero() {
             <LinkButton
               to="/contact"
               showArrow
-              className="!min-h-12 !rounded-full !border-[#102B50] !bg-[#102B50] !px-6 !text-sm !font-semibold !normal-case !tracking-normal hover:!border-[#2878D8] hover:!bg-[#2878D8]"
+              className="!min-h-12 !rounded-full !border-[#102B50] !bg-[#102B50] !px-6 !text-sm !font-semibold !normal-case !tracking-normal hover:!border-[#2878D8] hover:!bg-[#2878D8] md:!min-h-10 md:!px-4 md:!text-xs lg:!min-h-12 lg:!px-6 lg:!text-sm md:[&>svg]:h-3.5 md:[&>svg]:w-3.5 lg:[&>svg]:h-4 lg:[&>svg]:w-4"
             >
               Contact Us
             </LinkButton>
             <LinkButton
               to="/contact#book-a-call"
               variant="secondary"
-              className="!min-h-12 !rounded-full !px-6 !text-sm !font-semibold !normal-case !tracking-normal !text-[#102B50] !shadow-[0_8px_24px_rgba(15,48,91,0.08)]"
+              className="!min-h-12 !rounded-full !px-6 !text-sm !font-semibold !normal-case !tracking-normal !text-[#102B50] !shadow-[0_8px_24px_rgba(15,48,91,0.08)] md:!min-h-10 md:!px-4 md:!text-xs lg:!min-h-12 lg:!px-6 lg:!text-sm"
             >
               Ask a Question
             </LinkButton>
@@ -81,7 +81,7 @@ export default function FaqHero() {
                     size={16}
                     strokeWidth={1.8}
                     aria-hidden="true"
-                    className="shrink-0 text-[#2878D8]"
+                    className="shrink-0 text-[#2878D8] md:size-3.5 lg:size-4"
                   />
                   {label}
                 </span>
@@ -96,7 +96,7 @@ export default function FaqHero() {
           </ul>
         </div>
 
-        <div className="relative isolate mx-auto w-full max-w-[700px] min-w-0 motion-safe:animate-page-reveal lg:max-w-none">
+        <div className="relative isolate mx-auto hidden w-full max-w-[700px] min-w-0 motion-safe:animate-page-reveal md:flex md:items-center md:justify-center lg:max-w-none">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-[12%] z-0 rounded-full bg-[#DCEBFF]/70 blur-3xl"
@@ -106,7 +106,7 @@ export default function FaqHero() {
             alt="Laptop displaying frequently asked questions, surrounded by floating support and question icons"
             loading="eager"
             decoding="async"
-            className="relative z-10 h-auto max-h-[560px] w-full object-contain"
+            className="relative z-10 h-auto max-h-[560px] w-full object-contain md:max-h-[360px] md:w-[88%] lg:max-h-[560px] lg:w-full"
           />
         </div>
       </div>

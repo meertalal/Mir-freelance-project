@@ -1,9 +1,8 @@
 import { useState } from "react";
 import {
   type PricingServiceType,
-  pricingHeaderCopy,
-  pricingPlans,
 } from "../data/pricing.data";
+import usePricingPlans from "../usePricingPlans";
 import SectionHeader from "../../../components/shared/SectionHeader";
 import Reveal from "../../../components/shared/Reveal";
 import PricingServiceToggle from "./BillingToggle";
@@ -17,10 +16,26 @@ import "./pricing-section.css";
 export default function PricingSection() {
   const [selectedService, setSelectedService] =
     useState<PricingServiceType>("website");
+  const { plans: pricingPlans, settings } = usePricingPlans();
+  const visible = {
+    website: settings.websiteVisible,
+    hourly: settings.hourlyVisible,
+  };
+  const activeService: PricingServiceType = visible[selectedService]
+    ? selectedService
+    : visible.website
+      ? "website"
+      : "hourly";
+  const counts = {
+    website: pricingPlans.filter((plan) => plan.serviceType === "website").length,
+    hourly: pricingPlans.filter((plan) => plan.serviceType === "hourly").length,
+  };
+  if (!visible.website && !visible.hourly) return null;
+
   const selectedPlans =
-    selectedService === "website"
-      ? pricingPlans.filter((plan) => plan.id.endsWith("-plan"))
-      : pricingPlans.filter((plan) => plan.id.endsWith("-hourly"));
+    activeService === "website"
+      ? pricingPlans.filter((plan) => plan.serviceType === "website")
+      : pricingPlans.filter((plan) => plan.serviceType === "hourly");
 
   return (
     <section
@@ -31,15 +46,17 @@ export default function PricingSection() {
       <div className="relative z-10 mx-auto w-full max-w-[1280px]">
         <SectionHeader
           titleId="pricing-title"
-          eyebrow={pricingHeaderCopy.eyebrow}
-          title={pricingHeaderCopy.title}
-          description={pricingHeaderCopy.subtitle}
+          eyebrow="WEBSITE SERVICES | PRICING"
+          title={activeService === "website" ? settings.websiteHeading : settings.hourlyHeading}
+          description={activeService === "website" ? settings.websiteDescription : settings.hourlyDescription}
           className="mb-0"
         />
 
         <PricingServiceToggle
-          selectedService={selectedService}
+          selectedService={activeService}
           onChange={setSelectedService}
+          visible={visible}
+          counts={counts}
         />
 
         <div className="mt-7 rounded-[24px] bg-[#EAF2FF] p-2.5 ring-1 ring-[#D9E7FB] sm:mt-8 sm:rounded-[28px] sm:p-3.5">
@@ -51,15 +68,23 @@ export default function PricingSection() {
           >
             {selectedPlans.map((plan, index) => (
               <Reveal key={plan.id} delay={index * 100} className="h-full">
-                <PricingCard plan={plan} />
+                <PricingCard plan={plan} currencyFormat={settings.currencyFormat} />
               </Reveal>
             ))}
           </div>
         </div>
 
         <Reveal delay={150}>
-          <PricingConsultationBanner />
+          <PricingConsultationBanner
+            ctaLabel={settings.defaultCtaLabel}
+            ctaHref={settings.defaultCtaHref}
+          />
         </Reveal>
+        {settings.disclaimer && (
+          <p className="mx-auto mt-5 max-w-3xl text-center font-inter text-xs leading-5 text-[#64748B]">
+            {settings.disclaimer}
+          </p>
+        )}
       </div>
     </section>
   );
