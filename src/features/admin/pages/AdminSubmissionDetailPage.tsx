@@ -27,6 +27,24 @@ function formatDate(value: string) {
   });
 }
 
+function submissionWhatsApp(countryPhone: string, phone: string) {
+  const dialCode = countryPhone.replace(/\D/g, "").replace(/^00+/, "");
+  let number = phone.replace(/\D/g, "").replace(/^00+/, "");
+
+  while (dialCode && number.startsWith(dialCode + dialCode)) {
+    number = number.slice(dialCode.length);
+  }
+
+  const hasDialCode = Boolean(dialCode && number.startsWith(dialCode));
+  const localNumber = hasDialCode ? number.slice(dialCode.length) : number;
+  const digits = dialCode && !hasDialCode ? `${dialCode}${number}` : number;
+  const display = dialCode
+    ? `+${dialCode}${localNumber ? ` ${localNumber}` : ""}`
+    : digits ? `+${digits}` : "";
+
+  return digits ? { display } : null;
+}
+
 function DetailRow({
   label,
   value,
@@ -41,6 +59,19 @@ function DetailRow({
       </dt>
       <dd className="mt-1 font-inter text-sm break-words text-slate-800">
         {value && value !== "" ? value : "—"}
+      </dd>
+    </div>
+  );
+}
+
+function WhatsAppDetailRow({ countryPhone, phone }: { countryPhone: string; phone: string }) {
+  const whatsapp = submissionWhatsApp(countryPhone, phone);
+
+  return (
+    <div>
+      <dt className="font-inter text-xs font-semibold tracking-wide text-slate-500 uppercase">WhatsApp</dt>
+      <dd className="mt-1 font-inter text-sm break-words text-slate-800">
+        {whatsapp?.display ?? "—"}
       </dd>
     </div>
   );
@@ -223,10 +254,7 @@ export default function AdminSubmissionDetailPage() {
         </h2>
         <dl className="mt-4 grid gap-4 sm:grid-cols-2">
           <DetailRow label="Email" value={submission.email} />
-          <DetailRow
-            label="Phone"
-            value={`${submission.country_phone} ${submission.phone}`.trim()}
-          />
+          <WhatsAppDetailRow countryPhone={submission.country_phone} phone={submission.phone} />
           <DetailRow label="Company" value={submission.company} />
           <DetailRow label="Designation" value={submission.designation} />
           <DetailRow label="Project type" value={submission.project_type} />

@@ -1,5 +1,7 @@
-import type { SelectHTMLAttributes } from "react";
-import { ArrowRight, ChevronDown, LoaderCircle } from "lucide-react";
+import type { ChangeEvent, ReactNode, SelectHTMLAttributes } from "react";
+import { ArrowRight, LoaderCircle } from "lucide-react";
+import { AppSelect } from "../../../../components/ui/AppSelect";
+import { optionsFromNodes } from "../../../../components/ui/selectOptions";
 import CountrySearchSelect from "./CountrySearchSelect";
 import LetsTalkField from "./LetsTalkField";
 import {
@@ -8,7 +10,6 @@ import {
   letsTalkLabelClass,
   letsTalkTextareaClass,
 } from "./lets-talk.styles";
-import { letsTalkSelectClass } from "./lets-talk.styles";
 import { useProjectStartForm } from "./useProjectStartForm";
 import {
   budgetRanges,
@@ -18,19 +19,22 @@ import {
 
 function SelectControl({
   children,
-  ...props
-}: SelectHTMLAttributes<HTMLSelectElement>) {
+  value,
+  name,
+  required,
+  onChange,
+  "aria-label": ariaLabel,
+}: SelectHTMLAttributes<HTMLSelectElement> & { children?: ReactNode }) {
   return (
-    <div className="relative min-w-0">
-      <select {...props} className={letsTalkSelectClass}>
-        {children}
-      </select>
-      <ChevronDown
-        size={15}
-        aria-hidden="true"
-        className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#6B849F]"
-      />
-    </div>
+    <AppSelect
+      label={ariaLabel || name || "Select"}
+      name={name}
+      required={required}
+      value={String(value ?? "")}
+      onChange={(next) => onChange?.({ target: { value: next } } as ChangeEvent<HTMLSelectElement>)}
+      options={optionsFromNodes(children)}
+      triggerClassName="flex min-h-12 w-full items-center justify-between gap-2 rounded-full border-0 bg-white px-5 text-left font-inter text-[15px] text-[#10234b] outline-none transition focus-visible:ring-[3px] focus-visible:ring-[#1670F5]/15"
+    />
   );
 }
 

@@ -173,13 +173,6 @@ export const contactNextSteps = [
   },
 ] as const;
 
-export const contactTestimonialsCopy = {
-  eyebrow: "Client Feedback",
-  title: "Trusted Before the First Call",
-  description:
-    "A few words from the clients behind recent projects.",
-};
-
 export const contactServicesCopy = {
   eyebrow: "Explore Services",
   title: "Not Sure Where to Start?",

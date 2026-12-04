@@ -381,19 +381,16 @@ export default function AdminFeedbackPage() {
   };
 
   return (
-    <div className="space-y-6 font-inter text-[#526580]">
+    <div className="space-y-6 font-inter text-[#64748B]">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0 flex-1">
-          <div className="mb-2 flex items-center gap-2 font-playfair text-[11px] font-bold uppercase tracking-[.16em] text-[#092F58]">
-            <span className="h-px w-8 bg-[#092F58]" />
-            <span>Feedback</span>
-            <span className="text-[#91A0B5]">/</span>
-            <span className="text-[#1670F5]">Moderation</span>
-          </div>
-          <h1 className="font-montserrat text-[27px] font-bold tracking-tight text-[#10234B] sm:text-[32px]">
+          <p className="font-inter text-xs font-semibold uppercase tracking-[0.16em] text-[#2878D8]">
+            Client Feedback
+          </p>
+          <h1 className="mt-3 font-sora text-[2rem] font-bold leading-[1.1] tracking-[-0.035em] text-[#102B50] sm:text-[2.375rem]">
             Feedback Moderation
           </h1>
-          <p className="mt-1.5 max-w-xl font-inter text-sm leading-6 text-[#526580]">
+          <p className="mt-4 max-w-xl font-inter text-[15px] leading-7 text-[#64748B]">
             Review, moderate, and promote verified client feedback into published testimonials.
           </p>
         </div>
@@ -418,7 +415,7 @@ export default function AdminFeedbackPage() {
             disabled={loading}
             aria-label="Refresh feedback"
             title="Refresh feedback"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#D6E4F7] bg-white text-[#526580] transition hover:bg-[#F6FAFF] disabled:opacity-50"
+            className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-[#E1EAF6] bg-white text-[#2878D8] shadow-[0_8px_24px_rgba(15,48,91,0.08)] transition hover:-translate-y-0.5 hover:border-[#B8D3F6] disabled:opacity-50"
           >
             <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
           </button>
@@ -490,9 +487,9 @@ export default function AdminFeedbackPage() {
       {selectedIds.size > 0 && (
         <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#D1E2FF] bg-[#EAF2FF]/80 px-4 py-3 shadow-sm">
           <span className="mr-1 font-inter text-sm font-bold text-[#10234B]">{selectedIds.size} selected</span>
-          <button type="button" onClick={() => void bulkModerate("approved")} disabled={bulkWorking} className="rounded-lg bg-[#092F58] px-3 py-1.5 font-inter text-xs font-bold text-white transition hover:bg-[#12427A] disabled:opacity-50">Approve</button>
+          <button type="button" onClick={() => void bulkModerate("approved")} disabled={bulkWorking} className="rounded-full bg-[#102B50] px-4 py-1.5 font-inter text-xs font-semibold text-white transition hover:bg-[#2878D8] disabled:opacity-50">Approve</button>
           <button type="button" onClick={() => void bulkModerate("rejected")} disabled={bulkWorking} className="rounded-lg bg-rose-600 px-3 py-1.5 font-inter text-xs font-bold text-white transition hover:bg-rose-700 disabled:opacity-50">Reject</button>
-          <button type="button" onClick={() => void bulkModerate("flagged")} disabled={bulkWorking} className="rounded-lg border border-[#D6E4F7] bg-white px-3 py-1.5 font-inter text-xs font-semibold text-[#344968] transition hover:bg-[#F6FAFF] disabled:opacity-50">Flag</button>
+          <button type="button" onClick={() => void bulkModerate("flagged")} disabled={bulkWorking} className="rounded-full border border-[#E1EAF6] bg-white px-4 py-1.5 font-inter text-xs font-semibold text-[#102B50] transition hover:border-[#B8D3F6] disabled:opacity-50">Flag</button>
           <button type="button" onClick={() => setSelectedIds(new Set())} className="ml-auto rounded-lg px-2.5 py-1.5 font-inter text-xs font-semibold text-[#526580] transition hover:bg-white hover:text-[#10234B]">Clear selection</button>
         </div>
       )}
@@ -547,7 +544,7 @@ export default function AdminFeedbackPage() {
               onClick={() => setPageNumber(pageNumber)}
               className={`h-9 min-w-9 rounded-xl px-2 font-inter text-sm font-bold transition ${
                 pageNumber === page
-                  ? "bg-[#092F58] text-white shadow-sm"
+                  ? "bg-[#102B50] text-white shadow-sm"
                   : "text-[#344968] hover:bg-[#F6FAFF]"
               }`}
             >

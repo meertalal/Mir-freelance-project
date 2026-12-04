@@ -1,13 +1,7 @@
 import { ArrowRight, LoaderCircle, Mail } from "lucide-react";
+import { AppSelect } from "../../../../components/ui/AppSelect";
 import CountrySearchSelect from "./CountrySearchSelect";
 import { useProjectStartForm } from "./useProjectStartForm";
-import {
-  letsTalkCountryTriggerClass,
-  letsTalkFieldClass,
-  letsTalkLabelClass,
-  letsTalkTextareaClass,
-  letsTalkSelectClass,
-} from "./lets-talk.styles";
 import {
   budgetRanges,
   countries,
@@ -15,15 +9,17 @@ import {
   letsTalkProjectTypes,
 } from "../../data/lets-talk.data";
 
-const fieldClass = letsTalkFieldClass;
-const labelClass = letsTalkLabelClass;
+const fieldClass =
+  "w-full min-h-12 rounded-xl border border-[#DCE6F2] bg-[#F8FAFD] px-4 py-3 text-base text-[#172B4D] outline-none transition duration-200 placeholder:text-[#91A0B5] hover:border-[#B9CBE0] focus:border-[#1670F5] focus:bg-white focus:ring-4 focus:ring-[#1670F5]/10 sm:text-sm";
+const labelClass =
+  "mb-2 block font-inter text-xs font-bold tracking-[0.025em] text-[#344968]";
 
 type ProjectStartFormProps = {
   title?: string;
   subtitle?: string;
 };
 
-/** Contact-page variant of the shared Let's Talk form design. */
+/** Contact-page form look (unchanged visually). Logic lives in useProjectStartForm. */
 export default function ProjectStartForm({
   title = letsTalkCopy.formTitle,
   subtitle = letsTalkCopy.formSubtitle,
@@ -43,26 +39,30 @@ export default function ProjectStartForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="h-full rounded-[1.35rem] bg-[#EEF4FB] p-6 sm:p-7 lg:p-8"
+      className="
+        rounded-[1.75rem] border border-[#DCE8F7] bg-gradient-to-br from-white via-white to-[#F7FAFF]
+        p-5 shadow-[0_24px_70px_rgba(15,48,91,0.11)]
+        sm:p-7 lg:p-8
+      "
     >
-      <div className="mb-6 flex items-start gap-3 border-b border-[#D9E4F0] pb-5 sm:mb-7">
-        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#092f58] text-white">
+      <div className="mb-6 flex items-start gap-3 border-b border-[#E8EEF7] pb-5 sm:mb-7">
+        <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#EAF2FF] to-[#D9E9FF] text-[#1263D6] shadow-sm ring-1 ring-[#CFE0F5]">
           <Mail size={20} aria-hidden="true" />
         </span>
         <div>
-          <p className="mb-1 font-playfair text-[10px] font-bold uppercase tracking-[0.16em] text-[#526987]">
+          <p className="mb-1 font-inter text-[10px] font-bold uppercase tracking-[0.16em] text-[#1670F5]">
             Project inquiry
           </p>
           <h3 className="font-montserrat text-xl font-bold leading-tight text-[#10234B] sm:text-2xl">
             {title}
           </h3>
-          <p className="mt-1.5 font-inter text-sm leading-relaxed text-[#526987]">
+          <p className="mt-1.5 font-inter text-sm leading-relaxed text-[#71819A]">
             {subtitle}
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-x-4 gap-y-5 min-[480px]:grid-cols-2 sm:gap-x-5 sm:gap-y-5">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-5">
         <label className="block min-w-0">
           <span className={labelClass}>
             Your Name <span className="text-[#1670F5]">*</span>
@@ -133,37 +133,25 @@ export default function ProjectStartForm({
           <span className={labelClass}>
             Project Type <span className="text-[#1670F5]">*</span>
           </span>
-          <select
+          <AppSelect
             required
             name="projectType"
+            label="Project type"
             value={form.projectType}
-            onChange={(event) => updateField("projectType", event.target.value)}
-            className={letsTalkSelectClass}
-          >
-            <option value="">Select a service</option>
-            {letsTalkProjectTypes.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
+            onChange={(value) => updateField("projectType", value)}
+            options={[{ value: "", label: "Select a service" }, ...letsTalkProjectTypes.map((type) => ({ value: type, label: type }))]}
+          />
         </label>
 
         <label className="block min-w-0">
           <span className={labelClass}>Budget Range</span>
-          <select
+          <AppSelect
             name="budgetRange"
-            value={form.budgetRange}
-            onChange={(event) => updateField("budgetRange", event.target.value)}
-            className={letsTalkSelectClass}
-          >
-            <option value="">Select a budget</option>
-            {budgetRanges.map((range) => (
-              <option key={range} value={range}>
-                {range}
-              </option>
-            ))}
-          </select>
+            label="Budget range"
+            value={form.budgetRange ?? ""}
+            onChange={(value) => updateField("budgetRange", value)}
+            options={[{ value: "", label: "Select a budget" }, ...budgetRanges.map((range) => ({ value: range, label: range }))]}
+          />
         </label>
 
         <div className="min-w-0">
@@ -175,7 +163,6 @@ export default function ProjectStartForm({
             value={form.country ?? ""}
             onChange={(countryName) => selectCountry(countryName)}
             countries={countries}
-            triggerClassName={letsTalkCountryTriggerClass}
           />
         </div>
 
@@ -190,7 +177,6 @@ export default function ProjectStartForm({
                 countries={countries}
                 placeholder="Select your country code"
                 showDialCode
-                triggerClassName={`${letsTalkCountryTriggerClass} gap-1.5 px-4`}
                 panelClassName="min-[480px]:min-w-[17.5rem]"
               />
             </div>
@@ -217,7 +203,7 @@ export default function ProjectStartForm({
             name="message"
             value={form.message}
             onChange={(event) => updateField("message", event.target.value)}
-            className={`${letsTalkTextareaClass} min-h-36 resize-y leading-relaxed`}
+            className={`${fieldClass} min-h-36 resize-y leading-relaxed`}
             placeholder="Tell me about your project, goals, and any specific requirements..."
           />
         </label>
@@ -227,9 +213,9 @@ export default function ProjectStartForm({
         type="submit"
         disabled={status === "loading"}
         className="
-          group mt-7 inline-flex min-h-12 items-center justify-center gap-2
-          rounded-full bg-[#092f58] px-7 font-inter text-sm font-semibold text-white
-          transition duration-200 hover:bg-[#0f3d6e] disabled:cursor-not-allowed disabled:opacity-70
+          group mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2
+          rounded-xl bg-gradient-to-r from-[#092f58] to-[#1456A0] px-5 font-inter text-sm font-bold text-white
+          shadow-[0_10px_22px_rgba(9,47,88,0.18)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_rgba(9,47,88,0.24)] disabled:cursor-not-allowed disabled:opacity-70
         "
       >
         {status === "loading" ? (

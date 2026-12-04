@@ -18,7 +18,7 @@ use Symfony\Component\Cache\Adapter\PhpFilesAdapter;
  */
 final class EntityManagerFactory
 {
-    private const CACHE_VERSION = 'v2';
+    private const CACHE_VERSION = 'v3';
 
     public static function create(string $root): EntityManagerInterface
     {

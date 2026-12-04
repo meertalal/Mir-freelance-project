@@ -6,17 +6,22 @@ use App\Entity\BlogPost;
 use App\Entity\CaseStudy;
 use App\Entity\ContactSubmission;
 use App\Entity\FeedbackForm;
+use App\Entity\PricingPlan;
+use App\Entity\PricingSettings;
 use App\Entity\UploadedFile;
 use App\Repository\BlogPostRepository;
 use App\Repository\CaseStudyRepository;
 use App\Repository\ContactSubmissionRepository;
 use App\Repository\FeedbackFormRepository;
+use App\Repository\PricingPlanRepository;
 use App\Repository\UploadedFileRepository;
 use App\Service\BlogPostService;
 use App\Service\CaseStudyService;
 use App\Service\ContactNotifier;
 use App\Service\ContactService;
 use App\Service\FeedbackFormService;
+use App\Service\PricingPlanService;
+use App\Service\PricingSettingsService;
 use App\Service\UploadService;
 use App\Support\ApiException;
 use App\Support\ValidationException;
@@ -48,7 +53,7 @@ $em = new EntityManager(
 
 $classes = array_map(
     static fn (string $class) => $em->getClassMetadata($class),
-    [BlogPost::class, CaseStudy::class, ContactSubmission::class, FeedbackForm::class, UploadedFile::class],
+    [BlogPost::class, CaseStudy::class, ContactSubmission::class, FeedbackForm::class, PricingPlan::class, PricingSettings::class, UploadedFile::class],
 );
 (new SchemaTool($em))->createSchema($classes);
 
@@ -61,6 +66,105 @@ $assert(
     $em->getClassMetadata(UploadedFile::class)->getColumnName('relativePath') === 'relative_path',
     'Uploaded file metadata must use the migrated relative_path column.',
 );
+
+$pricingRepository = new PricingPlanRepository($em);
+$pricingService = new PricingPlanService($pricingRepository, $em);
+$publishedPlan = new PricingPlan();
+$publishedPlan->setPlanKey('public-plan');
+$publishedPlan->setServiceType('website');
+$publishedPlan->setName('Public Plan');
+$publishedPlan->setDescription('A public pricing plan.');
+$publishedPlan->setPrice(100);
+$publishedPlan->setPriceInterval('/ month');
+$publishedPlan->setFeaturesHeading('Includes:');
+$publishedPlan->setFeatures([
+    ['text' => 'Support', 'is_enabled' => true, 'sort_order' => 0],
+    ['text' => 'Internal note', 'is_enabled' => false, 'sort_order' => 1],
+]);
+$publishedPlan->setCtaLabel('Get started');
+$publishedPlan->setCtaHref('/contact');
+$hiddenPlan = new PricingPlan();
+$hiddenPlan->setPlanKey('hidden-plan');
+$hiddenPlan->setServiceType('hourly');
+$hiddenPlan->setName('Hidden Plan');
+$hiddenPlan->setDescription('An unpublished pricing plan.');
+$hiddenPlan->setPrice(50);
+$hiddenPlan->setPriceInterval('/ hour');
+$hiddenPlan->setFeaturesHeading('Includes:');
+$hiddenPlan->setFeatures([
+    ['text' => 'Development', 'is_enabled' => true, 'sort_order' => 0],
+]);
+$hiddenPlan->setCtaLabel('Contact us');
+$hiddenPlan->setCtaHref('/contact');
+$hiddenPlan->setPublished(false);
+$hiddenPlan->setActive(false);
+$em->persist($publishedPlan);
+$em->persist($hiddenPlan);
+$em->flush();
+$assert(count($pricingService->publicList()) === 1, 'Public pricing must exclude unpublished plans.');
+$assert(count($pricingService->adminList()) === 2, 'Admin pricing must include unpublished plans.');
+$assert($pricingService->publicList()[0]['features'] === ['Support'], 'Public pricing must only include enabled features.');
+$bulkPlans = $pricingService->bulkSetPublished([(int) $hiddenPlan->getId()], true);
+$assert($bulkPlans[0]['is_published'] === true, 'Bulk pricing publication should update selected plans.');
+$assert(count($pricingService->publicList()) === 1, 'Inactive plans must remain hidden even when published.');
+$hiddenPlan->setActive(true);
+$em->flush();
+$assert(count($pricingService->publicList()) === 2, 'Active published plans should be public.');
+$pricingService->bulkSetPublished([(int) $hiddenPlan->getId()], false);
+$createdPlan = $pricingService->create([
+    'plan_key' => 'new-test-plan',
+    'service_type' => 'hourly',
+    'name' => 'New Test Plan',
+    'description' => 'A newly created test plan.',
+    'price_interval' => '/ hour',
+    'features_heading' => 'Includes:',
+    'currency' => 'CAD',
+    'price' => 75.5,
+    'features' => [
+        ['text' => 'Code updates', 'is_enabled' => true, 'sort_order' => 0],
+        ['text' => 'Optional setup', 'is_enabled' => false, 'sort_order' => 1],
+    ],
+    'cta_label' => 'Book now',
+    'cta_href' => '/contact',
+    'is_published' => true,
+]);
+$assert($createdPlan->getPlanKey() === 'new-test-plan', 'Admin pricing should create a plan.');
+$assert($createdPlan->getPrice() === 75.5, 'Admin pricing should preserve decimal rates.');
+$pricingService->update((int) $createdPlan->getId(), ['name' => 'Updated Test Plan']);
+$assert($pricingService->get((int) $createdPlan->getId())->getName() === 'Updated Test Plan', 'Admin pricing should update a plan.');
+$pricingService->delete((int) $createdPlan->getId());
+
+$pricingSettings = new PricingSettings();
+$pricingSettings->setDefaultCurrency('USD');
+$pricingSettings->setCurrencyFormat('symbol');
+$pricingSettings->setWebsiteVisible(true);
+$pricingSettings->setHourlyVisible(true);
+$pricingSettings->setWebsiteHeading('Website Plans');
+$pricingSettings->setWebsiteDescription('Website pricing description.');
+$pricingSettings->setHourlyHeading('Hourly Plans');
+$pricingSettings->setHourlyDescription('Hourly pricing description.');
+$pricingSettings->setDefaultCtaLabel('Get Started');
+$pricingSettings->setDefaultCtaHref('/contact');
+$em->persist($pricingSettings);
+$em->flush();
+$pricingSettingsService = new PricingSettingsService($em);
+$settingsInput = $pricingSettingsService->get();
+$assert($settingsInput['default_currency'] === 'USD', 'Pricing settings should be readable.');
+$updatedSettings = $pricingSettingsService->update([
+    'default_currency' => 'CAD',
+    'currency_format' => 'code',
+    'website_visible' => true,
+    'hourly_visible' => false,
+    'website_heading' => 'Updated Website Plans',
+    'website_description' => 'Updated website pricing description.',
+    'hourly_heading' => 'Updated Hourly Plans',
+    'hourly_description' => 'Updated hourly pricing description.',
+    'default_cta_label' => 'Book a call',
+    'default_cta_href' => '/contact',
+    'disclaimer' => 'Prices are estimates.',
+]);
+$assert($updatedSettings['default_currency'] === 'CAD', 'Pricing settings should be updateable.');
+$assert($updatedSettings['hourly_visible'] === false, 'Pricing visibility settings should be persisted.');
 
 $blogRepository = new BlogPostRepository($em);
 $blogService = new BlogPostService($blogRepository);

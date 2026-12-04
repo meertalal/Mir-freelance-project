@@ -20,8 +20,10 @@ describe("RouteErrorPage", () => {
       </MemoryRouter>,
     );
 
-    expect(html).toContain("We couldn&#x27;t load this page");
-    expect(html).toContain("Try again");
+    expect(html).toContain("Internal server error");
+    expect(html).toContain("Go to Home");
+    expect(html).not.toContain("Try again");
+    expect(html).not.toContain("Sign in");
     expect(html).not.toContain("private diagnostic details");
   });
 });

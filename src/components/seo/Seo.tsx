@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
-import { apiUrl } from "../../features/admin/api/client";
+import { publicJson } from "../../features/admin/api/client";
 import { useSiteSettings } from "../../features/site-settings/useSiteSettings";
 import {
   breadcrumbSchema,
@@ -79,9 +79,8 @@ export default function Seo() {
 
     let cancelled = false;
     const query = new URLSearchParams({ path: pathname });
-    void fetch(apiUrl(`/api/seo/page?${query}`), { headers: { Accept: "application/json" } })
-      .then((response) => response.ok ? response.json() : null)
-      .then((payload: { data?: { title?: string; description?: string; og_title?: string; og_description?: string; og_image?: string } | null } | null) => {
+    void publicJson<{ data?: { title?: string; description?: string; og_title?: string; og_description?: string; og_image?: string } | null }>(`/api/seo/page?${query}`)
+      .then((payload) => {
         if (cancelled || !payload?.data) return;
         const row = payload.data;
         if (row.title) { document.title = row.title; upsertMeta("property", "og:title", row.title); upsertMeta("name", "twitter:title", row.title); }

@@ -63,6 +63,54 @@ export type AdminBlogPost = {
   meta_description: string; meta_keywords: string;
 };
 export type BlogPostInput = Omit<AdminBlogPost, "id">;
+export type PricingFeature = {
+  text: string;
+  is_enabled: boolean;
+  sort_order: number;
+};
+export type AdminPricingPlan = {
+  id: number;
+  plan_key: string;
+  service_type: "website" | "hourly";
+  name: string;
+  description: string;
+  details: string;
+  price: number;
+  currency: string;
+  original_price: number | null;
+  price_label: string;
+  price_interval: string;
+  alternate_price: string;
+  badge: string;
+  icon: string;
+  features_heading: string;
+  features: PricingFeature[];
+  min_billable_hours: number | null;
+  estimated_hours: number | null;
+  cta_label: string;
+  cta_href: string;
+  featured: boolean;
+  sort_order: number;
+  is_published: boolean;
+  is_active: boolean;
+  updated_at: string;
+};
+export type PricingPlanInput = Omit<AdminPricingPlan, "id" | "updated_at">;
+export type AdminPricingSettings = {
+  default_currency: string;
+  currency_format: "symbol" | "code";
+  website_visible: boolean;
+  hourly_visible: boolean;
+  website_heading: string;
+  website_description: string;
+  hourly_heading: string;
+  hourly_description: string;
+  default_cta_label: string;
+  default_cta_href: string;
+  disclaimer: string;
+  updated_at: string;
+};
+export type PricingSettingsInput = Omit<AdminPricingSettings, "updated_at">;
 
 export function listServices(token: string) {
   return apiRequest<{ data: AdminService[] }>("/api/admin/services", { token });
@@ -147,4 +195,44 @@ export function updateBlogPost(token: string, id: number, input: BlogPostInput) 
 }
 export function deleteBlogPost(token: string, id: number) {
   return apiRequest<{ message: string }>(`/api/admin/blog/${id}`, { method: 'DELETE', token });
+}
+export function listPricingPlans(token: string) {
+  return apiRequest<{ data: AdminPricingPlan[] }>("/api/admin/pricing-plans", { token });
+}
+export function createPricingPlan(token: string, input: PricingPlanInput) {
+  return apiRequest<{ data: AdminPricingPlan }>("/api/admin/pricing-plans", {
+    method: "POST",
+    token,
+    body: input,
+  });
+}
+export function updatePricingPlan(token: string, id: number, input: PricingPlanInput) {
+  return apiRequest<{ data: AdminPricingPlan }>(`/api/admin/pricing-plans/${id}`, {
+    method: "PATCH",
+    token,
+    body: input,
+  });
+}
+export function bulkSetPricingPublished(token: string, ids: number[], isPublished: boolean) {
+  return apiRequest<{ data: AdminPricingPlan[] }>("/api/admin/pricing-plans/bulk-publication", {
+    method: "PATCH",
+    token,
+    body: { ids, is_published: isPublished },
+  });
+}
+export function deletePricingPlan(token: string, id: number) {
+  return apiRequest<{ message: string }>(`/api/admin/pricing-plans/${id}`, {
+    method: "DELETE",
+    token,
+  });
+}
+export function getPricingSettings(token: string) {
+  return apiRequest<{ data: AdminPricingSettings }>("/api/admin/pricing-settings", { token });
+}
+export function updatePricingSettings(token: string, input: PricingSettingsInput) {
+  return apiRequest<{ data: AdminPricingSettings }>("/api/admin/pricing-settings", {
+    method: "PUT",
+    token,
+    body: input,
+  });
 }

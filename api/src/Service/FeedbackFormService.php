@@ -7,11 +7,14 @@ namespace App\Service;
 use App\Entity\FeedbackForm;
 use App\Repository\FeedbackFormRepository;
 use App\Support\ApiException;
+use App\Support\ReadsInput;
 use App\Support\ValidationException;
 use DateTimeImmutable;
 
 final class FeedbackFormService
 {
+    use ReadsInput;
+
     public function __construct(private readonly FeedbackFormRepository $feedbackForms) {}
 
     /**
@@ -219,13 +222,4 @@ final class FeedbackFormService
         return $this->feedbackForms->statusCounts($from);
     }
 
-    private function intOrNull(mixed $value): ?int
-    {
-        return is_numeric($value) ? (int) $value : null;
-    }
-
-    private function text(mixed $value): string
-    {
-        return is_scalar($value) ? trim((string) $value) : '';
-    }
 }

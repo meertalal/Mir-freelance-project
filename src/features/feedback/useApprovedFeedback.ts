@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { apiUrl } from "../admin/api/client";
+import { publicJson } from "../admin/api/client";
 
 type PublicFeedback = {
   id: number;
@@ -21,15 +21,13 @@ function subscribe(listener: () => void) {
   listeners.add(listener);
   if (!started) {
     started = true;
-    void fetch(apiUrl("/api/feedback/approved?limit=12"), { headers: { Accept: "application/json" } })
-      .then((response) => response.ok ? response.json() : null)
-      .then((payload: { data?: PublicFeedback[] } | null) => {
+    void publicJson<{ data?: PublicFeedback[] }>("/api/feedback/approved?limit=12")
+      .then((payload) => {
         if (Array.isArray(payload?.data)) {
           feedback = payload.data;
           snapshot = feedback;
         }
       })
-      .catch(() => undefined)
       .finally(() => listeners.forEach((notify) => notify()));
   }
   return () => listeners.delete(listener);

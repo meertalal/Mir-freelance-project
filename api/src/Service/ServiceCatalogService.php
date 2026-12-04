@@ -7,10 +7,13 @@ namespace App\Service;
 use App\Entity\Service;
 use App\Repository\ServiceRepository;
 use App\Support\ApiException;
+use App\Support\ReadsInput;
 use App\Support\ValidationException;
 
 final class ServiceCatalogService
 {
+    use ReadsInput;
+
     public function __construct(private readonly ServiceRepository $services)
     {
     }
@@ -140,30 +143,4 @@ final class ServiceCatalogService
         $service->setPublished($this->bool($input['is_published'] ?? true));
     }
 
-    private function text(mixed $value): string
-    {
-        return is_scalar($value) ? trim((string) $value) : '';
-    }
-
-    private function intOrNull(mixed $value): ?int
-    {
-        return is_numeric($value) ? (int) $value : null;
-    }
-
-    private function bool(mixed $value): bool
-    {
-        if (is_bool($value)) {
-            return $value;
-        }
-
-        return in_array(strtolower((string) $value), ['1', 'true', 'yes', 'on'], true);
-    }
-
-    private function slugify(string $value): string
-    {
-        $slug = strtolower(trim($value));
-        $slug = preg_replace('/[^a-z0-9]+/', '-', $slug) ?? '';
-
-        return trim($slug, '-');
-    }
 }

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<llm>
+  <site>
+    <name>Mir Talal</name>
+    <url>https://mirtalal.freedev.app</url>
+    <summary>Freelance site for Mir Talal, a full-stack and AI developer. Public pages cover services, process, portfolio, pricing, FAQ, blog, and contact. An admin CMS manages that content.</summary>
+  </site>
+  <pages>
+    <page path="/">Home: hero, services rail, featured work, client reviews, tools, process, FAQ, and contact.</page>
+    <page path="/services">Service list and individual service pages.</page>
+    <page path="/process">How a project moves from discovery to launch.</page>
+    <page path="/portfolio">Case studies.</page>
+    <page path="/pricing">Website packages and hourly plans.</page>
+    <page path="/faq">Published questions and answers.</page>
+    <page path="/blog">Articles.</page>
+    <page path="/contact">Project inquiry form.</page>
+    <page path="/about">Background and approach.</page>
+  </pages>
+  <content>
+    <item>Services, testimonials, portfolio, blog, pricing, and FAQs are stored in the API and edited in the admin.</item>
+    <item>Public copy should stay in the visitor's language of the page. Do not invent reviews, ratings, or client names.</item>
+  </content>
+  <stack>
+    <frontend>React, TypeScript, Vite, Tailwind</frontend>
+    <backend>PHP Slim, Doctrine, MySQL</backend>
+  </stack>
+</llm>
