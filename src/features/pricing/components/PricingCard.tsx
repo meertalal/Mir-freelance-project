@@ -130,13 +130,13 @@ export default function PricingCard({ plan, currencyFormat = "symbol" }: Pricing
         </p>
       )}
 
-      <div className="my-6 h-px w-full bg-[#D9E7FB]" role="separator" />
+      <div className="my-5 h-px w-full bg-[#D9E7FB]" role="separator" />
 
       <p className="font-inter text-xs font-semibold tracking-[0.01em] text-[#10234B] sm:text-[13px]">
         {plan.featuresHeading}
       </p>
 
-      <ul className="mb-8 mt-4 space-y-3">
+      <ul className="mb-6 mt-3 space-y-2.5">
         {plan.features.map((feature) => (
           <li key={feature} className="flex items-start gap-2.5">
             <span className="mt-0.5 inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#EAF2FF] text-[#1670F5]">

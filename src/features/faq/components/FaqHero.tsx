@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import LinkButton from "../../../components/ui/LinkButton";
+import { pageHeroDirectTopClass } from "../../../components/shared/section.styles";
 
 const trustItems = [
   { label: "Quick Answers", Icon: BadgeHelp },
@@ -16,7 +17,7 @@ export default function FaqHero() {
   return (
     <section
       aria-labelledby="faq-hero-title"
-      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F5F9FF_58%,#F7FAFF_100%)] px-4 py-8 min-[480px]:px-5 sm:px-6 sm:py-12 lg:px-8 lg:py-14 xl:px-12 xl:py-16"
+      className={`${pageHeroDirectTopClass} relative isolate overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F5F9FF_58%,#F7FAFF_100%)] px-4 pb-8 min-[480px]:px-5 sm:px-6 sm:pb-12 lg:px-8 lg:pb-14 xl:px-12 xl:pb-16`}
     >
       <div
         aria-hidden="true"

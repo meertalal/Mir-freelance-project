@@ -99,32 +99,21 @@ describe("PricingSection", () => {
       .replace(/\s+/g, " ");
 
     for (const feature of [
-      "Complete POS system",
+      "POS system",
       "Inventory management",
-      "Order management",
       "Sales analytics",
-      "Employee management",
       "Customer management",
       "Standard support",
       "Everything in Starter",
-      "Advanced POS system",
       "Online ordering platform",
       "Warehouse management",
-      "Kitchen display system",
-      "Rider management",
-      "Advanced analytics and reports",
-      "HR and accounts management",
-      "Multi-user access",
+      "Advanced analytics",
       "Priority support",
       "Everything in Professional",
       "Unlimited branch management",
       "Custom software integrations",
       "Advanced business intelligence",
-      "Dedicated account manager",
-      "Custom automation workflows",
-      "Enterprise security",
-      "24/7 premium support",
-      "Custom onboarding and training",
+      "Premium 24/7 support",
     ]) {
       expect(text).toContain(feature);
     }

@@ -1,183 +1,62 @@
-import type { CSSProperties } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles, Star } from "lucide-react";
-import { trustItems } from "../../data/hero.data";
-import { useCountryMarkets } from "../../../countries/useCountryMarkets";
+import LinkButton from "../../../../components/ui/LinkButton";
 
 export default function HeroSectionContent() {
-  const countries = useCountryMarkets().filter(
-    (country) => country.show_in_hero && country.flag_image.trim(),
-  );
-
   return (
     <>
-      <div className="mb-5 motion-safe:animate-[heroReveal_700ms_cubic-bezier(0.22,1,0.36,1)_both] 2xl:mb-6 max-[767px]:mb-3">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#D6E4F7] bg-white/90 px-3.5 py-1.5 shadow-[0_4px_16px_rgba(15,48,91,0.06)] backdrop-blur-sm">
-          <Sparkles size={14} aria-hidden="true" className="text-[#1670F5]" />
-          <span className="font-playfair text-[10px] font-semibold uppercase tracking-[0.16em] text-[#092f58] sm:text-[11px]">
-            Software Development · AI · Automation
-          </span>
-        </span>
-      </div>
+      <p className="mb-5 whitespace-nowrap font-inter text-xs font-semibold uppercase tracking-[0.16em] text-[#2878D8] motion-safe:animate-[heroReveal_700ms_cubic-bezier(0.22,1,0.36,1)_both] 2xl:mb-6 max-[1024px]:mb-2 max-[1024px]:text-[9px] max-[1024px]:tracking-[0.08em] min-[768px]:max-[1024px]:!text-sm min-[768px]:max-[1024px]:!tracking-[0.16em] min-[1025px]:text-sm max-[359px]:text-[8px] max-[359px]:tracking-[0.05em]">
+        Software Development · AI · Automation
+      </p>
 
       <h1
         id="hero-title"
         className={[
-          "mb-4 max-w-[620px] font-montserrat font-bold",
-          "text-[clamp(2.05rem,3.3vw,3rem)] leading-[1.05]",
-          "tracking-[-0.035em] text-[#10234b]",
+          "mt-4 max-w-[650px] font-sora font-bold",
+          "text-[1.625rem] leading-[1.1] min-[360px]:text-[1.875rem] max-[1024px]:mt-2 max-[1024px]:leading-[1.05]",
+          "tracking-[-0.035em] text-[#102B50]",
           "motion-safe:animate-[heroReveal_850ms_cubic-bezier(0.22,1,0.36,1)_120ms_both]",
-          "2xl:max-w-[800px]",
-          "2xl:text-[clamp(3.2rem,3.3vw,4.1rem)]",
-          "min-[1920px]:max-w-[940px]",
-          "min-[1920px]:text-[clamp(3.9rem,3.1vw,5.1rem)]",
-          "min-[2560px]:max-w-[1120px]",
-          "min-[2560px]:text-[5.6rem]",
-          "max-[767px]:mb-3",
-          "max-[420px]:text-[clamp(1.7rem,8vw,2.2rem)]",
+          "sm:text-[2.125rem] min-[768px]:max-[1024px]:!text-[3rem] min-[1025px]:text-[5rem] 2xl:text-[5.25rem]",
         ].join(" ")}
       >
-        Digital Solutions
-        <br />
-        for Businesses
-        <br />
-        Worldwide
+        <span className="block min-[1025px]:hidden">Digital Solutions for</span>
+        <span className="block min-[1025px]:hidden">Businesses Worldwide</span>
+        <span className="hidden min-[1025px]:block">
+          Digital Solutions
+          <br />
+          for Businesses
+          <br />
+          Worldwide
+        </span>
       </h1>
       <p
         className={[
-          "mb-5 max-w-[500px] font-inter text-xs",
-          "leading-[1.8] text-slate-700",
+          "mt-5 max-w-[590px] font-inter text-[14px]",
+          "leading-7 text-[#64748B] max-[1024px]:mt-2 max-[1024px]:!text-[9px] max-[1024px]:!leading-[1.35] min-[768px]:max-[1024px]:!text-[17px] min-[768px]:max-[1024px]:!leading-[1.5] max-[359px]:!text-[8px]",
           "motion-safe:animate-[heroReveal_800ms_cubic-bezier(0.22,1,0.36,1)_240ms_both]",
-          "2xl:mb-6 2xl:max-w-[650px] 2xl:text-base",
-          "min-[1920px]:max-w-[770px] min-[1920px]:text-lg min-[1920px]:leading-8",
-          "min-[2560px]:max-w-[900px] min-[2560px]:text-xl min-[2560px]:leading-9",
-          "max-[767px]:mb-4 max-[767px]:text-[13px]",
-          "max-[420px]:text-[12px] max-[420px]:leading-[1.65]",
+          "sm:text-[15px] sm:leading-[1.7] min-[1025px]:text-[18px] min-[1025px]:leading-[1.7]",
         ].join(" ")}
       >
-        We help startups and businesses build modern websites, mobile apps and
-        automation solutions, backed by reliable support and on-time delivery.
+        I build modern websites, mobile apps and automation solutions that
+        <br className="hidden max-[1024px]:block" />
+        {" "}help businesses grow, streamline operations and serve customers better.
       </p>
 
-      <div className="flex flex-wrap items-center gap-3 motion-safe:animate-[heroReveal_800ms_cubic-bezier(0.22,1,0.36,1)_340ms_both] 2xl:gap-4 max-[420px]:gap-2">
-        <Link
+      <div className="mt-7 flex flex-row gap-3 motion-safe:animate-[heroReveal_800ms_cubic-bezier(0.22,1,0.36,1)_340ms_both] min-[1025px]:items-center max-[1024px]:mt-4 max-[1024px]:gap-2">
+        <LinkButton
           to="/contact"
-          className={[
-            "group inline-flex min-h-12 items-center justify-center gap-4",
-            "rounded-xl border border-[#092f58] bg-[#092f58] px-6",
-            "font-inter text-xs font-bold uppercase tracking-wide text-white",
-            "no-underline shadow-[0_6px_18px_rgba(9,47,88,0.18)]",
-            "transition-[transform,box-shadow,background-color] duration-300",
-            "hover:-translate-y-1 hover:border-[#5882E8]",
-            "hover:bg-[#5882E8] hover:shadow-[0_12px_28px_rgba(88,130,232,0.35)]",
-            "focus-visible:outline-2 focus-visible:outline-offset-4",
-            "focus-visible:outline-[#5882E8] motion-reduce:transition-none",
-            "2xl:min-h-14 2xl:px-8 2xl:text-sm",
-            "min-[1920px]:min-h-16 min-[1920px]:px-10 min-[1920px]:text-base",
-            "min-[2560px]:min-h-[4.25rem] min-[2560px]:px-12 min-[2560px]:text-lg",
-            "max-[420px]:min-h-11 max-[420px]:gap-2",
-            "max-[420px]:rounded-lg max-[420px]:px-3 max-[420px]:text-[11px]",
-          ].join(" ")}
+          showArrow
+          className="!min-h-12 !w-full !rounded-full !border-[#102B50] !bg-[#102B50] !px-6 !text-sm !font-semibold !normal-case !tracking-normal hover:!border-[#2878D8] hover:!bg-[#2878D8] max-[1024px]:!min-h-10 max-[1024px]:!w-auto max-[1024px]:!flex-1 max-[1024px]:!px-2.5 max-[1024px]:!text-[11px] min-[768px]:max-[1024px]:!min-h-14 min-[768px]:max-[1024px]:!px-5 min-[768px]:max-[1024px]:!text-sm min-[1025px]:!w-auto min-[1025px]:!min-h-12 min-[1025px]:!px-6 min-[1025px]:!text-sm min-[1025px]:[&>svg]:h-4 min-[1025px]:[&>svg]:w-4"
         >
           Get a Quote
-          <ArrowRight
-            size={18}
-            aria-hidden="true"
-            className="transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none"
-          />
-        </Link>
-        <Link
+        </LinkButton>
+        <LinkButton
           to="/portfolio"
-          className={[
-            "inline-flex min-h-12 items-center justify-center rounded-xl",
-            "border border-slate-200 bg-white/95 px-6",
-            "font-inter text-xs font-bold text-[#092f58] no-underline",
-            "shadow-sm transition-[transform,box-shadow,background-color,border-color] duration-300",
-            "hover:-translate-y-1 hover:border-[#5882E8]",
-            "hover:bg-[#f0f5ff] hover:shadow-[0_10px_24px_rgba(9,47,88,0.12)]",
-            "focus-visible:outline-2 focus-visible:outline-offset-4",
-            "focus-visible:outline-[#5882E8] motion-reduce:transition-none",
-            "2xl:min-h-14 2xl:px-8 2xl:text-sm",
-            "min-[1920px]:min-h-16 min-[1920px]:px-10 min-[1920px]:text-base",
-            "min-[2560px]:min-h-[4.25rem] min-[2560px]:px-12 min-[2560px]:text-lg",
-            "max-[420px]:min-h-11 max-[420px]:rounded-lg",
-            "max-[420px]:px-3 max-[420px]:text-[11px]",
-          ].join(" ")}
+          variant="secondary"
+          className="!min-h-12 !w-full !rounded-full !px-6 !text-sm !font-semibold !normal-case !tracking-normal !text-[#102B50] !shadow-[0_8px_24px_rgba(15,48,91,0.08)] max-[1024px]:!min-h-9 max-[1024px]:!w-auto max-[1024px]:!flex-1 max-[1024px]:!px-1.5 max-[1024px]:!text-[10px] min-[768px]:max-[1024px]:!min-h-14 min-[768px]:max-[1024px]:!px-5 min-[768px]:max-[1024px]:!text-sm min-[1025px]:!w-auto min-[1025px]:!min-h-12 min-[1025px]:!px-6 min-[1025px]:!text-sm"
         >
           View Our Work
-        </Link>
+        </LinkButton>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 font-inter text-xs text-slate-600 motion-safe:animate-[heroReveal_800ms_cubic-bezier(0.22,1,0.36,1)_420ms_both] 2xl:mt-6 2xl:text-sm max-[420px]:text-[11px]">
-        <span
-          className="flex items-center gap-0.5 text-[#F59E0B]"
-          aria-hidden="true"
-        >
-          {Array.from({ length: 5 }).map((_, index) => (
-            <Star key={index} size={13} fill="currentColor" strokeWidth={0} />
-          ))}
-        </span>
-        <span>
-          <span className="font-bold text-[#092f58]">5.0</span> average rating
-        </span>
-        <span
-          aria-hidden="true"
-          className="h-1 w-1 rounded-full bg-slate-300"
-        />
-        <span>from 50+ happy clients</span>
-      </div>
-      <div className="hero-trust-grid mt-6 grid grid-cols-3 gap-2 sm:gap-3 2xl:mt-8 2xl:gap-4 min-[1920px]:gap-6 max-[767px]:mt-5 max-[767px]:gap-2 max-[420px]:gap-1">
-        {trustItems.map(({ title, description, Icon }, index) => (
-          <div
-            key={title}
-            style={{ animationDelay: 450 + index * 140 + "ms" }}
-            className="flex min-w-0 items-start gap-2 rounded-xl border border-white/80 bg-white/70 px-2.5 py-2.5 shadow-[0_6px_18px_rgba(15,48,91,0.05)] backdrop-blur-sm motion-safe:animate-[heroReveal_750ms_cubic-bezier(0.22,1,0.36,1)_both] 2xl:gap-3 2xl:px-4 2xl:py-3 max-[420px]:gap-1.5 max-[420px]:px-2 max-[420px]:py-2"
-          >
-            <Icon
-              size={22}
-              aria-hidden="true"
-              className="mt-0.5 shrink-0 text-[#2580ff] sm:h-6 sm:w-6 2xl:h-7 2xl:w-7 max-[420px]:h-4 max-[420px]:w-4"
-            />
-            <div className="min-w-0">
-              <p className="font-roboto-condensed text-xs font-bold leading-snug text-[#092f58] sm:text-sm 2xl:text-base">
-                {title}
-              </p>
-              <p className="mt-0.5 font-inter text-[10px] leading-relaxed text-slate-500 sm:text-xs 2xl:text-sm">
-                {description}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 motion-safe:animate-[heroReveal_800ms_cubic-bezier(0.22,1,0.36,1)_650ms_both] 2xl:mt-8 2xl:gap-x-4 max-[767px]:mt-4">
-        <span className="font-inter text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
-          Clients in
-        </span>
-        <div className="hero-country-flags" aria-label="Countries served">
-          {countries.map(({ name, flag_image: flag }, index) => (
-            <span
-              key={name}
-              title={name}
-              style={
-                {
-                  "--flag-delay": index * 100 + "ms",
-                } as CSSProperties
-              }
-              className="hero-country-flag inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-white shadow-[0_2px_8px_rgba(9,47,88,0.18)] ring-1 ring-slate-200 transition-[transform,box-shadow] duration-300 hover:-translate-y-2 hover:scale-110 hover:shadow-[0_8px_18px_rgba(88,130,232,0.28)] motion-reduce:animate-none max-[767px]:h-7 max-[767px]:w-7 max-[420px]:h-6 max-[420px]:w-6 sm:h-10 sm:w-10 2xl:h-11 2xl:w-11"
-            >
-              <img
-                src={flag}
-                alt={name + " flag"}
-                width={40}
-                height={40}
-                loading="eager"
-                decoding="async"
-                className="block h-full w-full rounded-full object-cover"
-              />
-            </span>
-          ))}
-        </div>
-      </div>
     </>
   );
 }

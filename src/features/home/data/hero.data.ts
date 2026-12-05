@@ -18,17 +18,17 @@ export type TrustItem = {
 export const trustItems: TrustItem[] = [
   {
     title: "Reliable & Trusted",
-    description: "100% Genuine Process",
+    description: "On-time delivery & quality.",
     Icon: ShieldCheck,
   },
   {
     title: "Expert Guidance",
-    description: "From Idea to Deployment",
+    description: "Right solution for your needs.",
     Icon: Users,
   },
   {
     title: "Global Clients",
-    description: "USA, Canada, UK, UAE, Etc.",
+    description: "Serving businesses worldwide.",
     Icon: Globe2,
   },
 ];
@@ -53,7 +53,7 @@ export const floatingCards = [
   },
   {
     title: "Global Clients",
-    subtitle: "128+ Countries",
+    subtitle: "Worldwide",
     icon: "globe" as const,
     className: "right-0 top-[40%] sm:-right-4 2xl:-right-6 min-[1920px]:-right-8",
   },

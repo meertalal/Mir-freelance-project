@@ -59,19 +59,17 @@ export default function PricingSection() {
           counts={counts}
         />
 
-        <div className="mt-7 rounded-[24px] bg-[#EAF2FF] p-2.5 ring-1 ring-[#D9E7FB] sm:mt-8 sm:rounded-[28px] sm:p-3.5">
-          <div
-            className={[
-              "mx-auto grid max-w-[1080px] grid-cols-1 items-stretch gap-3 md:gap-4",
-              "md:grid-cols-3",
-            ].join(" ")}
-          >
-            {selectedPlans.map((plan, index) => (
-              <Reveal key={plan.id} delay={index * 100} className="h-full">
-                <PricingCard plan={plan} currencyFormat={settings.currencyFormat} />
-              </Reveal>
-            ))}
-          </div>
+        <div
+          className={[
+            "mx-auto mt-7 grid max-w-[1080px] grid-cols-1 items-stretch gap-4",
+            "md:mt-8 md:grid-cols-3 md:gap-5",
+          ].join(" ")}
+        >
+          {selectedPlans.map((plan, index) => (
+            <Reveal key={plan.id} delay={index * 100} className="h-full">
+              <PricingCard plan={plan} currencyFormat={settings.currencyFormat} />
+            </Reveal>
+          ))}
         </div>
 
         <Reveal delay={150}>

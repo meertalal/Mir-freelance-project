@@ -27,6 +27,15 @@ export const pageHeroFromTopClass = `
   min-[2560px]:-mt-[108px] min-[2560px]:pt-[204px]
 `.trim();
 
+export const pageHeroDirectTopClass = `
+  -mt-[72px] pt-[96px]
+  sm:-mt-[82px] sm:pt-[106px]
+  lg:-mt-[92px] lg:pt-[116px]
+  xl:pt-[116px]
+  min-[1920px]:-mt-[100px] min-[1920px]:pt-[124px]
+  min-[2560px]:-mt-[108px] min-[2560px]:pt-[132px]
+`.trim();
+
 export const compactPageHeroFromTopClass = `
   -mt-[72px] pt-[104px]
   sm:-mt-[82px] sm:pt-[130px]
@@ -37,14 +46,14 @@ export const compactPageHeroFromTopClass = `
 `.trim();
 
 export const homePageHeroFromTopClass = `
-  -mt-[72px] pt-[120px]
-  sm:-mt-[82px] sm:pt-[130px]
-  xl:pt-[156px]
-  2xl:-mt-[92px] 2xl:pt-[172px]
-  min-[1920px]:-mt-[100px] min-[1920px]:pt-[180px]
-  min-[2560px]:-mt-[108px] min-[2560px]:pt-[188px]
+  -mt-[72px] pt-[92px]
+  sm:-mt-[82px] sm:pt-[102px]
+  2xl:-mt-[92px] 2xl:pt-[112px]
+  min-[1920px]:-mt-[100px] min-[1920px]:pt-[120px]
+  min-[2560px]:-mt-[108px] min-[2560px]:pt-[128px]
 `.trim();
 
+export const homePageHeroViewportClass = "min-h-[80svh] flex flex-col";
 export const pageHeroViewportClass = "min-h-svh flex flex-col";
 export const pageHeroViewportContentClass = `
   my-auto -translate-y-[36px]
