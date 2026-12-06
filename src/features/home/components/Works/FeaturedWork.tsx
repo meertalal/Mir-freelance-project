@@ -77,7 +77,7 @@ export default function FeaturedWork() {
             onBlurCapture={() => setPaused(false)}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="relative mx-auto w-full max-w-[820px] min-h-[360px] lg:max-w-[980px] lg:min-h-[420px] xl:max-w-[1100px] xl:min-h-[460px]"
+            className="featured-work-carousel relative mx-auto w-full max-w-[820px] min-h-[360px] min-[1200px]:max-w-[980px] min-[1200px]:min-h-[420px] xl:max-w-[1100px] xl:min-h-[460px]"
           >
             <CaseStudyCard
               key={`case-study-${activeIndex}`}
@@ -89,7 +89,7 @@ export default function FeaturedWork() {
               type="button"
               aria-label="Previous case study"
               onClick={() => goToSlide(activeIndex - 1)}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 h-[36px] w-[36px] rounded-full bg-[#1670F5] flex items-center justify-center shadow-[0_10px_24px_rgba(22,112,245,0.35)] transition hover:bg-[#0e5ed6] lg:left-[-60px]"
+              className="absolute left-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-0 bg-[#1670F5] text-white shadow-[0_10px_24px_rgba(22,112,245,0.35)] transition hover:bg-[#0e5ed6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8] max-[767px]:left-0 max-[767px]:h-[30px] max-[767px]:w-[30px] min-[768px]:max-[1199px]:left-[calc(12%-60px)] min-[768px]:max-[1199px]:h-[52px] min-[768px]:max-[1199px]:w-[52px] min-[1200px]:left-[-60px] min-[1200px]:h-[36px] min-[1200px]:w-[36px]"
             >
               <ArrowRight size={16} className="rotate-180 text-white" aria-hidden="true" />
             </button>
@@ -97,7 +97,7 @@ export default function FeaturedWork() {
               type="button"
               aria-label="Next case study"
               onClick={() => goToSlide(activeIndex + 1)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 h-[36px] w-[36px] rounded-full bg-[#1670F5] flex items-center justify-center shadow-[0_10px_24px_rgba(22,112,245,0.35)] transition hover:bg-[#0e5ed6] lg:right-[-60px]"
+              className="absolute right-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-0 bg-[#1670F5] text-white shadow-[0_10px_24px_rgba(22,112,245,0.35)] transition hover:bg-[#0e5ed6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8] max-[767px]:right-0 max-[767px]:h-[30px] max-[767px]:w-[30px] min-[768px]:max-[1199px]:right-[calc(12%-60px)] min-[768px]:max-[1199px]:h-[52px] min-[768px]:max-[1199px]:w-[52px] min-[1200px]:right-[-60px] min-[1200px]:h-[36px] min-[1200px]:w-[36px]"
             >
               <ArrowRight size={16} aria-hidden="true" />
             </button>
@@ -105,7 +105,7 @@ export default function FeaturedWork() {
         </Reveal>
 
         <Reveal delay={140}>
-          <div className="mx-auto flex w-fit flex-col items-center gap-6 lg:flex-row lg:gap-4 mt-10 lg:mt-12">
+          <div className="mx-auto mt-10 flex w-fit flex-row items-center gap-3 lg:mt-12 lg:gap-4">
             {slides.map((_, i) => (
               <button
                 key={i}
@@ -148,15 +148,15 @@ function CaseStudyCard({
       className={[
         "block overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-[0_35px_70px_-20px_rgba(15,48,91,0.16)]",
         isActive ? "z-10 relative opacity-100 scale-100" : "z-0 opacity-0 scale-90 pointer-events-none",
-        "w-full max-w-[820px] min-h-[360px] rounded-[2.5rem] bg-[#f2f2f2]",
-        isActive ? "lg:max-w-[980px] lg:h-[420px] lg:rounded-[3rem]" : "lg:max-w-[720px] lg:h-[340px] lg:rounded-[2.5rem]",
+        "featured-work-card w-full max-w-[820px] min-h-[360px] rounded-[2.5rem] bg-[#f2f2f2] max-[1024px]:mx-auto max-[767px]:w-[78%] max-[767px]:!h-[560px] min-[768px]:max-[1024px]:w-[76%] min-[768px]:max-[1199px]:min-h-[400px]",
+        isActive ? "min-[1200px]:max-w-[980px] min-[1200px]:h-[420px] min-[1200px]:rounded-[3rem]" : "min-[1200px]:max-w-[720px] min-[1200px]:h-[340px] min-[1200px]:rounded-[2.5rem]",
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      <div className="relative w-full overflow-hidden flex flex-col lg:flex-row items-center">
+      <div className="relative h-full w-full overflow-hidden flex flex-col items-center min-[1200px]:flex-row">
         {/* Image on left */}
-        <div className="relative h-[240px] w-full shrink-0 rounded-[2.5rem] bg-[#092F58] overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] lg:h-[340px] lg:w-[360px] lg:rounded-[3rem]">
+        <div className="featured-work-image-frame relative h-[240px] w-full shrink-0 rounded-[2.5rem] bg-[#092F58] overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] max-[767px]:h-[170px] min-[768px]:max-[1199px]:h-[300px] min-[1200px]:h-[340px] min-[1200px]:w-[360px] min-[1200px]:rounded-[3rem]">
           <img
             src={project.image}
             alt={project.imageAlt}
@@ -164,34 +164,34 @@ function CaseStudyCard({
             height={900}
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105"
+            className="featured-work-image absolute inset-0 h-full w-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105 min-[768px]:max-[1199px]:object-contain"
           />
         </div>
 
         {/* Text on right */}
-        <div className="flex-1 pl-8 pr-8 pt-8 pb-8 lg:pl-14 lg:pr-12 lg:pt-14 lg:pb-14">
+        <div className="flex-1 px-8 py-8 max-[767px]:px-4 max-[767px]:py-4 min-[1200px]:pl-14 min-[1200px]:pr-12 min-[1200px]:pt-14 min-[1200px]:pb-14">
           {/* Country flag + country */}
-          <div className="inline-flex items-center gap-2 mb-4 lg:mb-8">
+          <div className="inline-flex items-center gap-2 mb-4 max-[767px]:mb-3 min-[1200px]:mb-8">
             <span className="text-[16px]">{flag}</span>
-            <span className="font-inter text-xs font-medium uppercase tracking-wider text-[#526580] lg:text-sm">
+            <span className="font-inter text-xs font-medium uppercase tracking-wider text-[#526580] min-[1200px]:text-sm">
               {project.country}
             </span>
           </div>
 
-                    <h3 className="text-[22px] font-inter font-medium text-[#10234B] leading-[1.25] mb-4 lg:text-[28px] lg:mb-6"
+                    <h3 className="text-[22px] font-inter font-medium text-[#10234B] leading-[1.25] mb-4 max-[767px]:mb-3 min-[1200px]:text-[28px] min-[1200px]:mb-6"
             >
             {project.title}
           </h3>
 
           {(project.longDescription ?? project.description).split('\n').map((para, i) => (
-            <p key={i} className="text-[13px] font-inter text-[#526580] leading-[1.7] mb-4 lg:text-[14px] lg:mb-5"
+            <p key={i} className="text-[13px] font-inter text-[#526580] leading-[1.7] mb-4 max-[767px]:mb-3 min-[1200px]:text-[14px] min-[1200px]:mb-5 max-[767px]:line-clamp-4"
               >
               {para}
             </p>
           ))}
 
           {project.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-6 lg:mb-8">
+            <div className="flex flex-wrap gap-2 mb-6 max-[767px]:mb-4 min-[1200px]:mb-8">
               {project.tags.map((tag) => (
                 <span key={tag} className="text-[11px] font-inter font-medium uppercase tracking-wider text-[#1670F5] bg-[#1670F520] px-3 py-1 rounded-full">
                   {tag}
@@ -202,7 +202,7 @@ function CaseStudyCard({
 
           <a
             href={project.href}
-            className="inline-flex items-center gap-2 text-[#10234B] font-inter text-[11px] font-medium underline underline-offset-2 hover:opacity-80 transition lg:text-base"
+            className="inline-flex items-center gap-2 text-[#10234B] font-inter text-[11px] font-medium underline underline-offset-2 hover:opacity-80 transition min-[1200px]:text-base"
             aria-label={`Read more about ${project.title}`}
           >
             Read More

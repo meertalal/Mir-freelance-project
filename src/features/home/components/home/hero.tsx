@@ -8,12 +8,16 @@ export default function HeroSection() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className={`hero-section relative isolate w-full overflow-hidden bg-[linear-gradient(180deg,#F7FBFF_0%,#EDF5FF_100%)] ${homePageHeroFromTopClass} ${homePageHeroViewportClass}`}
+      className={`hero-section relative isolate w-full overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F8FBFF_100%)] ${homePageHeroFromTopClass} ${homePageHeroViewportClass}`}
       data-no-reveal
     >
       <div
         aria-hidden="true"
-        className="hero-background pointer-events-none absolute inset-0 -z-10 bg-[url('/image/home-page/background-images/global-connections-purple-world-map.webp')] bg-cover bg-center bg-no-repeat"
+        className="hero-background pointer-events-none absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(255,255,255,0.52)_0%,rgba(255,255,255,0.34)_52%,rgba(255,255,255,0.58)_100%)]"
       />
       <div
         className={[

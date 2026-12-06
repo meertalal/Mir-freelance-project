@@ -1,43 +1,49 @@
 import {
-  MessageSquare,
-  PenLine,
   Code2,
+  Compass,
+  Layers3,
   Rocket,
+  type LucideIcon,
 } from "lucide-react";
+
+export type WorkingProcessStep = {
+  id: string;
+  step: string;
+  title: string;
+  description: string;
+  Icon: LucideIcon;
+};
 
 export const workingProcessCopy = {
   eyebrow: "My Working Process",
   title: "A Clear & Proven Process",
   description:
-    "From idea to launch, here's how I turn your requirements into a successful digital solution.",
+    "From idea to launch, here's how I turn your requirements into a reliable digital solution.",
 } as const;
 
-export const workingProcessSteps = [
+export const workingProcessSteps: readonly WorkingProcessStep[] = [
   {
     id: "discovery",
     step: "01",
     title: "Discovery & Planning",
     description:
-      "Understand your goals, requirements and business needs to define the right solution.",
-    duration: "2-3 days",
-    Icon: MessageSquare,
+      "Understand your goals, requirements, and business needs to define the right solution.",
+    Icon: Compass,
   },
   {
     id: "design",
     step: "02",
     title: "Design & Strategy",
     description:
-      "Turn ideas into clean, modern and user-friendly designs with a clear development plan.",
-    duration: "3-5 days",
-    Icon: PenLine,
+      "Turn ideas into clean, modern, and user-friendly designs with a clear development plan.",
+    Icon: Layers3,
   },
   {
     id: "development",
     step: "03",
     title: "Development & Testing",
     description:
-      "Build a scalable, secure and high-performing solution with continuous testing and feedback.",
-    duration: "2-4 weeks",
+      "Build a scalable, secure, and high-performing solution with continuous testing and feedback.",
     Icon: Code2,
   },
   {
@@ -45,8 +51,7 @@ export const workingProcessSteps = [
     step: "04",
     title: "Deployment & Support",
     description:
-      "Launch your project smoothly and provide ongoing support, updates and maintenance.",
-    duration: "Ongoing",
+      "Launch your project smoothly and provide ongoing support, updates, and maintenance.",
     Icon: Rocket,
   },
-] as const;
+];

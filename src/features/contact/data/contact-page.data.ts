@@ -1,49 +1,15 @@
 import {
   Zap,
-  Users,
-  Lock,
   Calendar,
   MessagesSquare,
   Mail,
   FileText,
-  Award,
-  Puzzle,
-  Clock3,
-  Headset,
   Globe2,
   Wallet,
   Cpu,
+  Headset,
   ShieldCheck,
-  Code2,
-  Smartphone,
-  Boxes,
-  Bot,
 } from "lucide-react";
-
-export const contactHero = {
-  eyebrow: "Get In Touch",
-  title: "Let's Discuss Your Project",
-  description:
-    "Share your goals and I'll help you map the right digital solution for web, mobile, AI or automation.",
-};
-
-export const contactTrust = [
-  {
-    title: "Quick Response",
-    description: "Clear replies and next steps within one business day.",
-    Icon: Zap,
-  },
-  {
-    title: "Expert Consultation",
-    description: "Practical guidance on scope, technology, and timeline.",
-    Icon: Users,
-  },
-  {
-    title: "100% Confidential",
-    description: "Your ideas and project details stay private.",
-    Icon: Lock,
-  },
-];
 
 export const projectTypes = [
   "Web Development",
@@ -62,40 +28,6 @@ export const contactActions = [
   { id: "chat", title: "Live Chat", Icon: MessagesSquare, href: "/contact" },
   { id: "email", title: "Email Us", Icon: Mail, href: "mailto:hello@mirtalal.com" },
   { id: "inquiry", title: "Project Inquiry", Icon: FileText, href: "#contact-form" },
-];
-
-export const contactWhyCopy = {
-  eyebrow: "Why Businesses Choose Us",
-  title: "A Partner Focused on Outcomes",
-  description:
-    "Clear communication, dependable delivery, and support that continues long after launch.",
-};
-
-export const contactWhy = [
-  {
-    id: "team",
-    title: "Experienced Team",
-    description: "Hands-on delivery across web, mobile, AI and cloud.",
-    Icon: Award,
-  },
-  {
-    id: "tailored",
-    title: "Tailored Solutions",
-    description: "Built around your goals, users, and budget.",
-    Icon: Puzzle,
-  },
-  {
-    id: "delivery",
-    title: "On-Time Delivery",
-    description: "Clear milestones and accountable timelines.",
-    Icon: Clock3,
-  },
-  {
-    id: "support",
-    title: "Ongoing Support",
-    description: "Reliable maintenance after launch.",
-    Icon: Headset,
-  },
 ];
 
 export const faqs = [
@@ -142,72 +74,3 @@ export const faqs = [
     Icon: ShieldCheck,
   },
 ];
-
-export const contactNextStepsCopy = {
-  eyebrow: "After You Submit",
-  title: "What Happens Next",
-  description:
-    "A simple, predictable path from your first message to a clear proposal.",
-  footnote: "Prefer to talk it through first?",
-  link: { label: "Book a Discovery Call", href: "#book-a-call" },
-};
-
-export const contactNextSteps = [
-  {
-    id: "review",
-    title: "I Review Your Brief",
-    description:
-      "Within one business day, I read through your goals, requirements and timeline.",
-  },
-  {
-    id: "discuss",
-    title: "We Talk It Through",
-    description:
-      "A short call to answer questions, clarify scope and make sure we're aligned.",
-  },
-  {
-    id: "proposal",
-    title: "You Get a Clear Proposal",
-    description:
-      "Scope, milestones, timeline and a fixed quote — with no obligation.",
-  },
-] as const;
-
-export const contactServicesCopy = {
-  eyebrow: "Explore Services",
-  title: "Not Sure Where to Start?",
-  description:
-    "Start with the service closest to your goal — each page covers scope, process and what you get.",
-  action: { label: "View All Services", href: "/services" },
-};
-
-export const contactServiceLinks = [
-  {
-    id: "web",
-    title: "Web Development",
-    description: "Websites, platforms and web apps built to perform.",
-    href: "/services/web-development",
-    Icon: Code2,
-  },
-  {
-    id: "mobile",
-    title: "Mobile Apps",
-    description: "iOS and Android apps from concept to store launch.",
-    href: "/services/mobile-app-development",
-    Icon: Smartphone,
-  },
-  {
-    id: "ai",
-    title: "AI & Automation",
-    description: "Voice agents, chatbots and workflow automation.",
-    href: "/services/ai-agents-automation",
-    Icon: Bot,
-  },
-  {
-    id: "saas",
-    title: "SaaS & Product",
-    description: "Multi-tenant products designed to scale.",
-    href: "/services/saas-development",
-    Icon: Boxes,
-  },
-] as const;

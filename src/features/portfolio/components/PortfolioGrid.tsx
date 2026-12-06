@@ -86,8 +86,9 @@ export default function PortfolioGrid() {
 
   return (
     <section
+      id="featured-projects"
       aria-labelledby="featured-projects-title"
-      className="relative isolate w-full overflow-hidden bg-[#F7FAFF] px-4 py-10 min-[480px]:px-5 sm:px-6 sm:py-14 lg:px-8 lg:py-16 xl:px-12 xl:py-20"
+      className="relative isolate w-full scroll-mt-24 overflow-hidden bg-[#F7FAFF] px-4 py-10 min-[480px]:px-5 sm:px-6 sm:py-14 lg:px-8 lg:py-16 xl:px-12 xl:py-20"
     >
       <div
         aria-hidden="true"

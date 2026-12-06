@@ -10,11 +10,11 @@ export default function HeroSectionContent() {
       <h1
         id="hero-title"
         className={[
-          "mt-4 max-w-[650px] font-sora font-bold",
+          "home-hero-title mt-4 max-w-[650px] font-sora font-bold",
           "text-[1.625rem] leading-[1.1] min-[360px]:text-[1.875rem] max-[1024px]:mt-2 max-[1024px]:leading-[1.05]",
           "tracking-[-0.035em] text-[#102B50]",
           "motion-safe:animate-[heroReveal_850ms_cubic-bezier(0.22,1,0.36,1)_120ms_both]",
-          "sm:text-[2.125rem] min-[768px]:max-[1024px]:!text-[3rem] min-[1025px]:text-[5rem] 2xl:text-[5.25rem]",
+          "sm:text-[2.125rem] min-[768px]:max-[1024px]:!text-[3rem]",
         ].join(" ")}
       >
         <span className="block min-[1025px]:hidden">Digital Solutions for</span>

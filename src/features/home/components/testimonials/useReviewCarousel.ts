@@ -4,7 +4,7 @@ const STEP_MS = 3800;
 
 function columnsForWidth(width: number) {
   if (width >= 1280) return 3;
-  if (width >= 768) return 2;
+  if (width >= 1200) return 2;
   return 1;
 }
 

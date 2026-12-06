@@ -1,9 +1,17 @@
-.tech-orbit-spin {
-  animation: tech-orbit-spin 36s linear infinite;
+.tech-orbit-outer {
+  animation: tech-orbit-spin 42s linear infinite;
 }
 
-.tech-orbit-face {
-  animation: tech-orbit-spin 36s linear infinite reverse;
+.tech-orbit-outer-face {
+  animation: tech-orbit-spin 42s linear infinite reverse;
+}
+
+.tech-orbit-inner {
+  animation: tech-orbit-spin 32s linear infinite reverse;
+}
+
+.tech-orbit-inner-face {
+  animation: tech-orbit-spin 32s linear infinite;
 }
 
 @keyframes tech-orbit-spin {
@@ -12,14 +20,28 @@
   }
 }
 
-.tech-paused .tech-orbit-spin,
-.tech-paused .tech-orbit-face {
-  animation-play-state: paused;
+@keyframes techCardReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tech-card-reveal {
+  animation: techCardReveal 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tech-orbit-spin,
-  .tech-orbit-face {
-    animation: none;
+  .tech-orbit-outer,
+  .tech-orbit-outer-face,
+  .tech-orbit-inner,
+  .tech-orbit-inner-face,
+  .tech-card-reveal {
+    animation: none !important;
   }
 }

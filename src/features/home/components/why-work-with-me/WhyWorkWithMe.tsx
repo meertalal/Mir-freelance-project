@@ -49,11 +49,11 @@ export default function WhyWorkWithMe() {
               "
             />
 
-            <ol className="flex items-end justify-between gap-3 overflow-x-auto pb-1 pt-2 sm:gap-4 lg:gap-6 lg:overflow-visible">
+            <ol className="flex items-end justify-between gap-3 overflow-x-auto pb-1 pt-2 sm:gap-4 lg:gap-6 lg:overflow-visible max-[767px]:grid max-[767px]:grid-cols-1 max-[767px]:items-stretch max-[767px]:gap-3 max-[767px]:overflow-visible min-[360px]:max-[767px]:grid-cols-2 min-[360px]:max-[767px]:gap-3">
               {workFeatures.map((feature, index) => (
                 <li
                   key={feature.id}
-                  className="flex min-w-[11.5rem] flex-1 justify-center sm:min-w-0"
+                  className="flex min-w-[11.5rem] flex-1 justify-center sm:min-w-0 max-[767px]:w-full max-[767px]:min-w-0"
                 >
                   <FeatureItem
                     feature={feature}

@@ -13,16 +13,17 @@ export default function HeroTrustIndicators() {
           <div
             key={title}
             style={{ animationDelay: 450 + index * 140 + "ms" }}
-            className="flex min-w-0 flex-row items-center gap-1 rounded-lg border border-[#C7D9EF] bg-white p-1.5 shadow-[0_5px_14px_rgba(9,47,88,0.09)] transition-[box-shadow,border-color] duration-200 hover:border-[#A9C6EA] hover:shadow-[0_7px_16px_rgba(9,47,88,0.12)] motion-safe:animate-[heroReveal_750ms_cubic-bezier(0.22,1,0.36,1)_both] max-[1024px]:w-[88%] max-[1024px]:justify-self-center max-[1024px]:flex-col max-[1024px]:items-start max-[1024px]:gap-0 max-[1024px]:p-px min-[768px]:max-[1024px]:max-w-[200px] min-[768px]:max-[1024px]:gap-2 min-[768px]:max-[1024px]:p-2.5 min-[1025px]:gap-2 min-[1025px]:rounded-xl min-[1025px]:px-2.5 min-[1025px]:py-2"
+            className="group relative flex min-w-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-2xl border border-[#D6E5F7] bg-white/95 px-1.5 py-2.5 text-center shadow-[0_8px_22px_rgba(9,47,88,0.08)] backdrop-blur-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#8DB8EE] hover:shadow-[0_12px_28px_rgba(9,47,88,0.14)] motion-safe:animate-[heroReveal_750ms_cubic-bezier(0.22,1,0.36,1)_both] max-[1024px]:w-full max-[1024px]:justify-self-stretch max-[420px]:gap-1 max-[420px]:rounded-xl max-[420px]:px-1 max-[420px]:py-2 min-[768px]:max-[1024px]:gap-2 min-[768px]:max-[1024px]:px-3 min-[768px]:max-[1024px]:py-3 min-[1025px]:flex-row min-[1025px]:justify-start min-[1025px]:gap-3 min-[1025px]:px-3 min-[1025px]:py-3 min-[1025px]:text-left"
           >
-            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#EAF3FF] ring-1 ring-inset ring-[#CFE1F8] max-[1024px]:h-2.5 max-[1024px]:w-2.5 min-[768px]:max-[1024px]:h-6 min-[768px]:max-[1024px]:w-6 min-[1025px]:h-7 min-[1025px]:w-7 min-[1025px]:rounded-lg">
-              <Icon size={10} aria-hidden="true" className="text-[#2878D8] max-[1024px]:h-2 max-[1024px]:w-2 min-[768px]:max-[1024px]:h-4 min-[768px]:max-[1024px]:w-4 min-[1025px]:h-4 min-[1025px]:w-4" />
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-[#102B50] via-[#2878D8] to-[#8CC8FF] opacity-80" />
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#102B50] to-[#2878D8] text-white shadow-[0_5px_12px_rgba(40,120,216,0.22)] max-[420px]:h-7 max-[420px]:w-7 max-[420px]:rounded-lg min-[768px]:max-[1024px]:h-10 min-[768px]:max-[1024px]:w-10 min-[1025px]:h-9 min-[1025px]:w-9">
+              <Icon size={16} aria-hidden="true" className="max-[420px]:h-3.5 max-[420px]:w-3.5 min-[768px]:max-[1024px]:h-5 min-[768px]:max-[1024px]:w-5" />
             </span>
             <div className="min-w-0">
-              <p className="font-inter text-[7px] font-semibold uppercase leading-tight tracking-[0.05em] text-[#2878D8] min-[768px]:max-[1024px]:text-[11px] min-[768px]:max-[1024px]:tracking-[0.08em] min-[1025px]:text-[10px] min-[1025px]:tracking-[0.12em]">
+              <p className="font-inter text-[9px] font-bold leading-tight tracking-[-0.01em] text-[#102B50] min-[420px]:text-[10px] min-[768px]:max-[1024px]:text-xs min-[1025px]:text-[11px]">
                 {title}
               </p>
-              <p className="mt-0.5 font-inter text-[7px] leading-tight text-black min-[768px]:max-[1024px]:text-xs min-[1025px]:text-[10px]">
+              <p className="mt-1 font-inter text-[8px] leading-[1.35] text-[#64748B] min-[420px]:text-[9px] min-[768px]:max-[1024px]:text-[11px] min-[1025px]:text-[10px]">
                 {description}
               </p>
             </div>

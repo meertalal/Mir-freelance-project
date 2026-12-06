@@ -274,7 +274,6 @@ export const servicesFaqCopy = {
   title: "Questions Before You Start",
   description:
     "Straight answers about scope, ownership, payments and what happens after launch.",
-  ctaTitle: "Still deciding?",
   ctaText: "Ask me anything before you commit — no pressure, no sales script.",
   cta: { label: "Ask a Question", href: "/contact" },
 } as const;

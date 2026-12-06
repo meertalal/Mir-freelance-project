@@ -41,18 +41,18 @@ export default function HomeTestimonialsSection() {
           </p>
         </header>
 
-        <div className="mt-12 grid items-center gap-8 lg:mt-16 lg:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)]">
-          <div className="max-w-xs">
+        <div className="mt-10 grid items-center gap-8 min-[480px]:mt-12 min-[1200px]:mt-16 min-[1200px]:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)]">
+          <div className="testimonial-intro mx-auto w-full text-center min-[1200px]:mx-0 min-[1200px]:max-w-xs min-[1200px]:text-left">
             <p aria-hidden="true" className="font-playfair text-7xl leading-none text-[#B8D3F6] sm:text-8xl">“</p>
-            <p className="mt-2 font-montserrat text-2xl font-bold leading-tight text-[#10234b] sm:text-3xl lg:text-4xl">
+            <p className="mt-2 hidden font-montserrat text-2xl font-bold leading-tight text-[#10234b] sm:text-3xl lg:block lg:text-4xl">
               What our customers are saying
             </p>
-            <div className="mt-6 flex items-center gap-3">
-              <button type="button" onClick={previous} aria-label="Previous review" className="grid h-10 w-10 place-items-center rounded-full text-[#092F58] transition hover:bg-[#EAF2FF] hover:text-[#2878D8]">
+            <div className="mt-6 flex items-center justify-center gap-3 min-[1200px]:justify-start">
+              <button type="button" onClick={previous} aria-label="Previous review" className="grid h-10 w-10 place-items-center rounded-full text-[#092F58] transition hover:bg-[#EAF2FF] hover:text-[#2878D8] max-lg:h-11 max-lg:w-11 max-lg:bg-white max-lg:shadow-[0_5px_16px_rgba(9,47,88,0.1)]">
                 <ArrowLeft size={18} />
               </button>
               <span aria-hidden="true" className="h-px w-16 bg-[#D6E4F7] sm:w-24" />
-              <button type="button" onClick={next} aria-label="Next review" className="grid h-10 w-10 place-items-center rounded-full text-[#092F58] transition hover:bg-[#EAF2FF] hover:text-[#2878D8]">
+              <button type="button" onClick={next} aria-label="Next review" className="grid h-10 w-10 place-items-center rounded-full text-[#092F58] transition hover:bg-[#EAF2FF] hover:text-[#2878D8] max-lg:h-11 max-lg:w-11 max-lg:bg-white max-lg:shadow-[0_5px_16px_rgba(9,47,88,0.1)]">
                 <ArrowRight size={18} />
               </button>
             </div>

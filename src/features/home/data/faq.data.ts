@@ -12,7 +12,6 @@ export const homeFaqCopy = {
   title: "Have Questions? We've Got Answers",
   description:
     "Find quick answers to common questions about my services, process, and collaboration.",
-  promoTitle: "Still Have a Question?",
   promoDescription:
     "Can't find what you're looking for? Feel free to get in touch. I'm happy to help.",
   ctaLabel: "Let's Talk",

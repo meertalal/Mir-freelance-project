@@ -1,6 +1,9 @@
-import { ArrowRight } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import {
+  innerContainerClass,
+  innerSectionClass,
+} from "../../../components/shared/section.styles";
+import { FaqCtaPill } from "../../home/components/faq/FaqSectionBase";
 import type { FaqCategory as FaqCategoryData } from "../data/faq-page.data";
 import FaqCategory from "./FaqCategory";
 
@@ -27,9 +30,17 @@ export default function FaqSection({ categories }: FaqSectionProps) {
   );
 
   return (
-    <section className="bg-[#F7FAFF] px-4 py-12 min-[480px]:px-5 sm:px-6 sm:py-16 lg:py-20">
-      <div className="mx-auto w-full max-w-[880px]">
-        <div className="flex flex-col gap-3">
+    <section
+      className={`
+        ${innerSectionClass}
+        bg-white
+        2xl:px-16
+        min-[1920px]:px-20
+        min-[2560px]:px-24
+      `}
+    >
+      <div className={`relative z-10 ${innerContainerClass}`}>
+        <div className="mx-auto flex w-full max-w-3xl flex-col gap-3.5 sm:gap-4">
           {categories.map((category, index) => (
             <FaqCategory
               key={category.id}
@@ -43,16 +54,11 @@ export default function FaqSection({ categories }: FaqSectionProps) {
           ))}
         </div>
 
-        <p className="mt-8 flex flex-wrap items-center justify-center gap-x-1.5 gap-y-2 font-inter text-sm text-[#64748B]">
-          <span>Have any other questions?</span>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-1 font-semibold text-[#102B50] transition-colors hover:text-[#2878D8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8]"
-          >
-            Contact Us
-            <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-        </p>
+        <FaqCtaPill
+          promoDescription="Have any other questions?"
+          ctaLabel="Contact Us"
+          ctaHref="/contact"
+        />
       </div>
     </section>
   );

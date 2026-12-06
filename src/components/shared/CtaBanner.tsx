@@ -1,4 +1,3 @@
-import { Plane } from "lucide-react";
 import LinkButton from "../ui/LinkButton";
 import PageEyebrow from "./PageEyebrow";
 import Reveal from "./Reveal";
@@ -92,40 +91,6 @@ export default function CtaBanner({
           <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/90 via-55% to-white/15 lg:hidden" />
           <div className="absolute inset-0 hidden bg-gradient-to-r from-white/95 via-white/40 to-transparent lg:block" />
 
-          <div className="absolute right-0 top-[85%] h-[11%] w-[52%] lg:left-[42%] lg:right-auto lg:top-0 lg:h-[30%] lg:w-[36%]">
-            <svg
-              viewBox="0 0 600 300"
-              preserveAspectRatio="none"
-              fill="none"
-              className="absolute inset-0 h-full w-full"
-            >
-              <path
-                d="M 60 250 C 220 205 350 145 560 75"
-                stroke="#FFFFFF"
-                strokeOpacity="0.7"
-                strokeWidth="6"
-                strokeDasharray="4 10"
-                strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
-              />
-              <path
-                d="M 60 250 C 220 205 350 145 560 75"
-                stroke="#3D6EA8"
-                strokeOpacity="0.45"
-                strokeWidth="2.5"
-                strokeDasharray="4 10"
-                strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
-              />
-            </svg>
-            <span className="absolute left-[6%] top-[83%] -translate-x-1/2 -translate-y-1/2 text-[#2C5C94] [filter:drop-shadow(0_1px_3px_rgba(255,255,255,0.9))] animate-plane-fly">
-              <Plane
-                strokeWidth={1.7}
-                aria-hidden="true"
-                className="h-7 w-7 lg:h-10 lg:w-10"
-              />
-            </span>
-          </div>
         </div>
       ) : (
         <>

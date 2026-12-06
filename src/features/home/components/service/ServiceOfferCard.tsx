@@ -9,6 +9,7 @@ type ServiceOfferCardProps = {
   index: number;
   open: boolean;
   onOpen: () => void;
+  carousel?: boolean;
 };
 
 function numberLabel(index: number) {
@@ -16,18 +17,21 @@ function numberLabel(index: number) {
 }
 
 /** One rail card: collapsed title strip, or the full image panel. */
-export default function ServiceOfferCard({ service, index, open, onOpen }: ServiceOfferCardProps) {
+export default function ServiceOfferCard({ service, index, open, onOpen, carousel = false }: ServiceOfferCardProps) {
   const image = resolveImageUrl(service.image, siteUrl);
+  const sizingClass = carousel
+    ? "h-[28rem] w-full max-w-[38rem] mx-auto"
+    : `h-[28rem] xl:h-[32rem] 2xl:h-[34rem] ${
+        open
+          ? "w-[min(78vw,22rem)] sm:w-[min(70vw,26rem)] lg:w-[min(42vw,34rem)] xl:w-[min(36vw,38rem)]"
+          : "w-[4.35rem] border border-[#E1EAF6] sm:w-[4.75rem] lg:w-[5.15rem] xl:w-[5.5rem]"
+      }`;
 
   return (
     <article
       onMouseEnter={onOpen}
       onFocus={onOpen}
-      className={`relative h-[22rem] shrink-0 overflow-hidden rounded-[1.6rem] bg-[#F7FAFF] transition-[width,flex] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-[26rem] lg:h-[28rem] xl:h-[32rem] 2xl:h-[34rem] ${
-        open
-          ? "w-[min(78vw,22rem)] sm:w-[min(70vw,26rem)] lg:w-[min(42vw,34rem)] xl:w-[min(36vw,38rem)]"
-          : "w-[4.35rem] border border-[#E1EAF6] sm:w-[4.75rem] lg:w-[5.15rem] xl:w-[5.5rem]"
-      }`}
+      className={`relative shrink-0 overflow-hidden rounded-[1.6rem] bg-[#F7FAFF] transition-[width,flex] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${sizingClass}`}
     >
       {open ? (
         <div className="relative h-full w-full">
@@ -35,8 +39,8 @@ export default function ServiceOfferCard({ service, index, open, onOpen }: Servi
             <img src={image} alt={service.imageAlt || service.title} className="absolute inset-0 h-full w-full object-cover" />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/25" />
-          <div className="relative flex h-full flex-col justify-end p-5 text-white sm:p-6 xl:p-7">
-            <h3 className="max-w-[16rem] font-montserrat text-2xl font-bold leading-tight sm:text-[1.7rem] xl:text-[2rem]">
+          <div className="relative flex h-full flex-col justify-end p-6 text-white min-[1025px]:p-5 xl:p-7">
+            <h3 className="max-w-[16rem] font-montserrat text-[1.7rem] font-bold leading-tight min-[1025px]:text-2xl xl:text-[2rem]">
               {service.title}
             </h3>
             <p className="mt-3 max-w-[18rem] font-inter text-sm leading-6 text-white/85">

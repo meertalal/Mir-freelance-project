@@ -4,6 +4,7 @@
    ========================================================= */
 
 .hero-background {
+  background-image: url("/image/home-page/background-images/global-connections-purple-world-map.webp");
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -59,7 +60,7 @@
   }
 
   50% {
-    opacity: 0.8;
+    opacity: 1;
     transform: translate3d(-18px, 12px, 0) scale(1.08);
   }
 }
@@ -210,15 +211,15 @@
   .hero-section {
     min-height: auto;
     isolation: isolate;
-    background-color: #f5faff;
+    background-color: #ffffff;
   }
 
   .hero-background {
     background-image: url("/image/home-page/background-images/dotted-world-map-on-blue-waves.webp") !important;
     background-position: center 62% !important;
-    background-size: 100% auto !important;
+    background-size: 100% 100% !important;
     background-repeat: no-repeat !important;
-    opacity: 0.8;
+    opacity: 1;
     animation: none !important;
     transform: none !important;
     will-change: auto;
@@ -318,7 +319,7 @@
 @media screen and (max-width: 420px) {
   .hero-background {
     background-position: center 62% !important;
-    background-size: 100% auto !important;
+    background-size: 100% 100% !important;
   }
 
   .hero-trust-grid {
@@ -633,5 +634,85 @@
 
   .services-section .service-card::before {
     display: none;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  #featured-work .featured-work-carousel {
+    height: 560px !important;
+    min-height: 560px !important;
+  }
+
+  #featured-work .featured-work-card {
+    position: absolute !important;
+    top: 0 !important;
+    left: 11% !important;
+    width: 78% !important;
+    height: 560px !important;
+    min-height: 560px !important;
+    max-height: 560px !important;
+    margin: 0 !important;
+  }
+
+  #featured-work .featured-work-image-frame {
+    height: 170px !important;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  #featured-work .featured-work-card {
+    width: 76% !important;
+    margin-inline: auto !important;
+  }
+
+  #featured-work .featured-work-image-frame {
+    width: 100% !important;
+    height: 300px !important;
+  }
+
+  #featured-work .featured-work-image {
+    object-fit: cover !important;
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  #testimonials .testimonial-intro > p:first-child {
+    display: none;
+  }
+}
+
+@keyframes whyWorkCardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media screen and (max-width: 767px) {
+  #why-work-with-me .why-work-mobile-card {
+    animation: whyWorkCardEntrance 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  }
+
+  #why-work-with-me .why-work-mobile-card:hover {
+    transform: translateY(-4px);
+    border-color: #9bbce7;
+    box-shadow: 0 16px 32px rgba(15, 48, 91, 0.14);
+  }
+
+  #why-work-with-me .why-work-mobile-card:active {
+    transform: scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #why-work-with-me .why-work-mobile-card {
+    animation: none !important;
+    transition: none !important;
   }
 }

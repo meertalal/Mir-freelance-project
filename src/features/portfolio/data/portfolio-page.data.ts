@@ -39,7 +39,6 @@ export const portfolioFaqCopy = {
   title: "Questions About the Work",
   description:
     "How these projects were scoped, documented and delivered — and how yours would run.",
-  ctaTitle: "Want results like these?",
   ctaText:
     "Tell me what you're building and I'll map out the right approach, timeline and next step.",
   cta: { label: "Start a Project", href: "/contact" },

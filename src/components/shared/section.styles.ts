@@ -36,15 +36,6 @@ export const pageHeroDirectTopClass = `
   min-[2560px]:-mt-[108px] min-[2560px]:pt-[132px]
 `.trim();
 
-export const compactPageHeroFromTopClass = `
-  -mt-[72px] pt-[104px]
-  sm:-mt-[82px] sm:pt-[130px]
-  lg:-mt-[92px] lg:pt-[148px]
-  xl:pt-[156px]
-  min-[1920px]:-mt-[100px] min-[1920px]:pt-[164px]
-  min-[2560px]:-mt-[108px] min-[2560px]:pt-[172px]
-`.trim();
-
 export const homePageHeroFromTopClass = `
   -mt-[72px] pt-[92px]
   sm:-mt-[82px] sm:pt-[102px]
@@ -66,8 +57,3 @@ export const pageHeroViewportContentClass = `
 export const innerContainerClass = rail;
 
 export const contentRailClass = rail;
-
-export const pageHeroTitleClass = `
-  max-w-xl font-montserrat font-bold leading-[1.08] tracking-tight text-[#10234b]
-  text-3xl sm:text-4xl lg:text-5xl 2xl:text-6xl
-`.trim();
