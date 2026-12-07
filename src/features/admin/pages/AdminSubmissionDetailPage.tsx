@@ -29,15 +29,11 @@ function formatDate(value: string) {
 
 function submissionWhatsApp(countryPhone: string, phone: string) {
   const dialCode = countryPhone.replace(/\D/g, "").replace(/^00+/, "");
-  let number = phone.replace(/\D/g, "").replace(/^00+/, "");
-
-  while (dialCode && number.startsWith(dialCode + dialCode)) {
-    number = number.slice(dialCode.length);
-  }
+  const number = phone.replace(/\D/g, "").replace(/^00+/, "");
 
   const hasDialCode = Boolean(dialCode && number.startsWith(dialCode));
   const localNumber = hasDialCode ? number.slice(dialCode.length) : number;
-  const digits = dialCode && !hasDialCode ? `${dialCode}${number}` : number;
+  const digits = hasDialCode ? `${dialCode}${number}` : number;
   const display = dialCode
     ? `+${dialCode}${localNumber ? ` ${localNumber}` : ""}`
     : digits ? `+${digits}` : "";

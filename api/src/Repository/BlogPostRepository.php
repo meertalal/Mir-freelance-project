@@ -27,7 +27,8 @@ final class BlogPostRepository
             ->select('b')
             ->from(BlogPost::class, 'b')
             ->where('b.slug = :slug')
-            ->andWhere('b.isPublished = true OR b.status = :status')
+            ->andWhere('b.isPublished = true')
+            ->andWhere('b.status = :status')
             ->setParameter('slug', $slug)
             ->setParameter('status', BlogPost::STATUS_PUBLISHED)
             ->getQuery()
@@ -44,7 +45,8 @@ final class BlogPostRepository
             ->addOrderBy('b.createdAt', 'DESC');
 
         if ($publishedOnly) {
-            $qb->andWhere('b.isPublished = true OR b.status = :publishedStatus')
+            $qb->andWhere('b.isPublished = true')
+                ->andWhere('b.status = :publishedStatus')
                 ->setParameter('publishedStatus', BlogPost::STATUS_PUBLISHED);
         }
 

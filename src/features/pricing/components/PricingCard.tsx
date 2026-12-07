@@ -61,7 +61,7 @@ export default function PricingCard({ plan, currencyFormat = "symbol" }: Pricing
     currencyDisplay: currencyFormat,
     maximumFractionDigits: Number.isInteger(plan.price) ? 0 : 2,
   }).format(plan.price);
-  const PlanIcon = planIcons[plan.icon as keyof typeof planIcons] ?? Zap;
+  const PlanIcon = Object.hasOwn(planIcons, plan.icon) ? (planIcons[plan.icon] as typeof planIcons[keyof typeof planIcons] ?? Zap) : Zap;
 
   return (
     <article

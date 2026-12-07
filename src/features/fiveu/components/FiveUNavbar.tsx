@@ -1,6 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
-const navItems = ["ABOUT", "PRODUCT", "USE CASES", "BLOG"] as const;
+const navItems = [
+  { label: "ABOUT", href: "/about" },
+  { label: "PRODUCT", href: "/#fiveu-hero" },
+  { label: "USE CASES", href: "/portfolio" },
+  { label: "BLOG", href: "/blog" },
+] as const;
 const heroHref = "#fiveu-hero";
 
 export default function FiveUNavbar() {
@@ -13,21 +19,21 @@ export default function FiveUNavbar() {
 
         <nav className="fiveu-nav__links" aria-label="Main navigation">
           {navItems.map((item) => (
-            <a key={item} className="fiveu-nav__link" href={heroHref}>
-              {item}
-            </a>
+            <Link key={item.label} className="fiveu-nav__link" to={item.href}>
+              {item.label}
+            </Link>
           ))}
         </nav>
 
         <div className="fiveu-nav__actions">
           <span className="fiveu-news">NEWS</span>
-          <a className="fiveu-published" href={heroHref}>
+          <Link className="fiveu-published" to="/blog">
             <span>5U AI PUBLISHED</span>
             <ArrowUpRight aria-hidden="true" strokeWidth={2.2} />
-          </a>
-          <a className="fiveu-demo" href={heroHref}>
+          </Link>
+          <Link className="fiveu-demo" to="/contact">
             BOOK A DEMO
-          </a>
+          </Link>
         </div>
       </div>
     </header>

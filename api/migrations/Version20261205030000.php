@@ -31,24 +31,32 @@ final class Version20261205030000 extends AbstractMigration
             ],
         ];
 
+        $now = (new \DateTimeImmutable())->format('Y-m-d H:i:s');
+
         foreach ($updates as $planKey => $update) {
-            $features = [];
+            $expectedFeatures = [];
             foreach ($update['features'] as $index => $text) {
-                $features[] = [
+                $expectedFeatures[] = [
                     'text' => $text,
                     'is_enabled' => true,
                     'sort_order' => $index,
                 ];
             }
 
-            $this->connection->update(
-                'pricing_plans',
+            $expectedJson = json_encode($expectedFeatures, JSON_THROW_ON_ERROR);
+
+            $this->addSql(
+                "UPDATE pricing_plans SET description = ?, features = ?, updated_at = ?
+                 WHERE plan_key = ? AND service_type = 'website'
+                 AND (description <> ? OR features <> ?)",
                 [
-                    'description' => $update['description'],
-                    'features' => json_encode($features, JSON_THROW_ON_ERROR),
-                    'updated_at' => (new \DateTimeImmutable())->format('Y-m-d H:i:s'),
+                    $update['description'],
+                    $expectedJson,
+                    $now,
+                    $planKey,
+                    $update['description'],
+                    $expectedJson,
                 ],
-                ['plan_key' => $planKey, 'service_type' => 'website'],
             );
         }
     }

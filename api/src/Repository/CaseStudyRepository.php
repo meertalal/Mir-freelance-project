@@ -27,7 +27,8 @@ final class CaseStudyRepository
             ->select('c')
             ->from(CaseStudy::class, 'c')
             ->where('c.slug = :slug')
-            ->andWhere('c.isPublished = true OR c.status = :status')
+            ->andWhere('c.isPublished = true')
+            ->andWhere('c.status = :status')
             ->setParameter('slug', $slug)
             ->setParameter('status', CaseStudy::STATUS_PUBLISHED)
             ->getQuery()
@@ -44,7 +45,8 @@ final class CaseStudyRepository
             ->addOrderBy('c.id', 'ASC');
 
         if ($publishedOnly) {
-            $qb->andWhere('c.isPublished = true OR c.status = :publishedStatus')
+            $qb->andWhere('c.isPublished = true')
+                ->andWhere('c.status = :publishedStatus')
                 ->setParameter('publishedStatus', CaseStudy::STATUS_PUBLISHED);
         }
 

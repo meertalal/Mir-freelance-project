@@ -55,7 +55,7 @@ final class Version20261204010000 extends AbstractMigration
         ];
 
         foreach ($plans as $index => $plan) {
-            $this->connection->executeStatement(
+            $this->addSql(
                 'INSERT INTO pricing_plans (plan_key, service_type, name, description, price, price_label, price_interval, alternate_price, badge, features_heading, features, cta_label, cta_href, featured, sort_order, is_published, created_at, updated_at)
                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)',
                 [

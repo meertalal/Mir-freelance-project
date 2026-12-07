@@ -540,6 +540,7 @@ export default function AdminPricingPage() {
       {error && <p role="alert" className="rounded-xl border border-rose-100 bg-rose-50 px-4 py-3 font-inter text-sm text-rose-700">{error}</p>}
 
       <section aria-label="Pricing statistics" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="overflow-x-auto">
         <FeedbackMetricCard label="Website packages" value={websitePlans.length.toLocaleString()} detail={`${websitePlans.filter((plan) => plan.is_active).length} active packages`} tone="bg-[#DCE9FF] text-[#2878D8]" icon={<Globe2 size={20} />} />
         <FeedbackMetricCard label="Hourly plans" value={hourlyPlans.length.toLocaleString()} detail={`${hourlyPlans.filter((plan) => plan.is_active).length} active hourly plans`} tone="bg-[#EAF2FF] text-[#2878D8]" icon={<Clock3 size={20} />} />
         <FeedbackMetricCard label="Published plans" value={items.filter((plan) => plan.is_published).length.toLocaleString()} detail="Visible publication status" tone="bg-[#EAF2FF] text-[#2878D8]" icon={<BadgeCheck size={20} />} />
@@ -547,6 +548,7 @@ export default function AdminPricingPage() {
       </section>
 
       <section className={`${feedbackCardClass} overflow-hidden`}>
+        <div className="overflow-x-auto">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6EEF9] px-4 py-4 sm:px-6">
           <div>
             <h2 className="font-sora text-base font-bold text-[#102B50]">Pricing plans</h2>
@@ -609,6 +611,7 @@ export default function AdminPricingPage() {
           <>
             <div>
               <table className="w-full min-w-[760px] border-collapse text-left">
+                  <thead className="bg-[#F7FAFF] font-inter text-[11px] uppercase tracking-wide">
                 <thead className="bg-[#F7FAFF] font-inter text-[11px] uppercase tracking-wide">
                   <tr className="border-b border-[#E6EEF9]">
                     <th className="w-12 px-5 py-3.5"><input type="checkbox" aria-label="Select all plans on this page" checked={allCurrentPageSelected} onChange={(event) => selectCurrentPage(event.target.checked)} className="h-4 w-4 rounded border-[#B9CBE0] accent-[#2878D8]" /></th>
@@ -652,7 +655,8 @@ export default function AdminPricingPage() {
                 </tbody>
               </table>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6EEF9] px-4 py-3.5 sm:px-6">
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E6EEF9] px-4 py-3.5 sm:px-6">
               <p className="font-inter text-xs text-[#71819A]">
                 Showing {filteredPlans.length ? (currentPage - 1) * PAGE_SIZE + 1 : 0}â€“{Math.min(currentPage * PAGE_SIZE, filteredPlans.length)} of {filteredPlans.length} plans
               </p>
@@ -664,6 +668,7 @@ export default function AdminPricingPage() {
             </div>
           </>
         )}
+        </div>
       </section>
 
       {openMenu && selectedMenuPlan && createPortal(
