@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { FileText, Layers, LoaderCircle, Plus, RefreshCw } from "lucide-react";
+import { ArrowDown, ArrowUp, FileText, Layers, LoaderCircle, Plus, RefreshCw } from "lucide-react";
 import { homeFaqs } from "../../home/data/faq.data";
 import { faqCategories } from "../../faq/data/faq-page.data";
 import { ApiError } from "../api/client";
@@ -43,6 +43,24 @@ export default function AdminFaqPage() {
     catch (e) { setError(e instanceof Error ? `${e.message} Import may be partial; review the list before retrying.` : "Could not import FAQs."); refresh(); }
     finally { setSaving(false); }
   };
+  const moveFaq = (id: number, direction: -1 | 1) => {
+    const index = filtered.findIndex((item) => item.id === id);
+    const item = filtered[index];
+    const neighbor = filtered[index + direction];
+    if (!item || !neighbor || item.category !== neighbor.category) return;
+
+    setItems((current) => {
+      const currentIndex = current.findIndex((entry) => entry.id === item.id);
+      const neighborIndex = current.findIndex((entry) => entry.id === neighbor.id);
+      if (currentIndex < 0 || neighborIndex < 0) return current;
+      const next = [...current];
+      [next[currentIndex], next[neighborIndex]] = [next[neighborIndex], next[currentIndex]];
+      return next.map((entry, orderIndex) => ({
+        ...entry,
+        sort_order: (orderIndex + 1) * 10,
+      }));
+    });
+  };
   const saveOrder = async () => { if (!token) return; try { await reorderFaqs(token, items.map(({ id }) => ({ id }))); setNotice("FAQ order saved."); } catch (e) { setError(e instanceof Error ? e.message : "Could not save order."); } };
   const { tab, setTab, query, setQuery, setPage, publishedCount, filtered, view } = usePublishFilter(items, faqSearch, faqPublished);
   const categories = new Set(items.map((item) => item.category)).size;
@@ -64,7 +82,54 @@ export default function AdminFaqPage() {
     <ModuleTable title="Frequently Asked Questions" description="Manage, edit, and organize your FAQs." footer={<ModulePager page={view.page} pageCount={view.pageCount} from={view.from} to={view.to} total={view.total} noun="FAQs" onPage={setPage} />}>
       {loading && <p className="px-6 py-10 text-center text-sm">Loading FAQs…</p>}
       {!loading && filtered.length === 0 && <div className="px-6 py-12 text-center"><p className="font-sora text-sm font-bold text-[#102B50]">No FAQs match this view</p>{items.length === 0 && <button disabled={saving} type="button" onClick={importCurrent} className={`${feedbackPrimaryButtonClass} mt-4`}>Import existing FAQs</button>}</div>}
-      {!loading && filtered.length > 0 && <div className="overflow-x-auto"><table className={moduleTableClass}><thead className={moduleHeadClass}><tr className="border-b border-[#E6EEF9]"><th className="px-5 py-3.5 text-left">Question</th><th className="px-4 py-3.5 text-left">Category</th><th className="px-4 py-3.5 text-left">Status</th><th className="px-4 py-3.5 text-left">Order</th><th className="w-16 px-5 py-3.5"><span className="sr-only">Actions</span></th></tr></thead><tbody className="divide-y divide-[#E6EEF9]">{view.rows.map((item) => <tr key={item.id} className="bg-white hover:bg-[#F6FAFF]"><td className={moduleCellClass}><p className="font-semibold text-[#102B50]">{item.question}</p><p className="mt-0.5 line-clamp-1 text-xs">{item.answer}</p></td><td className={moduleCellClass}><span className="inline-flex rounded-full bg-[#EAF2FF] px-2.5 py-1 text-[11px] font-semibold text-[#2878D8]">{item.category}</span></td><td className={moduleCellClass}><PublishPill published={item.is_published} /></td><td className={moduleCellClass}>{item.sort_order}</td><td className="px-5 py-3.5 text-right"><ModuleActions label={`Actions for ${item.question}`} actions={[{ label: "View details", onClick: () => setDetails({ title: item.question, description: item.category, fields: [{ label: "Category", value: item.category }, { label: "Status", value: item.is_published ? "Published" : "Draft" }, { label: "Display order", value: String(item.sort_order) }, { label: "Answer", value: item.answer, wide: true }] }) }, { label: "Edit", onClick: () => startEdit(item) }, { label: "Delete", danger: true, onClick: () => void remove(item) }]} /></td></tr>)}</tbody></table></div>}
+      {!loading && filtered.length > 0 && (
+        <div className="overflow-x-auto">
+          <table className={moduleTableClass}>
+            <thead className={moduleHeadClass}>
+              <tr className="border-b border-[#E6EEF9]">
+                <th className="px-5 py-3.5 text-left">Question</th>
+                <th className="px-4 py-3.5 text-left">Category</th>
+                <th className="px-4 py-3.5 text-left">Status</th>
+                <th className="px-4 py-3.5 text-left">Order</th>
+                <th className="w-16 px-5 py-3.5"><span className="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E6EEF9]">
+              {view.rows.map((item) => {
+                const filteredIndex = filtered.findIndex((entry) => entry.id === item.id);
+                const canMoveUp = filteredIndex > 0 && filtered[filteredIndex - 1].category === item.category;
+                const canMoveDown = filteredIndex < filtered.length - 1 && filtered[filteredIndex + 1].category === item.category;
+                return (
+                  <tr key={item.id} className="bg-white hover:bg-[#F6FAFF]">
+                    <td className={moduleCellClass}>
+                      <p className="font-semibold text-[#102B50]">{item.question}</p>
+                      <p className="mt-0.5 line-clamp-1 text-xs">{item.answer}</p>
+                    </td>
+                    <td className={moduleCellClass}>
+                      <span className="inline-flex rounded-full bg-[#EAF2FF] px-2.5 py-1 text-[11px] font-semibold text-[#2878D8]">{item.category}</span>
+                    </td>
+                    <td className={moduleCellClass}><PublishPill published={item.is_published} /></td>
+                    <td className={moduleCellClass}>
+                      <div className="flex items-center gap-2">
+                        <span>{item.sort_order}</span>
+                        <button type="button" disabled={!canMoveUp} aria-label={`Move ${item.question} up`} onClick={() => moveFaq(item.id, -1)} className="rounded p-1 text-[#2878D8] disabled:opacity-30"><ArrowUp size={14} /></button>
+                        <button type="button" disabled={!canMoveDown} aria-label={`Move ${item.question} down`} onClick={() => moveFaq(item.id, 1)} className="rounded p-1 text-[#2878D8] disabled:opacity-30"><ArrowDown size={14} /></button>
+                      </div>
+                    </td>
+                    <td className="px-5 py-3.5 text-right">
+                      <ModuleActions label={`Actions for ${item.question}`} actions={[
+                        { label: "View details", onClick: () => setDetails({ title: item.question, description: item.category, fields: [{ label: "Category", value: item.category }, { label: "Status", value: item.is_published ? "Published" : "Draft" }, { label: "Display order", value: String(item.sort_order) }, { label: "Answer", value: item.answer, wide: true }] }) },
+                        { label: "Edit", onClick: () => startEdit(item) },
+                        { label: "Delete", danger: true, onClick: () => void remove(item) },
+                      ]} />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
     </ModuleTable>
     <ModuleDetailsModal item={details} onClose={() => setDetails(null)} />
   </div>;

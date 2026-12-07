@@ -84,7 +84,7 @@ final class AdminOpsService
     public function backup(): array
     {
         $db = $this->em->getConnection();
-        $tables = ['admins', 'admin_tokens', 'site_settings', 'services', 'testimonials', 'case_studies', 'blog_posts', 'contact_submissions', 'feedback_forms', 'uploaded_files', 'faq_entries', 'country_markets', 'page_seo', 'url_redirects', 'admin_audit_log'];
+        $tables = ['admins', 'admin_tokens', 'site_settings', 'services', 'testimonials', 'case_studies', 'blog_posts', 'contact_submissions', 'feedback_forms', 'uploaded_files', 'faq_entries', 'country_markets', 'pricing_plans', 'pricing_settings', 'page_seo', 'url_redirects', 'admin_audit_log'];
         $snapshot = ['format' => 'mir-talal-backup-v1', 'created_at' => (new \DateTimeImmutable())->format(\DATE_ATOM), 'tables' => []];
         foreach ($tables as $table) {
             $snapshot['tables'][$table] = $db->fetchAllAssociative("SELECT * FROM {$table}");

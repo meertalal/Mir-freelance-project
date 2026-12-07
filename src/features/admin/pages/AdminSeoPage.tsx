@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { LoaderCircle, Plus, Trash2 } from "lucide-react";
 import { useAdminAuth } from "../context/adminAuth";
 import ImageUploadField from "../components/ImageUploadField";
@@ -39,7 +39,7 @@ export default function AdminSeoPage() {
     {error && <p role="alert" className="mt-4 rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}{notice && <p className="mt-4 rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{notice}</p>}
     <section className={`${adminCardClass} mt-5 p-5 sm:p-6`}><div className="flex flex-wrap items-end justify-between gap-3"><div><h2 className="font-montserrat text-lg font-bold text-[#102B4E]">Page metadata</h2><p className="mt-1 text-sm text-slate-500">Title and description update the browser, search listing, and social preview.</p></div><label className="block w-full sm:w-64"><span className={adminLabelClass}>Website page</span><AdminSelect label="Website page" value={seo.path} onChange={choosePath} options={[...knownPages, ...(seo.path.startsWith("/") && !knownPages.includes(seo.path) ? [seo.path] : [])].map((path) => ({ value: path, label: path === "/" ? "Home page" : path }))} /></label></div>
       {loading ? (
-        <p className="py-8 text-sm text-slate-500">Loading page metadataâ€¦</p>
+        <p className="py-8 text-sm text-slate-500">Loading page metadata…</p>
       ) : (
         <>
           <form onSubmit={save} className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -52,7 +52,7 @@ export default function AdminSeoPage() {
                 onChange={(event) =>
                   setSeo((current) => ({ ...current, title: event.target.value }))
                 }
-                placeholder="Custom title Â· Mir Talal"
+                placeholder="Custom title · Mir Talal"
               />
             </label>
             <label className="block sm:col-span-2">
@@ -153,7 +153,7 @@ export default function AdminSeoPage() {
           </div>
         </>
       )}</section>
-    <section className={`${adminCardClass} mt-5 p-5 sm:p-6`}><h2 className="font-montserrat text-lg font-bold text-[#102B4E]">URL redirects</h2><p className="mt-1 text-sm text-slate-500">Redirect visitors from an old local path to its new location.</p><form onSubmit={addRedirect} className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_120px_auto]"><label><span className={adminLabelClass}>From path</span><input required className={adminFieldClass} value={fromPath} onChange={(e) => setFromPath(e.target.value)} placeholder="/old-page"/></label><label><span className={adminLabelClass}>To path</span><input required className={adminFieldClass} value={toPath} onChange={(e) => setToPath(e.target.value)} placeholder="/new-page"/></label><label><span className={adminLabelClass}>Type</span><AdminSelect label="Redirect type" value={String(redirectCode)} onChange={(value) => setRedirectCode(Number(value) as 301 | 302)} options={[{ value: "301", label: "301 permanent" }, { value: "302", label: "302 temporary" }]} /></label><div className="flex items-end"><button className={adminPrimaryButtonClass}><Plus size={15}/>Add</button></div></form><div className="mt-4 divide-y divide-slate-100">{redirects.map((item) => <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><p className="font-mono text-xs text-[#244563]">{item.from_path}<span className="px-2 text-slate-400">â†’</span>{item.to_path}<span className="ml-2 text-slate-400">{item.status_code}</span></p><button type="button" onClick={() => removeRedirect(item)} className={adminDangerButtonClass}><Trash2 size={14}/>Delete</button></div>)}{!loading && redirects.length === 0 && <p className="py-5 text-sm text-slate-500">No redirects configured.</p>}</div></section>
-    <div className="mt-5 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-5 text-amber-800"><span className="font-bold">Preview note</span><span>Social apps cache previews. After changing a page image or title, share the URL again or refresh it in the platformâ€™s link debugger. Redirects currently run in the site app after it loads; server-level HTTP redirects require hosting configuration.</span></div>
+    <section className={`${adminCardClass} mt-5 p-5 sm:p-6`}><h2 className="font-montserrat text-lg font-bold text-[#102B4E]">URL redirects</h2><p className="mt-1 text-sm text-slate-500">Redirect visitors from an old local path to its new location.</p><form onSubmit={addRedirect} className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_120px_auto]"><label><span className={adminLabelClass}>From path</span><input required className={adminFieldClass} value={fromPath} onChange={(e) => setFromPath(e.target.value)} placeholder="/old-page"/></label><label><span className={adminLabelClass}>To path</span><input required className={adminFieldClass} value={toPath} onChange={(e) => setToPath(e.target.value)} placeholder="/new-page"/></label><label><span className={adminLabelClass}>Type</span><AdminSelect label="Redirect type" value={String(redirectCode)} onChange={(value) => setRedirectCode(Number(value) as 301 | 302)} options={[{ value: "301", label: "301 permanent" }, { value: "302", label: "302 temporary" }]} /></label><div className="flex items-end"><button className={adminPrimaryButtonClass}><Plus size={15}/>Add</button></div></form><div className="mt-4 divide-y divide-slate-100">{redirects.map((item) => <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><p className="font-mono text-xs text-[#244563]">{item.from_path}<span className="px-2 text-slate-400">→</span>{item.to_path}<span className="ml-2 text-slate-400">{item.status_code}</span></p><button type="button" onClick={() => removeRedirect(item)} className={adminDangerButtonClass}><Trash2 size={14}/>Delete</button></div>)}{!loading && redirects.length === 0 && <p className="py-5 text-sm text-slate-500">No redirects configured.</p>}</div></section>
+    <div className="mt-5 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-5 text-amber-800"><span className="font-bold">Preview note</span><span>Social apps cache previews. After changing a page image or title, share the URL again or refresh it in the platform’s link debugger. Redirects currently run in the site app after it loads; server-level HTTP redirects require hosting configuration.</span></div>
   </div>;
 }
