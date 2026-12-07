@@ -40,6 +40,7 @@ export function AppSelect({
   const listId = `${id ?? generatedId}-list`;
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [open, setOpen] = useState(false);
   const [menuStyle, setMenuStyle] = useState<{ top: number; left: number; width: number; maxHeight: number; dropUp: boolean } | null>(null);
   const selected = options.find((option) => option.value === value);
@@ -76,6 +77,20 @@ export function AppSelect({
       if (event.key === "Escape") {
         setOpen(false);
         buttonRef.current?.focus();
+      } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const currentIndex = optionRefs.current.findIndex(
+          (option) => option === document.activeElement,
+        );
+        const selectedIndex = options.findIndex((option) => option.value === value);
+        const index = currentIndex >= 0 ? currentIndex : Math.max(selectedIndex, 0);
+        const offset = event.key === "ArrowDown" ? 1 : -1;
+        const nextIndex = Math.min(options.length - 1, Math.max(0, index + offset));
+        optionRefs.current[nextIndex]?.focus();
+      } else if (event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+        const index = event.key === "Home" ? 0 : options.length - 1;
+        optionRefs.current[index]?.focus();
       }
     };
     const onReflow = () => placeMenu();
@@ -89,7 +104,16 @@ export function AppSelect({
       window.removeEventListener("resize", onReflow);
       window.removeEventListener("scroll", onReflow, true);
     };
-  }, [open, listId]);
+  }, [open, listId, options, value]);
+
+  useEffect(() => {
+    if (!open) return;
+    const frame = window.requestAnimationFrame(() => {
+      const selectedIndex = options.findIndex((option) => option.value === value);
+      optionRefs.current[selectedIndex >= 0 ? selectedIndex : 0]?.focus();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [open, options, value]);
 
   const choose = (next: string) => {
     onChange(next);
@@ -115,14 +139,18 @@ export function AppSelect({
           }}
           className="overflow-y-auto overscroll-contain rounded-xl border border-[#E1EAF6] bg-white p-1.5 shadow-[0_18px_48px_rgba(16,43,80,0.16)]"
         >
-          {options.map((option) => {
+          {options.map((option, index) => {
             const active = option.value === value;
             return (
               <li key={`${option.value}-${option.label}`} role="none">
                 <button
+                  ref={(element) => {
+                    optionRefs.current[index] = element;
+                  }}
                   type="button"
                   role="option"
                   aria-selected={active}
+                  tabIndex={-1}
                   onClick={() => choose(option.value)}
                   className={`flex min-h-10 w-full items-center justify-between gap-2 rounded-lg px-3 text-left font-inter text-sm transition ${
                     active
@@ -158,7 +186,10 @@ export function AppSelect({
         aria-required={required || undefined}
         onClick={() => {
           if (disabled) return;
-          setOpen((current) => !current);
+          setOpen((current) => {
+            if (current) buttonRef.current?.focus();
+            return !current;
+          });
         }}
         className={triggerClassName}
       >

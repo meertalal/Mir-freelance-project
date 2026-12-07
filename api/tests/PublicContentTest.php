@@ -229,6 +229,19 @@ $em->persist($mismatchedCase);
 $em->flush();
 $assert(count($caseService->publicList()) === 1, 'Case-study public list must include only published records.');
 $assert($caseService->getBySlug('public-case-study')->getSlug() === 'public-case-study', 'Published case-study detail should resolve.');
+$caseService->update((int) $publishedCase->getId(), ['is_published' => false]);
+$assert(
+    $caseService->get((int) $publishedCase->getId())->getStatus() === CaseStudy::STATUS_DRAFT
+        && !$caseService->get((int) $publishedCase->getId())->isPublished(),
+    'An explicit is_published=false update must unpublish a case study.',
+);
+$caseService->update((int) $publishedCase->getId(), ['status' => CaseStudy::STATUS_PUBLISHED]);
+$caseService->update((int) $publishedCase->getId(), ['status' => CaseStudy::STATUS_DRAFT]);
+$assert(
+    $caseService->get((int) $publishedCase->getId())->getStatus() === CaseStudy::STATUS_DRAFT
+        && !$caseService->get((int) $publishedCase->getId())->isPublished(),
+    'An explicit draft status update must draft a published case study.',
+);
 try {
     $caseService->getBySlug('draft-case-study');
     throw new RuntimeException('Draft case-study details must not be public.');

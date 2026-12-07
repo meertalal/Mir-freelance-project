@@ -392,7 +392,7 @@ export default function AdminPricingPage() {
     setError("");
     setNotice("");
     try {
-      const result = await updatePricingPlan(token, plan.id, { ...toInput(plan), ...change });
+      const result = await updatePricingPlan(token, plan.id, change);
       setItems((current) => current.map((item) => item.id === plan.id ? result.data : item));
       setNotice(success);
     } catch (cause) {

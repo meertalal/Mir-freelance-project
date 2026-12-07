@@ -181,16 +181,22 @@ final class CaseStudyService
             $errors['results'] = 'Results is too long.';
         }
 
+        $statusProvided = array_key_exists('status', $input);
+        $isPublishedProvided = array_key_exists('is_published', $input);
         $status = $this->text($input['status'] ?? $caseStudy->getStatus());
         if ($status !== CaseStudy::STATUS_DRAFT && $status !== CaseStudy::STATUS_PUBLISHED) {
             $errors['status'] = 'Status must be: draft, published.';
         }
 
         $isPublished = $caseStudy->isPublished();
-        if (isset($input['is_published'])) {
+        if ($isPublishedProvided) {
             $isPublished = $this->bool($input['is_published']);
         }
-        if ($status === CaseStudy::STATUS_PUBLISHED || $isPublished) {
+        if ($statusProvided) {
+            $isPublished = $status === CaseStudy::STATUS_PUBLISHED;
+        } elseif ($isPublishedProvided) {
+            $status = $isPublished ? CaseStudy::STATUS_PUBLISHED : CaseStudy::STATUS_DRAFT;
+        } elseif ($status === CaseStudy::STATUS_PUBLISHED || $isPublished) {
             $status = CaseStudy::STATUS_PUBLISHED;
             $isPublished = true;
         }

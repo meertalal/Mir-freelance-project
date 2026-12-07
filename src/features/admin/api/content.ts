@@ -206,7 +206,7 @@ export function createPricingPlan(token: string, input: PricingPlanInput) {
     body: input,
   });
 }
-export function updatePricingPlan(token: string, id: number, input: PricingPlanInput) {
+export function updatePricingPlan(token: string, id: number, input: Partial<PricingPlanInput>) {
   return apiRequest<{ data: AdminPricingPlan }>(`/api/admin/pricing-plans/${id}`, {
     method: "PATCH",
     token,

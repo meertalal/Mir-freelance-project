@@ -49,7 +49,9 @@ function toInput(settings: AdminPricingSettings): PricingSettingsInput {
 export default function AdminPricingSettingsPage() {
   const { token } = useAdminAuth();
   const [form, setForm] = useState<PricingSettingsInput>(defaultSettings);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(Boolean(token));
+  const [loaded, setLoaded] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -59,10 +61,17 @@ export default function AdminPricingSettingsPage() {
     let cancelled = false;
     getPricingSettings(token)
       .then(({ data }) => {
-        if (!cancelled) setForm(toInput(data));
+        if (!cancelled) {
+          setForm(toInput(data));
+          setLoaded(true);
+          setError("");
+        }
       })
       .catch((cause: unknown) => {
-        if (!cancelled) setError(cause instanceof ApiError ? cause.message : "Could not load pricing settings.");
+        if (!cancelled) {
+          setLoaded(false);
+          setError(cause instanceof ApiError ? cause.message : "Could not load pricing settings.");
+        }
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -70,7 +79,7 @@ export default function AdminPricingSettingsPage() {
     return () => {
       cancelled = true;
     };
-  }, [token]);
+  }, [token, loadAttempt]);
 
   const setField = <K extends keyof PricingSettingsInput>(key: K, value: PricingSettingsInput[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -78,7 +87,7 @@ export default function AdminPricingSettingsPage() {
 
   const save = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!token) return;
+    if (!token || !loaded) return;
     setSaving(true);
     setError("");
     setNotice("");
@@ -106,6 +115,11 @@ export default function AdminPricingSettingsPage() {
 
       {loading ? (
         <div className={`${feedbackCardClass} px-6 py-12 text-center font-inter text-sm text-[#64748B]`}><LoaderCircle size={20} className="mx-auto mb-2 animate-spin text-[#2878D8]" />Loading pricing settingsâ€¦</div>
+      ) : !loaded ? (
+        <div className={`${feedbackCardClass} px-6 py-8 text-center`}>
+          <p className="font-inter text-sm text-[#64748B]">Pricing settings could not be loaded. Saving is disabled until the existing settings are available.</p>
+          <button type="button" onClick={() => { setError(""); setLoading(true); setLoadAttempt((attempt) => attempt + 1); }} className={`${feedbackPrimaryButtonClass} mt-4`}>Retry loading</button>
+        </div>
       ) : (
         <form onSubmit={save} className="space-y-4">
           <section className={`${feedbackCardClass} p-5 sm:p-6`}>
