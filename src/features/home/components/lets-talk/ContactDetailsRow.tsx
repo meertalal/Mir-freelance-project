@@ -1,6 +1,6 @@
 import { letsTalkContactInfo } from "../../data/lets-talk.data";
 import ContactInfoItem from "./ContactInfoItem";
-import { useSiteSettings } from "../../site-settings/useSiteSettings";
+import { useSiteSettings } from "../../../site-settings/useSiteSettings";
 
 /** Left-column contacts pinned under copy (image layout). */
 export default function ContactDetailsRow() {
