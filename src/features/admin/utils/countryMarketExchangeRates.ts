@@ -1,11 +1,11 @@
 export type PkrExchangeRates = Readonly<Record<string, number>>;
 
-export type LatestPkrExchangeRates = {
+type LatestPkrExchangeRates = {
   rates: PkrExchangeRates;
   updatedAt: string | null;
 };
 
-export type ConvertedRevenue = {
+type ConvertedRevenue = {
   localCurrency: number;
   pkr: number;
 };

@@ -45,7 +45,7 @@ export function FeedbackTable({
     >
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6EEF9] px-5 py-4 sm:px-6">
         <div>
-          <h2 className="font-montserrat text-base font-bold text-[#10234B]">Feedback list</h2>
+          <h2 className="font-sora text-base font-bold text-[#102B50]">Feedback list</h2>
           <p className="mt-1 font-inter text-xs text-[#526580]">
             {total.toLocaleString()} {total === 1 ? "submission" : "submissions"} · click any row to open the moderation form
           </p>
@@ -68,10 +68,10 @@ export function FeedbackTable({
         </div>
       ) : items.length === 0 ? (
         <div className="px-6 py-14 text-center">
-          <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF2FF] text-[#1670F5]">
+          <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF2FF] text-[#2878D8]">
             <MessageCircle size={22} />
           </span>
-          <p className="mt-3.5 font-montserrat text-sm font-bold text-[#10234B]">
+          <p className="mt-3.5 font-sora text-sm font-bold text-[#102B50]">
             {hasActiveFilters ? "No feedback matches these filters." : "No feedback submissions yet."}
           </p>
           <p className="mt-1 font-inter text-sm text-[#526580]">
@@ -151,7 +151,7 @@ export function FeedbackTable({
                         <div className="flex items-center gap-2.5">
                           <FeedbackAvatar item={item} />
                           <div className="min-w-0">
-                            <p className="truncate font-inter font-semibold text-[#10234B]">{item.author}</p>
+                            <p className="truncate font-inter font-semibold text-[#102B50]">{item.author}</p>
                             <p className="mt-0.5 truncate font-inter text-xs text-[#71819A]">
                               {item.country && <span className="mr-1">{COUNTRY_FLAGS[item.country] ?? ""}</span>}
                               {subtitle}
@@ -163,7 +163,7 @@ export function FeedbackTable({
                         <FeedbackRating rating={item.rating} />
                       </td>
                       <td className="px-4 py-3.5">
-                        <p className="line-clamp-2 font-inter text-[13px] leading-5 text-[#10234B]">{item.message}</p>
+                        <p className="line-clamp-2 font-inter text-[13px] leading-5 text-[#102B50]">{item.message}</p>
                         {item.service_title && (
                           <span className="mt-1 inline-block rounded-md bg-[#F1F6FD] px-2 py-0.5 font-inter text-[11px] font-medium text-[#526580]">
                             {item.service_title}
@@ -175,7 +175,7 @@ export function FeedbackTable({
                           {statusLabel(item.status)}
                         </span>
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3.5 font-inter text-xs text-[#10234B]">
+                      <td className="whitespace-nowrap px-4 py-3.5 font-inter text-xs text-[#102B50]">
                         <span className="block font-semibold">{date.date}</span>
                         <span className="mt-0.5 block text-[11px] text-[#71819A]">{date.time}</span>
                       </td>
@@ -186,7 +186,7 @@ export function FeedbackTable({
                             onClick={() => onOpenDetails(item)}
                             aria-label={`Moderate feedback from ${item.author}`}
                             title="Open moderation form"
-                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF2FF] text-[#1670F5] transition hover:bg-[#DCE9FF]"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF2FF] text-[#2878D8] transition hover:bg-[#DCE9FF]"
                           >
                             <FileEdit size={15} />
                           </button>
@@ -244,7 +244,7 @@ export function FeedbackTable({
                     />
                     <FeedbackAvatar item={item} />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-inter text-sm font-semibold text-[#10234B]">{item.author}</p>
+                      <p className="truncate font-inter text-sm font-semibold text-[#102B50]">{item.author}</p>
                       <p className="mt-0.5 truncate font-inter text-xs text-[#71819A]">
                         {item.country && <span className="mr-1">{COUNTRY_FLAGS[item.country] ?? ""}</span>}
                         {subtitle}
@@ -255,7 +255,7 @@ export function FeedbackTable({
                         type="button"
                         onClick={() => onOpenDetails(item)}
                         aria-label={`Moderate feedback from ${item.author}`}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF2FF] text-[#1670F5] transition hover:bg-[#DCE9FF]"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#EAF2FF] text-[#2878D8] transition hover:bg-[#DCE9FF]"
                       >
                         <FileEdit size={15} />
                       </button>
@@ -280,7 +280,7 @@ export function FeedbackTable({
                     )}
                     <span className="font-inter text-xs text-[#71819A]">{date.date} · {date.time}</span>
                   </div>
-                  <p className="ml-7 mt-2 line-clamp-3 font-inter text-sm leading-5 text-[#10234B]">{item.message}</p>
+                  <p className="ml-7 mt-2 line-clamp-3 font-inter text-sm leading-5 text-[#102B50]">{item.message}</p>
                 </article>
               );
             })}

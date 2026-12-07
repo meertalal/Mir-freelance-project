@@ -4,13 +4,65 @@ import {
   servicesIncludedItems,
 } from "../data/services-page.data";
 import SectionHeading from "../../../components/shared/SectionHeading";
+import SectionHeader from "../../../components/shared/SectionHeader";
 import Reveal from "../../../components/shared/Reveal";
 import {
   innerContainerClass,
   innerSectionClass,
 } from "../../../components/shared/section.styles";
 
-export default function ServicesIncluded() {
+export default function ServicesIncluded({ pricingStyle = false }: { pricingStyle?: boolean }) {
+  if (pricingStyle) {
+    return (
+      <section id="included" aria-labelledby="included-title" className="pricing-outer-surface relative overflow-x-clip px-4 py-10 scroll-mt-24 sm:px-6 sm:py-14 lg:px-8 lg:py-16 xl:px-12 xl:py-20">
+        <div className="relative z-10 mx-auto w-full max-w-[1280px]">
+          <SectionHeader
+            titleId="included-title"
+            eyebrow={servicesIncludedCopy.eyebrow}
+            title={servicesIncludedCopy.title}
+            description={servicesIncludedCopy.description}
+            className="mb-0"
+          />
+
+          <Reveal delay={80}>
+            <div className="pricing-consultation-gradient mt-7 flex flex-col gap-4 rounded-[22px] border border-[#D9E7FB] px-5 py-5 sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:rounded-[26px] sm:px-7 sm:py-6">
+              <div className="flex items-start gap-3">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#1670F5] shadow-sm ring-1 ring-[#D9E7FB]">
+                  <ShieldCheck size={18} aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="font-poppins text-sm font-semibold text-[#10234B] sm:text-base">{servicesIncludedCopy.noteTitle}</p>
+                  <p className="mt-1 max-w-3xl font-inter text-xs leading-relaxed text-[#526987] sm:text-sm">{servicesIncludedCopy.note}</p>
+                </div>
+              </div>
+              <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-white/75 px-3 py-1.5 font-inter text-xs font-semibold text-[#092F58] ring-1 ring-[#D9E7FB]">
+                <CheckCircle2 size={14} aria-hidden="true" />
+                {servicesIncludedItems.length} essentials in every plan
+              </span>
+            </div>
+          </Reveal>
+
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {servicesIncludedItems.map((item, index) => (
+              <Reveal key={item.id} delay={index * 55} className="h-full">
+                <article className="flex h-full gap-3.5 rounded-[20px] bg-white p-5 shadow-[0_8px_24px_rgba(9,47,88,0.06)] ring-1 ring-[#E2ECF9] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(9,47,88,0.1)] sm:p-6">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF5FF] text-[#1670F5] ring-1 ring-[#D9E7FB]">
+                    <CheckCircle2 size={17} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-inter text-[10px] font-semibold uppercase tracking-[0.12em] text-[#91A0B5]">Included {String(index + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-1 font-poppins text-base font-semibold leading-snug text-[#10234B]">{item.title}</h3>
+                    <p className="mt-1.5 font-inter text-[13px] leading-relaxed text-[#526987]">{item.description}</p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       id="included"

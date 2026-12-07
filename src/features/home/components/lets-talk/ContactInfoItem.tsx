@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 
-export type ContactInfoItemProps = {
+type ContactInfoItemProps = {
   label: string;
   value: string;
   href?: string;

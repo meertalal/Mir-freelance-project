@@ -6,7 +6,7 @@ import {
   type ContactPayload,
 } from "../../../../services/contact.service";
 
-export const initialContactForm: ContactPayload = {
+const initialContactForm: ContactPayload = {
   fullName: "",
   email: "",
   phone: "",
@@ -18,7 +18,7 @@ export const initialContactForm: ContactPayload = {
   countryPhone: "",
 };
 
-export type ContactFormStatus = "idle" | "loading" | "success" | "error";
+type ContactFormStatus = "idle" | "loading" | "success" | "error";
 
 /**
  * Owns contact-form state and submission only (SRP).

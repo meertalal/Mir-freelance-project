@@ -1,0 +1,905 @@
+.fiveu-page {
+  --u: clamp(1px, calc(100vw / 736), 1.55px);
+  --fiveu-bg: #f5f4f2;
+  --fiveu-ink: #171614;
+  --fiveu-muted: #6f6c68;
+  --fiveu-orange: #de5a33;
+  --fiveu-peach: #f7e7df;
+  --fiveu-navy: #232a40;
+  --fiveu-ring-size: calc(584 * var(--u));
+
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--fiveu-bg);
+  color: var(--fiveu-ink);
+  font-family: "Inter", "Open Sans", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.fiveu-stage {
+  position: relative;
+  width: calc(736 * var(--u));
+  max-width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--fiveu-bg);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Navigation                                                                 */
+/* -------------------------------------------------------------------------- */
+
+.fiveu-nav {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: calc(84 * var(--u));
+}
+
+.fiveu-nav__inner {
+  display: flex;
+  align-items: center;
+  width: 85%;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0 calc(46 * var(--u));
+}
+
+.fiveu-logo {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 28%,
+    #394363 0%,
+    #242b42 58%,
+    #1a2032 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 calc(2 * var(--u)) calc(7 * var(--u)) rgba(24, 30, 48, 0.18);
+  color: #fff;
+  font-size: calc(9 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.fiveu-logo:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 calc(4 * var(--u)) calc(12 * var(--u)) rgba(24, 30, 48, 0.24);
+}
+
+.fiveu-nav__links {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin-left: calc(20 * var(--u));
+  gap: calc(17 * var(--u));
+}
+
+.fiveu-nav__link {
+  position: relative;
+  color: #25231f;
+  font-size: calc(9 * var(--u));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.fiveu-nav__link::after {
+  content: "";
+  position: absolute;
+  right: 100%;
+  bottom: calc(-4 * var(--u));
+  left: 0;
+  height: 1px;
+  background: var(--fiveu-orange);
+  transition: right 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fiveu-nav__link:hover {
+  color: var(--fiveu-orange);
+}
+
+.fiveu-nav__link:hover::after {
+  right: 0;
+}
+
+.fiveu-nav__actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  margin-left: auto;
+  gap: calc(9 * var(--u));
+}
+
+.fiveu-news {
+  color: var(--fiveu-orange);
+  font-size: calc(8 * var(--u));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fiveu-published {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(3 * var(--u));
+  color: #2d2b28;
+  font-size: calc(8 * var(--u));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.fiveu-published svg {
+  flex: 0 0 auto;
+  width: calc(9 * var(--u));
+  height: calc(9 * var(--u));
+  transition: transform 0.3s ease;
+}
+
+.fiveu-published:hover {
+  color: var(--fiveu-orange);
+}
+
+.fiveu-published:hover svg {
+  transform: translate(1px, -1px);
+}
+
+.fiveu-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(30 * var(--u));
+  margin-left: calc(3 * var(--u));
+  padding: 0 calc(14 * var(--u));
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 calc(2 * var(--u)) calc(9 * var(--u)) rgba(35, 30, 25, 0.07),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+  color: #1b1917;
+  font-size: calc(8.5 * var(--u));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.055em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.fiveu-demo:hover {
+  transform: translateY(-1px);
+  background: #fffdfb;
+  box-shadow:
+    0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(35, 30, 25, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Hero shell                                                                 */
+/* -------------------------------------------------------------------------- */
+
+.fiveu-hero {
+  position: relative;
+  height: calc(436 * var(--u));
+  overflow: hidden;
+}
+
+.fiveu-hero__copy {
+  position: relative;
+  z-index: 5;
+  width: 48%;
+  max-width: calc(430 * var(--u));
+  padding: calc(33 * var(--u)) 0 0 calc(45 * var(--u));
+}
+
+/* -------------------------------------------------------------------------- */
+/* Hero copy                                                                  */
+/* -------------------------------------------------------------------------- */
+
+.fiveu-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: calc(5 * var(--u)) calc(9 * var(--u));
+  border-radius: 999px;
+  background: var(--fiveu-peach);
+  box-shadow: inset 0 0 0 1px rgba(178, 109, 76, 0.06);
+  color: #b26d4c;
+  font-size: calc(7.5 * var(--u));
+  font-weight: 600;
+  line-height: calc(9 * var(--u));
+  letter-spacing: 0.125em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fiveu-title {
+  max-width: calc(360 * var(--u));
+  margin: calc(8 * var(--u)) 0 0;
+  color: var(--fiveu-ink);
+  font-size: calc(30 * var(--u));
+  font-weight: 700;
+  line-height: calc(36 * var(--u));
+  letter-spacing: -0.045em;
+}
+
+.fiveu-lede {
+  max-width: calc(285 * var(--u));
+  margin: calc(8 * var(--u)) 0 0;
+  color: #3d3a36;
+  font-size: calc(12 * var(--u));
+  font-weight: 400;
+  line-height: calc(17 * var(--u));
+  letter-spacing: -0.012em;
+}
+
+.fiveu-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(28 * var(--u));
+  margin-top: calc(22 * var(--u));
+  padding: 0 calc(16 * var(--u));
+  border-radius: calc(4 * var(--u));
+  background: var(--fiveu-orange);
+  box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u))
+    rgba(222, 90, 51, 0.16);
+  color: #fff;
+  font-size: calc(8.5 * var(--u));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.fiveu-cta:hover {
+  transform: translateY(-1px);
+  background: #c94b28;
+  box-shadow: 0 calc(7 * var(--u)) calc(16 * var(--u))
+    rgba(222, 90, 51, 0.22);
+}
+
+.fiveu-team {
+  margin-top: calc(26 * var(--u));
+}
+
+.fiveu-team__label {
+  margin: 0;
+  color: #85817b;
+  font-size: calc(7 * var(--u));
+  font-weight: 600;
+  line-height: calc(9 * var(--u));
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Salesbot card                                                              */
+/* -------------------------------------------------------------------------- */
+
+.fiveu-salesbot {
+  width: calc(150 * var(--u));
+  margin-top: calc(12 * var(--u));
+  padding: calc(12 * var(--u));
+  border-radius: calc(9 * var(--u));
+  background: #fff;
+  box-shadow:
+    0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(42, 36, 30, 0.08),
+    0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(42, 36, 30, 0.04);
+}
+
+.fiveu-salesbot__title {
+  margin: 0;
+  color: #1c1a18;
+  font-size: calc(9 * var(--u));
+  font-weight: 700;
+  line-height: calc(11 * var(--u));
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.fiveu-salesbot__desc {
+  max-width: calc(120 * var(--u));
+  margin: calc(10 * var(--u)) 0 0;
+  color: #76726e;
+  font-size: calc(7 * var(--u));
+  font-weight: 400;
+  line-height: calc(10.5 * var(--u));
+  letter-spacing: -0.005em;
+}
+
+.fiveu-salesbot__tags {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  margin: calc(10 * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fiveu-salesbot__tags li {
+  padding: calc(3 * var(--u)) calc(5 * var(--u));
+  border: 1px solid #e5eaf2;
+  border-radius: 999px;
+  background: #f4f8fd;
+  color: #4b4844;
+  font-size: calc(5.5 * var(--u));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Orbital visual                                                             */
+/* -------------------------------------------------------------------------- */
+
+.fiveu-visual {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.fiveu-halo {
+  position: absolute;
+  top: calc(-70 * var(--u));
+  left: calc(50% - calc(320 * var(--u)));
+  width: calc(640 * var(--u));
+  height: calc(640 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0.18) 46%,
+    rgba(255, 255, 255, 0) 70%
+  );
+}
+
+.fiveu-orbital {
+  position: absolute;
+  top: calc(19 * var(--u));
+  left: calc(93.5% - var(--fiveu-ring-size) / 2);
+  width: var(--fiveu-ring-size);
+  height: var(--fiveu-ring-size);
+}
+
+.fiveu-ring-float {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: fiveu-ring-drift 18s ease-in-out infinite;
+}
+
+.fiveu-ring-rotate {
+  position: absolute;
+  inset: 0;
+  animation: fiveu-ring-spin 160s linear infinite;
+  will-change: transform;
+}
+
+.fiveu-ring-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Integration icons                                                          */
+/* -------------------------------------------------------------------------- */
+
+.fiveu-icon-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.fiveu-icon {
+  position: absolute;
+  width: calc(58 * var(--u));
+  height: calc(58 * var(--u));
+  transform: translate(-50%, -50%);
+}
+
+.fiveu-icon__float {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 26%,
+    #4c587e 0%,
+    #3a4569 52%,
+    #2a3350 100%
+  );
+  box-shadow:
+    inset 0 calc(1 * var(--u)) 0 rgba(255, 255, 255, 0.22),
+    0 calc(9 * var(--u)) calc(20 * var(--u)) rgba(30, 36, 58, 0.18);
+  animation: fiveu-icon-drift 8s ease-in-out infinite;
+}
+
+.fiveu-icon svg {
+  display: block;
+  width: 54%;
+  height: 54%;
+}
+
+.fiveu-icon--teams {
+  left: calc(340 * var(--u));
+  top: calc(54 * var(--u));
+}
+
+.fiveu-icon--teams .fiveu-icon__float {
+  animation-delay: -1.2s;
+}
+
+.fiveu-icon--integration {
+  left: calc(131 * var(--u));
+  top: calc(133 * var(--u));
+  width: calc(68 * var(--u));
+  height: calc(68 * var(--u));
+}
+
+.fiveu-icon--integration .fiveu-icon__float {
+  background: radial-gradient(
+    circle at 34% 26%,
+    #4f5b80 0%,
+    #3d4971 54%,
+    #2c3556 100%
+  );
+  animation-delay: -3.4s;
+  animation-duration: 9s;
+}
+
+.fiveu-icon--analytics {
+  left: calc(35 * var(--u));
+  top: calc(342 * var(--u));
+  width: calc(62 * var(--u));
+  height: calc(62 * var(--u));
+}
+
+.fiveu-icon--analytics .fiveu-icon__float {
+  background: radial-gradient(
+    circle at 34% 26%,
+    #333b52 0%,
+    #232838 58%,
+    #171b27 100%
+  );
+  box-shadow:
+    inset 0 calc(1 * var(--u)) 0 rgba(255, 255, 255, 0.14),
+    0 0 0 calc(10 * var(--u)) rgba(207, 212, 234, 0.32),
+    0 calc(10 * var(--u)) calc(24 * var(--u)) rgba(34, 40, 56, 0.22);
+  animation-delay: -5.1s;
+  animation-duration: 10s;
+}
+
+.fiveu-icon--analytics svg {
+  width: 50%;
+  height: 50%;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Stats                                                                      */
+/* -------------------------------------------------------------------------- */
+
+.fiveu-stats {
+  position: absolute;
+  left: calc(633 * var(--u));
+  top: calc(226 * var(--u));
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: calc(19 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fiveu-stat {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+}
+
+.fiveu-stat strong {
+  color: var(--fiveu-ink);
+  font-size: calc(18 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.fiveu-stat span {
+  color: #7b7975;
+  font-size: calc(7.5 * var(--u));
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Paper pattern                                                              */
+/* -------------------------------------------------------------------------- */
+
+.fiveu-paper {
+  position: absolute;
+  bottom: calc(-12 * var(--u));
+  left: calc(42 * var(--u));
+  z-index: 0;
+  width: calc(240 * var(--u));
+  height: calc(90 * var(--u));
+  color: #1c1a17;
+  opacity: 0.045;
+  pointer-events: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Motion                                                                     */
+/* -------------------------------------------------------------------------- */
+
+@keyframes fiveu-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fiveu-ring-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, calc(-11 * var(--u)), 0);
+  }
+}
+
+@keyframes fiveu-icon-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, calc(-7 * var(--u)), 0);
+  }
+}
+
+@keyframes fiveu-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(calc(10 * var(--u)));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fiveu-eyebrow,
+.fiveu-title,
+.fiveu-lede,
+.fiveu-cta,
+.fiveu-team {
+  animation: fiveu-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fiveu-title {
+  animation-delay: 0.06s;
+}
+
+.fiveu-lede {
+  animation-delay: 0.12s;
+}
+
+.fiveu-cta {
+  animation-delay: 0.18s;
+}
+
+.fiveu-team {
+  animation-delay: 0.24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fiveu-ring-float,
+  .fiveu-ring-rotate,
+  .fiveu-icon__float,
+  .fiveu-eyebrow,
+  .fiveu-title,
+  .fiveu-lede,
+  .fiveu-cta,
+  .fiveu-team {
+    animation: none;
+  }
+
+  .fiveu-logo,
+  .fiveu-nav__link::after,
+  .fiveu-published svg,
+  .fiveu-demo,
+  .fiveu-cta {
+    transition: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Responsive                                                                 */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 699px) {
+  .fiveu-stage {
+    width: 100%;
+  }
+
+  .fiveu-nav {
+    height: 68px;
+  }
+
+  .fiveu-nav__inner {
+    width: 100%;
+    padding: 0 18px;
+  }
+
+  .fiveu-nav__links,
+  .fiveu-published {
+    display: none;
+  }
+
+  .fiveu-nav__actions {
+    gap: 12px;
+  }
+
+  .fiveu-news {
+    font-size: 9px;
+  }
+
+  .fiveu-demo {
+    height: 34px;
+    padding: 0 16px;
+    font-size: 9px;
+  }
+
+  .fiveu-logo {
+    width: 34px;
+    height: 34px;
+    font-size: 10px;
+  }
+
+  .fiveu-hero {
+    height: auto;
+    padding-bottom: 8px;
+  }
+
+  .fiveu-hero__copy {
+    width: 100%;
+    max-width: none;
+    padding: 30px 20px 0;
+  }
+
+  .fiveu-eyebrow {
+    padding: 6px 12px;
+    font-size: 9.5px;
+    line-height: 1;
+    letter-spacing: 0.12em;
+  }
+
+  .fiveu-title {
+    max-width: 12ch;
+    margin-top: 14px;
+    font-size: clamp(29px, 7.6vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+
+  .fiveu-lede {
+    max-width: 330px;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .fiveu-lede br {
+    display: none;
+  }
+
+  .fiveu-cta {
+    height: 38px;
+    margin-top: 20px;
+    padding: 0 20px;
+    border-radius: 6px;
+    font-size: 10px;
+  }
+
+  .fiveu-team {
+    margin-top: 30px;
+  }
+
+  .fiveu-team__label {
+    font-size: 8px;
+    line-height: 1;
+  }
+
+  .fiveu-salesbot {
+    width: min(280px, 100%);
+    margin-top: 10px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .fiveu-salesbot__title {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .fiveu-salesbot__desc {
+    max-width: 220px;
+    margin-top: 8px;
+    font-size: 9.5px;
+    line-height: 1.5;
+  }
+
+  .fiveu-salesbot__tags {
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .fiveu-salesbot__tags li {
+    padding: 4px 7px;
+    font-size: 7px;
+  }
+
+  .fiveu-visual {
+    position: relative;
+    inset: auto;
+    height: 380px;
+    margin-top: 4px;
+  }
+
+  .fiveu-halo {
+    top: -20px;
+    left: 50%;
+    width: 440px;
+    height: 440px;
+    transform: translateX(-50%);
+  }
+
+  .fiveu-orbital {
+    top: 20px;
+    left: 50%;
+    width: min(92vw, 420px);
+    height: min(92vw, 420px);
+    transform: translateX(-50%);
+  }
+
+  .fiveu-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .fiveu-icon--teams {
+    left: 94%;
+    top: 12%;
+  }
+
+  .fiveu-icon--integration {
+    left: 7%;
+    top: 38%;
+    width: 52px;
+    height: 52px;
+  }
+
+  .fiveu-icon--analytics {
+    left: 12%;
+    top: 84%;
+    width: 48px;
+    height: 48px;
+  }
+
+  .fiveu-icon--analytics .fiveu-icon__float {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 0 0 7px rgba(207, 212, 234, 0.32),
+      0 8px 18px rgba(34, 40, 56, 0.22);
+  }
+
+  .fiveu-stats {
+    left: 68%;
+    top: 106px;
+    gap: 13px;
+  }
+
+  .fiveu-stat {
+    gap: 4px;
+  }
+
+  .fiveu-stat strong {
+    font-size: 19px;
+  }
+
+  .fiveu-stat span {
+    font-size: 8.5px;
+  }
+
+  .fiveu-paper {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .fiveu-nav__inner {
+    padding: 0 14px;
+  }
+
+  .fiveu-hero__copy {
+    padding: 24px 16px 0;
+  }
+
+  .fiveu-title {
+    font-size: 27px;
+  }
+
+  .fiveu-lede {
+    font-size: 12.5px;
+  }
+
+  .fiveu-visual {
+    height: 340px;
+  }
+
+  .fiveu-orbital {
+    top: 12px;
+    width: min(100vw, 340px);
+    height: min(100vw, 340px);
+  }
+
+  .fiveu-stats {
+    left: 63%;
+    top: 92px;
+    gap: 11px;
+  }
+
+  .fiveu-stat strong {
+    font-size: 17px;
+  }
+
+  .fiveu-icon--teams {
+    left: 92%;
+  }
+}

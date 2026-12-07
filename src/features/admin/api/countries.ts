@@ -25,4 +25,3 @@ export const listCountries = (token: string) => apiRequest<{ data: AdminCountryM
 export const createCountry = (token: string, input: CountryMarketInput) => apiRequest<{ data: AdminCountryMarket }>("/api/admin/countries", { method: "POST", token, body: input });
 export const updateCountry = (token: string, id: number, input: CountryMarketInput) => apiRequest<{ data: AdminCountryMarket }>(`/api/admin/countries/${id}`, { method: "PATCH", token, body: input });
 export const deleteCountry = (token: string, id: number) => apiRequest<{ message: string }>(`/api/admin/countries/${id}`, { method: "DELETE", token });
-export const reorderCountries = (token: string, ids: number[]) => apiRequest<{ message: string }>("/api/admin/countries/order", { method: "PATCH", token, body: { ids } });

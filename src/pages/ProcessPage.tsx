@@ -4,7 +4,6 @@ import HowWeWork from "../features/process/components/HowWeWork";
 import WhatINeed from "../features/process/components/WhatINeed";
 import EngagementOptions from "../features/process/components/EngagementOptions";
 import ProcessPaymentMilestones from "../features/process/components/ProcessPaymentMilestones";
-import ClientProof from "../features/process/components/ClientProof";
 import ProcessChangeControl from "../features/process/components/ProcessChangeControl";
 import ProcessFaq from "../features/process/components/ProcessFaq";
 import ProcessAfterLaunch from "../features/process/components/ProcessAfterLaunch";
@@ -19,7 +18,6 @@ export default function ProcessPage() {
       <WhatINeed />
       <EngagementOptions />
       <ProcessPaymentMilestones />
-      <ClientProof />
       <ProcessChangeControl />
       <ProcessFaq />
       <ProcessAfterLaunch />

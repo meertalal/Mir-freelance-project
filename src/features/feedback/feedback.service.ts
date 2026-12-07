@@ -1,6 +1,6 @@
 import { apiRequest } from "../admin/api/client";
 
-export type FeedbackSubmission = {
+type FeedbackSubmission = {
   author: string;
   email: string;
   company: string;

@@ -2,7 +2,7 @@ const API_URL = (
   (import.meta.env.VITE_API_URL as string | undefined) || ""
 ).replace(/\/+$/, "");
 
-export const TOKEN_STORAGE_KEY = "mir-talal-admin-token";
+const TOKEN_STORAGE_KEY = "mir-talal-admin-token";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -37,6 +37,18 @@ type ErrorPayload = {
 
 export function apiUrl(path: string) {
   return `${API_URL}${path}`;
+}
+
+export async function publicJson<T>(path: string): Promise<T | null> {
+  try {
+    const response = await fetch(apiUrl(path), {
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) return null;
+    return (await response.json()) as T;
+  } catch {
+    return null;
+  }
 }
 
 export async function apiRequest<T>(

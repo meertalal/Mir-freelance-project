@@ -17,37 +17,43 @@ export const innerSectionClass = `
   min-[1920px]:px-16 min-[1920px]:py-24
 `.trim();
 
+// Extend page hero sections behind the sticky navbar while keeping their content inset.
+export const pageHeroFromTopClass = `
+  -mt-[72px] pt-[112px]
+  sm:-mt-[82px] sm:pt-[138px]
+  lg:-mt-[92px] lg:pt-[156px]
+  xl:pt-[172px]
+  min-[1920px]:-mt-[100px] min-[1920px]:pt-[196px]
+  min-[2560px]:-mt-[108px] min-[2560px]:pt-[204px]
+`.trim();
+
+export const pageHeroDirectTopClass = `
+  -mt-[72px] pt-[96px]
+  sm:-mt-[82px] sm:pt-[106px]
+  lg:-mt-[92px] lg:pt-[116px]
+  xl:pt-[116px]
+  min-[1920px]:-mt-[100px] min-[1920px]:pt-[124px]
+  min-[2560px]:-mt-[108px] min-[2560px]:pt-[132px]
+`.trim();
+
+export const homePageHeroFromTopClass = `
+  -mt-[72px] pt-[92px]
+  sm:-mt-[82px] sm:pt-[102px]
+  2xl:-mt-[92px] 2xl:pt-[112px]
+  min-[1920px]:-mt-[100px] min-[1920px]:pt-[120px]
+  min-[2560px]:-mt-[108px] min-[2560px]:pt-[128px]
+`.trim();
+
+export const homePageHeroViewportClass = "min-h-[80svh] flex flex-col";
+export const pageHeroViewportClass = "min-h-svh flex flex-col";
+export const pageHeroViewportContentClass = `
+  my-auto -translate-y-[36px]
+  sm:-translate-y-[41px]
+  lg:-translate-y-[46px]
+  min-[1920px]:-translate-y-[50px]
+  min-[2560px]:-translate-y-[54px]
+`.trim();
+
 export const innerContainerClass = rail;
 
 export const contentRailClass = rail;
-
-export const pageHeroGridClass = `
-  ${rail}
-  relative z-10 grid items-start gap-10
-  md:gap-12
-  lg:grid-cols-2 lg:items-center lg:gap-12
-  xl:gap-16
-`.trim();
-
-export const pageHeroCopyClass = `
-  motion-safe:animate-page-reveal
-  relative isolate rounded-2xl bg-white/85 p-4 shadow-sm backdrop-blur-sm
-  sm:bg-white/70 sm:backdrop-blur-[2px]
-  lg:rounded-none lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none
-`.trim();
-
-export const pageHeroMediaClass = `
-  relative mx-auto w-full max-w-md
-  motion-safe:animate-page-reveal
-  lg:max-w-lg
-  min-[1920px]:max-w-xl
-`.trim();
-
-export const pageHeroTitleClass = `
-  max-w-xl font-montserrat font-bold leading-[1.08] tracking-tight text-[#10234b]
-  text-3xl sm:text-4xl lg:text-5xl 2xl:text-6xl
-`.trim();
-
-export const pageHeroDescClass = `
-  mt-4 max-w-lg font-inter text-sm leading-relaxed text-slate-700 sm:text-base
-`.trim();

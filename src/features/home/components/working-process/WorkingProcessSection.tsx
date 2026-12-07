@@ -1,95 +1,75 @@
-import { useCallback, useMemo, useState } from "react";
 import Reveal from "../../../../components/shared/Reveal";
-import { innerContainerClass } from "../../../../components/shared/section.styles";
+import SectionHeader from "../../../../components/shared/SectionHeader";
+import {
+  innerContainerClass,
+  innerSectionClass,
+} from "../../../../components/shared/section.styles";
 import {
   workingProcessCopy,
   workingProcessSteps,
+  type WorkingProcessStep,
 } from "../../data/working-process.data";
-import ProcessCardStack from "./ProcessCardStack";
-import ProcessOrbitTrack from "./ProcessOrbitTrack";
-import { getProcessTags } from "./working-process.tags";
 
+function WorkProcessStepItem({ step, title, description, Icon }: WorkingProcessStep) {
+  return (
+    <li className="group flex flex-col items-center text-center">
+      <div className="relative z-[1] inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1670F5] to-[#092f58] text-white ring-8 ring-[#F7FAFF] shadow-[0_12px_28px_rgba(22,112,245,0.24)] transition-transform duration-300 group-hover:-translate-y-1">
+        <Icon size={30} strokeWidth={1.9} aria-hidden="true" />
+        <span className="absolute -right-1 -top-1 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#F7FAFF] bg-[#092F58] font-inter text-[11px] font-bold tabular-nums text-white shadow-xs">
+          {step}
+        </span>
+      </div>
+
+      <h3 className="mt-5 font-montserrat text-lg font-bold leading-snug text-[#10234B]">
+        {title}
+      </h3>
+      <p className="mt-2 max-w-[16rem] font-inter text-sm leading-relaxed text-[#526987]">
+        {description}
+      </p>
+    </li>
+  );
+}
+
+/**
+ * Working Process — out of outer card, matching site SectionHeader and blue/navy theme.
+ */
 export default function WorkingProcessSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const steps = useMemo(
-    () =>
-      workingProcessSteps.map((step) => ({
-        ...step,
-        tags: getProcessTags(step),
-      })),
-    [],
-  );
-
-  const orbitItems = useMemo(
-    () =>
-      steps.map((step, index) => ({
-        id: step.id,
-        Icon: step.Icon,
-        // Spread along upper-right arc like the reference
-        angle: -10 + index * 48,
-      })),
-    [steps],
-  );
-
-  const onSelect = useCallback((index: number) => {
-    setActiveIndex(index);
-  }, []);
-
   return (
     <section
       id="process"
-      data-no-reveal
       aria-labelledby="working-process-title"
-      className="
-        relative isolate w-full overflow-hidden bg-[#F5F5F5]
-        px-4 py-12
-        sm:px-6 sm:py-14
-        lg:px-10 lg:py-16
-        xl:px-14 xl:py-20
+      className={`
+        ${innerSectionClass}
+        bg-[#F7FAFF]
         2xl:px-16
-      "
+        min-[1920px]:px-20
+        min-[2560px]:px-24
+      `}
     >
       <div className={`relative z-10 ${innerContainerClass}`}>
-        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-6 xl:gap-10">
-          {/* Left: copy + Salesbot-style stack */}
-          <div className="relative z-[1] min-w-0">
-            <Reveal direction="up">
-              <p className="inline-flex rounded-md bg-[#F8E4D8] px-2.5 py-1 font-montserrat text-[10px] font-bold uppercase tracking-[0.12em] text-[#C45C3A]">
-                {workingProcessCopy.eyebrow}
-              </p>
-              <h2
-                id="working-process-title"
-                className="
-                  mt-4 max-w-lg font-montserrat text-[2rem] font-bold leading-[1.1]
-                  tracking-tight text-[#111111]
-                  sm:text-[2.5rem] lg:text-[2.75rem]
-                "
-              >
-                {workingProcessCopy.title}
-              </h2>
-              <p className="mt-4 max-w-md font-inter text-sm leading-relaxed text-[#6B6B6B] sm:text-[15px]">
-                {workingProcessCopy.description}
-              </p>
-            </Reveal>
+        <Reveal className="[&>header]:mb-0">
+          <SectionHeader
+            titleId="working-process-title"
+            eyebrow={workingProcessCopy.eyebrow}
+            title={workingProcessCopy.title}
+            description={workingProcessCopy.description}
+          />
+        </Reveal>
 
-            <Reveal delay={100} direction="down" className="mt-10 sm:mt-12">
-              <ProcessCardStack
-                steps={steps}
-                activeIndex={activeIndex}
-                onSelect={onSelect}
-              />
-            </Reveal>
-          </div>
-
-          {/* Right: orbit track */}
-          <Reveal delay={120} direction="up" className="relative min-w-0 lg:-mr-6 xl:-mr-10">
-            <ProcessOrbitTrack
-              items={orbitItems}
-              activeId={steps[activeIndex]?.id}
+        <Reveal delay={100}>
+          <div className="relative mt-10 sm:mt-12 lg:mt-14">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-[12.5%] top-10 hidden h-px bg-[#D6E4F7] lg:block"
             />
-          </Reveal>
-        </div>
+
+            <ol className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 xl:gap-8">
+              {workingProcessSteps.map((item) => (
+                <WorkProcessStepItem key={item.id} {...item} />
+              ))}
+            </ol>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

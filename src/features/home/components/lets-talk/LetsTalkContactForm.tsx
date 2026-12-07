@@ -1,13 +1,15 @@
-import type { SelectHTMLAttributes } from "react";
-import { ArrowRight, ChevronDown, LoaderCircle } from "lucide-react";
+import type { ChangeEvent, ReactNode, SelectHTMLAttributes } from "react";
+import { ArrowRight, LoaderCircle } from "lucide-react";
+import { AppSelect } from "../../../../components/ui/AppSelect";
+import { optionsFromNodes } from "../../../../components/ui/selectOptions";
 import CountrySearchSelect from "./CountrySearchSelect";
-import LetsTalkField, {
+import LetsTalkField from "./LetsTalkField";
+import {
   letsTalkCountryTriggerClass,
   letsTalkFieldClass,
   letsTalkLabelClass,
   letsTalkTextareaClass,
-} from "./LetsTalkField";
-import { letsTalkSelectClass } from "./lets-talk.styles";
+} from "./lets-talk.styles";
 import { useProjectStartForm } from "./useProjectStartForm";
 import {
   budgetRanges,
@@ -17,19 +19,22 @@ import {
 
 function SelectControl({
   children,
-  ...props
-}: SelectHTMLAttributes<HTMLSelectElement>) {
+  value,
+  name,
+  required,
+  onChange,
+  "aria-label": ariaLabel,
+}: SelectHTMLAttributes<HTMLSelectElement> & { children?: ReactNode }) {
   return (
-    <div className="relative min-w-0">
-      <select {...props} className={letsTalkSelectClass}>
-        {children}
-      </select>
-      <ChevronDown
-        size={15}
-        aria-hidden="true"
-        className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#6B849F]"
-      />
-    </div>
+    <AppSelect
+      label={ariaLabel || name || "Select"}
+      name={name}
+      required={required}
+      value={String(value ?? "")}
+      onChange={(next) => onChange?.({ target: { value: next } } as ChangeEvent<HTMLSelectElement>)}
+      options={optionsFromNodes(children)}
+      triggerClassName="flex min-h-12 w-full items-center justify-between gap-2 rounded-full border-0 bg-white px-5 text-left font-inter text-[15px] text-[#10234b] outline-none transition focus-visible:ring-[3px] focus-visible:ring-[#1670F5]/15"
+    />
   );
 }
 
@@ -53,10 +58,10 @@ export default function LetsTalkContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="h-full rounded-[1.35rem] bg-[#EEF4FB] p-6 sm:p-7 lg:p-8"
+      className="h-full rounded-[1.35rem] bg-[#EEF4FB] p-6 max-[420px]:p-4 sm:p-7 lg:p-8"
       aria-label="Contact form"
     >
-      <div className="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-5 gap-y-3 min-[480px]:grid-cols-2">
         <LetsTalkField label="Full Name" required>
           <input
             required
@@ -157,8 +162,8 @@ export default function LetsTalkContactForm() {
 
         <fieldset className="min-w-0 min-[480px]:col-span-2">
           <legend className={letsTalkLabelClass}>Phone Number</legend>
-          <div className="flex min-w-0 flex-col gap-2.5 min-[480px]:flex-row">
-            <div className="min-w-0 min-[480px]:w-[36%]">
+          <div className="grid min-w-0 grid-cols-1 gap-2.5 min-[480px]:grid-cols-[1fr_3fr]">
+            <div className="min-w-0">
               <CountrySearchSelect
                 id="lets-talk-phone-country"
                 value={phoneCountry}
@@ -177,7 +182,7 @@ export default function LetsTalkContactForm() {
               aria-label="Phone number"
               value={form.phone}
               onChange={(event) => updateField("phone", event.target.value)}
-              className={`${letsTalkFieldClass} min-w-0 min-[480px]:flex-1`}
+              className={`${letsTalkFieldClass} min-w-0`}
               placeholder="Enter Your Phone Number"
               autoComplete="tel"
             />
@@ -203,12 +208,13 @@ export default function LetsTalkContactForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="
-          group mt-7 inline-flex min-h-12 items-center justify-center gap-2
+        className={`
+          group mt-4 inline-flex min-h-12 items-center justify-center gap-2
           rounded-full bg-[#092f58] px-7 font-inter text-sm font-semibold text-white
           transition duration-200 hover:bg-[#0f3d6e]
           disabled:cursor-not-allowed disabled:opacity-70
-        "
+          max-[767px]:w-full
+        `}
       >
         {status === "loading" ? (
           <>

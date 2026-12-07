@@ -12,7 +12,7 @@ export type ContactPayload = {
   subject?: string;
 };
 
-export type ContactResult = {
+type ContactResult = {
   ok: boolean;
   message: string;
 };

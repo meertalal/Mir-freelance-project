@@ -9,7 +9,7 @@ import {
 
 export default function HowWeWork() {
   return (
-    <section className={`${innerSectionClass} bg-white`}>
+    <section id="how-we-work" className={`${innerSectionClass} bg-white`}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full bg-[#EAF2FF] blur-3xl"

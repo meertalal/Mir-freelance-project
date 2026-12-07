@@ -8,6 +8,7 @@
   --font-playfair: "Playfair Display", serif;
   --font-open-sans: "Open Sans", sans-serif;
   --font-lato: "Lato", sans-serif;
+  --font-sora: "Sora", sans-serif;
   --font-georgia: Georgia, serif;
 }
 
@@ -26,6 +27,13 @@ body {
   min-width: 320px;
   min-height: 100vh;
   font-family: var(--font-open-sans);
+  background-color: #F5F4F2;
+}
+
+@media (min-width: 1025px) {
+  #hero-title.home-hero-title {
+    font-size: clamp(3.5rem, 3.75vw, 3.75rem);
+  }
 }
 
 * {

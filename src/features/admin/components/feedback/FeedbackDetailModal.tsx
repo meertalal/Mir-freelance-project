@@ -72,7 +72,7 @@ export function FeedbackDetailModal({
     onSaveNote();
   };
 
-  return createPortal(
+  const modal = (
     <div
       className="fixed inset-0 z-[70] flex items-end justify-center bg-[#092F58]/55 p-0 backdrop-blur-sm sm:items-center sm:p-5"
       onMouseDown={(event) => {
@@ -87,11 +87,11 @@ export function FeedbackDetailModal({
       >
         <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#E6EEF9] bg-white/95 px-5 py-4 backdrop-blur sm:px-7">
           <div>
-            <p className="font-playfair text-[11px] font-bold uppercase tracking-[.15em] text-[#1670F5]">
+            <p className="font-inter text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2878D8]">
               Feedback moderation
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-2.5">
-              <h2 id="feedback-modal-title" className="font-montserrat text-xl font-bold text-[#10234B]">
+              <h2 id="feedback-modal-title" className="font-sora text-xl font-bold text-[#102B50]">
                 {item.author}
               </h2>
               <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold ring-1 ring-inset ${statusClass(item.status)}`}>
@@ -118,7 +118,7 @@ export function FeedbackDetailModal({
             <div className="flex items-start gap-3">
               <FeedbackAvatar item={item} large />
               <div className="min-w-0">
-                <p className="font-montserrat text-sm font-bold text-[#10234B]">{item.author}</p>
+                <p className="font-sora text-sm font-bold text-[#102B50]">{item.author}</p>
                 <p className="mt-0.5 font-inter text-xs text-[#526580]">
                   {item.country && <span className="mr-1">{COUNTRY_FLAGS[item.country] ?? ""}</span>}
                   {roleCompany || item.country || "Client feedback"}
@@ -129,7 +129,7 @@ export function FeedbackDetailModal({
               </div>
             </div>
             <div className="text-left font-inter text-xs text-[#526580] sm:text-right">
-              <p className="font-semibold text-[#10234B]">{createdMeta.date}</p>
+              <p className="font-semibold text-[#102B50]">{createdMeta.date}</p>
               <p className="mt-0.5 text-[#71819A]">{createdMeta.time}</p>
             </div>
           </div>
@@ -138,19 +138,19 @@ export function FeedbackDetailModal({
             <p className="font-inter text-[11px] font-bold uppercase tracking-[0.1em] text-[#71819A]">
               Feedback Message
             </p>
-            <p className="mt-2 font-inter text-sm leading-6 text-[#10234B]">{item.message}</p>
+            <p className="mt-2 font-inter text-sm leading-6 text-[#102B50]">{item.message}</p>
           </div>
 
           <dl className="grid gap-3 rounded-2xl border border-[#E6EEF9] bg-[#F7FAFF] p-4 text-xs sm:grid-cols-2">
             <div>
               <dt className="font-inter font-semibold text-[#71819A]">Service</dt>
-              <dd className="mt-0.5 font-inter font-semibold text-[#10234B]">{item.service_title || "General"}</dd>
+              <dd className="mt-0.5 font-inter font-semibold text-[#102B50]">{item.service_title || "General"}</dd>
             </div>
             <div>
               <dt className="font-inter font-semibold text-[#71819A]">Email</dt>
-              <dd className="mt-0.5 truncate font-inter font-semibold text-[#10234B]">
+              <dd className="mt-0.5 truncate font-inter font-semibold text-[#102B50]">
                 {item.email ? (
-                  <a href={`mailto:${item.email}`} className="text-[#1670F5] hover:underline">
+                  <a href={`mailto:${item.email}`} className="text-[#2878D8] hover:underline">
                     {item.email}
                   </a>
                 ) : (
@@ -160,16 +160,16 @@ export function FeedbackDetailModal({
             </div>
             <div>
               <dt className="font-inter font-semibold text-[#71819A]">Role / Company</dt>
-              <dd className="mt-0.5 font-inter font-semibold text-[#10234B]">{roleCompany || "Not provided"}</dd>
+              <dd className="mt-0.5 font-inter font-semibold text-[#102B50]">{roleCompany || "Not provided"}</dd>
             </div>
             <div>
               <dt className="font-inter font-semibold text-[#71819A]">Source</dt>
-              <dd className="mt-0.5 font-inter font-semibold capitalize text-[#10234B]">{item.source.replaceAll("_", " ")}</dd>
+              <dd className="mt-0.5 font-inter font-semibold capitalize text-[#102B50]">{item.source.replaceAll("_", " ")}</dd>
             </div>
             {reviewedMeta && (
               <div className="sm:col-span-2 border-t border-[#E6EEF9] pt-2.5">
                 <dt className="font-inter font-semibold text-[#71819A]">Last Reviewed</dt>
-                <dd className="mt-0.5 font-inter font-semibold text-[#10234B]">{reviewedMeta.date} · {reviewedMeta.time}</dd>
+                <dd className="mt-0.5 font-inter font-semibold text-[#102B50]">{reviewedMeta.date} · {reviewedMeta.time}</dd>
               </div>
             )}
           </dl>
@@ -181,10 +181,10 @@ export function FeedbackDetailModal({
                 type="button"
                 disabled={isWorking || converting}
                 onClick={() => onModerate(item, "approved")}
-                className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-3 font-inter text-sm font-bold transition disabled:opacity-50 ${
+                className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-3 font-inter text-sm font-semibold transition disabled:opacity-50 ${
                   item.status === "approved"
                     ? "bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-600/20"
-                    : "bg-[#092F58] text-white shadow-[0_8px_18px_rgba(9,47,88,0.18)] hover:bg-[#12427A]"
+                    : "bg-[#102B50] text-white shadow-[0_6px_18px_rgba(9,47,88,0.18)] hover:bg-[#2878D8]"
                 }`}
               >
                 <Check size={16} /> Approve
@@ -193,7 +193,7 @@ export function FeedbackDetailModal({
                 type="button"
                 disabled={isWorking || converting}
                 onClick={() => onModerate(item, "rejected", reason)}
-                className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-3 font-inter text-sm font-bold transition disabled:opacity-50 ${
+                className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border px-3 font-inter text-sm font-bold transition disabled:opacity-50 ${
                   item.status === "rejected"
                     ? "border-rose-600 bg-rose-600 text-white shadow-sm"
                     : "border-rose-200 bg-white text-rose-600 hover:bg-rose-50"
@@ -205,7 +205,7 @@ export function FeedbackDetailModal({
                 type="button"
                 disabled={isWorking || converting}
                 onClick={() => onModerate(item, "flagged", reason)}
-                className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-3 font-inter text-sm font-bold transition disabled:opacity-50 ${
+                className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border px-3 font-inter text-sm font-bold transition disabled:opacity-50 ${
                   item.status === "flagged"
                     ? "border-orange-500 bg-orange-500 text-white shadow-sm"
                     : "border-[#D6E4F7] bg-white text-[#344968] hover:bg-[#F6FAFF]"
@@ -220,7 +220,7 @@ export function FeedbackDetailModal({
                 type="button"
                 disabled={converting || isWorking}
                 onClick={onConvert}
-                className="mt-2.5 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-[#D1E2FF] bg-[#EAF2FF] px-3 font-inter text-sm font-semibold text-[#1670F5] transition hover:bg-[#DCE9FF] disabled:opacity-50"
+                className="mt-2.5 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full border border-[#D1E2FF] bg-[#EAF2FF] px-3 font-inter text-sm font-semibold text-[#2878D8] transition hover:bg-[#DCE9FF] disabled:opacity-50"
               >
                 <Quote size={15} />
                 {converting ? "Converting…" : "Convert to Testimonial"}
@@ -229,7 +229,7 @@ export function FeedbackDetailModal({
             {alreadyConvertedId !== null && (
               <Link
                 to="/admin/testimonials"
-                className="mt-2.5 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 font-inter text-sm font-semibold text-emerald-700 transition hover:bg-emerald-100"
+                className="mt-2.5 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 font-inter text-sm font-semibold text-emerald-700 transition hover:bg-emerald-100"
               >
                 <Quote size={15} />
                 Linked Testimonial #{alreadyConvertedId} · Open Testimonials
@@ -287,7 +287,9 @@ export function FeedbackDetailModal({
           </div>
         </form>
       </section>
-    </div>,
-    document.body,
+    </div>
   );
+
+  if (typeof document === "undefined") return modal;
+  return createPortal(modal, document.body);
 }
