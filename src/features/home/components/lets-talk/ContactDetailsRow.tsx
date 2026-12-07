@@ -6,6 +6,12 @@ import { useSiteSettings } from "../../../site-settings/useSiteSettings";
 export default function ContactDetailsRow() {
   const settings = useSiteSettings();
 
+  const phoneExtMatch = settings.phone.match(/ext[.\- ]?(\d+)/i);
+  const mainPhone = settings.phone.replace(/[^\d+]/g, "");
+  const phoneHref = phoneExtMatch
+    ? `tel:${mainPhone};ext=${phoneExtMatch[1]}`
+    : `tel:${mainPhone}`;
+
   const contactInfo = [
     {
       id: "email",
@@ -24,7 +30,7 @@ export default function ContactDetailsRow() {
       id: "phone",
       label: "Phone",
       value: settings.phone,
-      href: `tel:${settings.phone.replace(/[^\d+]/g, "")}`,
+      href: phoneHref,
       Icon: letsTalkContactInfo[2].Icon,
     },
   ];
