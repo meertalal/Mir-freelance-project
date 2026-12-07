@@ -1,229 +1,323 @@
-import { useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { innerContainerClass, innerSectionClass } from "../../../../components/shared/section.styles";
-import Reveal from "../../../../components/shared/Reveal";
 import { techToolCategories, techToolsCopy } from "../../data/tech-tools.data";
 import "./tech-tools.css";
 
-export default function TechToolsSection() {
-  const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
-  const toolCount = techToolCategories.reduce(
-    (total, category) => total + category.tools.length,
-    0,
-  );
-  const activeCategory = techToolCategories[activeCategoryIndex] ?? techToolCategories[0];
+const tools = techToolCategories.flatMap((category, categoryIndex) =>
+  category.tools.map((tool) => ({
+    ...tool,
+    categoryId: category.id,
+    categoryTitle: category.title,
+    categoryIndex,
+  })),
+);
 
-  const changeCategory = (direction: -1 | 1) => {
-    setActiveCategoryIndex((current) => (
-      current + direction + techToolCategories.length
-    ) % techToolCategories.length);
-  };
+const outerTools = tools.slice(0, 14);
+const innerTools = tools.slice(14);
+
+const stats = [
+  { value: String(tools.length), label: "Tools in the stack" },
+  { value: String(techToolCategories.length), label: "Practice areas" },
+  { value: "100+", label: "Projects delivered" },
+] as const;
+
+type OrbitTool = (typeof tools)[number];
+
+function OrbitRing({
+  items,
+  radiusPercent,
+  ringClass,
+  faceClass,
+  activeCategoryId,
+  onSelectCategory,
+  nodeSizeClass,
+}: {
+  items: OrbitTool[];
+  radiusPercent: number;
+  ringClass: string;
+  faceClass: string;
+  activeCategoryId: string;
+  onSelectCategory: (index: number) => void;
+  nodeSizeClass: string;
+}) {
+  return (
+    <div className={`${ringClass} absolute inset-0`}>
+      {items.map((tool, index) => {
+        const angle = (index / items.length) * Math.PI * 2;
+        const left = 50 + Math.sin(angle) * radiusPercent;
+        const top = 50 - Math.cos(angle) * radiusPercent;
+        const isHighlighted = tool.categoryId === activeCategoryId;
+
+        return (
+          <div
+            key={tool.id}
+            className={`absolute -translate-x-1/2 -translate-y-1/2 ${nodeSizeClass}`}
+            style={{ left: `${left}%`, top: `${top}%` }}
+          >
+            <div className={`${faceClass} h-full w-full`}>
+              <button
+                type="button"
+                onClick={() => onSelectCategory(tool.categoryIndex)}
+                title={`${tool.name} (${tool.categoryTitle})`}
+                aria-label={`${tool.name} — ${tool.categoryTitle}`}
+                className={[
+                  "grid h-full w-full place-items-center rounded-full border bg-white p-1.5 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8] sm:p-2",
+                  isHighlighted
+                    ? "scale-110 border-[#2878D8] shadow-[0_12px_28px_rgba(40,120,216,0.28)] ring-4 ring-[#2878D8]/15"
+                    : "border-[#DCE8F8] shadow-[0_8px_22px_rgba(16,43,80,0.1)] hover:scale-105 hover:border-[#9CC3F6] hover:shadow-[0_12px_26px_rgba(16,43,80,0.16)]",
+                ].join(" ")}
+              >
+                {tool.image ? (
+                  <img
+                    src={tool.image}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="h-[78%] w-[78%] object-contain"
+                  />
+                ) : (
+                  <span className="font-sora text-xs font-bold text-[#102B50]">
+                    {tool.name.slice(0, 2)}
+                  </span>
+                )}
+              </button>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export default function TechToolsSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const active = techToolCategories[activeIndex] ?? techToolCategories[0];
+  const ActiveIcon = active.Icon;
+
+  const goPrev = () =>
+    setActiveIndex(
+      (current) => (current - 1 + techToolCategories.length) % techToolCategories.length,
+    );
+  const goNext = () =>
+    setActiveIndex((current) => (current + 1) % techToolCategories.length);
+
+  useEffect(() => {
+    if (paused || techToolCategories.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % techToolCategories.length);
+    }, 3600);
+
+    return () => window.clearInterval(timer);
+  }, [paused]);
 
   return (
     <section
       id="tech-tools"
       aria-labelledby="tech-tools-title"
-      className={`${innerSectionClass} scroll-mt-20 bg-[#F7FAFF] sm:scroll-mt-24`}
+      className="relative isolate scroll-mt-20 overflow-hidden bg-[linear-gradient(180deg,#F7FAFF_0%,#F3F8FF_100%)] px-4 py-12 min-[480px]:px-5 sm:scroll-mt-24 sm:px-6 sm:py-16 lg:px-8 lg:py-20 xl:px-12 xl:py-24"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
     >
-      <div className={innerContainerClass}>
-        <Reveal>
-          <div
-            className="relative isolate overflow-hidden rounded-[1.5rem] bg-[#08294D] px-5 py-8 shadow-[0_30px_80px_-30px_rgba(8,41,77,0.55)] ring-1 ring-inset ring-white/10 sm:rounded-[2rem] sm:px-8 sm:py-10 lg:px-11 lg:py-12"
-            style={{
-              backgroundImage:
-                "radial-gradient(960px 460px at 88% -12%, rgba(22,112,245,0.42), transparent 62%), radial-gradient(760px 420px at -6% 112%, rgba(125,211,252,0.16), transparent 58%)",
-            }}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[12%] top-12 -z-10 h-72 w-72 rounded-full bg-[#DCEBFF]/70 blur-3xl"
+      />
+
+      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-10 xl:max-w-[1440px] xl:grid-cols-[minmax(0,32rem)_minmax(22rem,1fr)_10.5rem] xl:gap-8 2xl:max-w-[1600px]">
+        <div className="relative z-10 min-w-0">
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#2878D8]" />
+            <p className="font-inter text-xs font-semibold uppercase tracking-[0.16em] text-[#2878D8]">
+              {techToolsCopy.eyebrow}
+            </p>
+          </div>
+          <h2
+            id="tech-tools-title"
+            className="mt-3 max-w-xl font-sora text-2xl font-bold leading-tight tracking-[-0.025em] text-[#102B50] min-[480px]:text-3xl lg:text-4xl xl:text-[42px]"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-0"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.09) 1px, transparent 0)",
-                backgroundSize: "24px 24px",
-                maskImage: "linear-gradient(180deg, black 0%, transparent 85%)",
-                WebkitMaskImage: "linear-gradient(180deg, black 0%, transparent 85%)",
-              }}
-            />
+            {techToolsCopy.title}
+          </h2>
+          <p className="mt-3 max-w-md font-inter text-xs leading-6 text-[#526987] min-[480px]:text-sm lg:text-base">
+            {techToolsCopy.description}
+          </p>
+          <Link
+            to="/contact"
+            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#102B50] px-6 font-inter text-sm font-semibold text-white shadow-[0_8px_22px_rgba(16,43,80,0.18)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#2878D8]"
+          >
+            Contact us
+            <ArrowRight aria-hidden="true" size={16} />
+          </Link>
 
-            <header className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
-              <div className="max-w-2xl">
-                <div className="flex items-center gap-3">
-                  <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#7DD3FC] sm:w-10" />
-                  <p className="font-playfair text-[11px] font-bold uppercase tracking-[0.14em] text-[#93C5FD] sm:text-xs sm:tracking-[0.16em]">
-                    {techToolsCopy.eyebrow}
-                  </p>
-                </div>
-
-                <h2
-                  id="tech-tools-title"
-                  className="mt-3 font-montserrat text-2xl font-bold leading-tight tracking-tight text-white min-[480px]:text-3xl sm:text-[34px] lg:text-[40px]"
-                >
-                  {techToolsCopy.title}
-                </h2>
-
-                <p className="mt-3 max-w-xl font-inter text-sm leading-relaxed text-[#B9D1EC] sm:text-base">
-                  {techToolsCopy.description}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.07] px-4 py-2 font-inter text-xs font-medium text-[#C9DCF2] backdrop-blur-sm">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#7DD3FC]" />
-                  {toolCount} tools · {techToolCategories.length} categories
-                </span>
-                <Link
-                  to="/contact"
-                  className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 font-inter text-sm font-bold text-[#092F58] shadow-lg transition hover:-translate-y-0.5 hover:bg-[#EAF2FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08294D]"
-                >
-                  Start a conversation
-                  <ArrowRight
-                    aria-hidden="true"
-                    size={15}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
+          <div className="mt-9 flex items-center justify-between max-w-sm">
+            <p className="font-inter text-[11px] font-bold uppercase tracking-[0.16em] text-[#092F58]">
+              The stack
+            </p>
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Tech stack categories">
+              {techToolCategories.map((category, index) => {
+                const isActive = index === activeIndex;
+                return (
+                  <button
+                    key={category.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={category.title}
+                    onClick={() => setActiveIndex(index)}
+                    className={[
+                      "h-2 rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8]",
+                      isActive ? "w-6 bg-[#2878D8]" : "w-2 bg-[#C8DCF5] hover:bg-[#93B9EC]",
+                    ].join(" ")}
                   />
-                </Link>
-              </div>
-            </header>
-
-            <div className="relative z-10 mt-8 grid gap-5 lg:grid-cols-12 lg:items-stretch lg:gap-6">
-              <div role="tablist" aria-label="Technology categories" className="grid gap-2.5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-                {techToolCategories.map((category, index) => {
-                  const Icon = category.Icon;
-                  const active = index === activeCategoryIndex;
-                  return (
-                    <button
-                      key={category.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setActiveCategoryIndex(index)}
-                      className={`group flex w-full items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition ${
-                        active
-                          ? "border-white bg-white text-[#10234B] shadow-[0_14px_32px_rgba(4,21,43,0.35)]"
-                          : "border-white/12 bg-white/[0.06] text-white hover:border-white/25 hover:bg-white/[0.11]"
-                      }`}
-                    >
-                      <span
-                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition ${
-                          active
-                            ? "bg-[#EAF2FF] text-[#1670F5]"
-                            : "bg-white/10 text-[#93C5FD] group-hover:bg-white/15"
-                        }`}
-                      >
-                        <Icon size={19} aria-hidden="true" />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className={`truncate font-montserrat text-sm font-bold ${active ? "text-[#10234B]" : "text-white"}`}>
-                          {category.title}
-                        </p>
-                        <p className={`mt-0.5 truncate font-inter text-xs ${active ? "text-[#526580]" : "text-[#A9C4E4]"}`}>
-                          {category.tools.map((tool) => tool.name).join(" · ")}
-                        </p>
-                      </div>
-                      <span
-                        className={`shrink-0 rounded-lg px-2 py-1 font-inter text-[11px] font-bold tabular-nums ${
-                          active ? "bg-[#EAF2FF] text-[#092F58]" : "bg-white/10 text-[#C9DCF2]"
-                        }`}
-                      >
-                        {category.tools.length}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {activeCategory && (
-                <div
-                  key={activeCategory.id}
-                  role="tabpanel"
-                  className="tech-category-detail flex flex-col justify-between rounded-2xl border border-[#DCE8F8] bg-white p-5 shadow-2xl sm:p-7 lg:col-span-7"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E6EEF9] pb-4">
-                      <div>
-                        <p className="font-inter text-[11px] font-bold uppercase tracking-[0.14em] text-[#1670F5]">
-                          Category {activeCategoryIndex + 1} of {techToolCategories.length}
-                        </p>
-                        <h3 className="mt-1 font-montserrat text-xl font-bold text-[#10234B] sm:text-2xl">
-                          {activeCategory.title}
-                        </h3>
-                        <p className="mt-1.5 font-inter text-sm leading-6 text-[#526580]">
-                          {activeCategory.description}
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          aria-label="Previous technology category"
-                          onClick={() => changeCategory(-1)}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#D6E4F7] bg-[#F7FAFF] text-[#10234B] transition hover:border-[#1670F5]/40 hover:bg-[#EAF2FF]"
-                        >
-                          <ChevronLeft size={17} />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label="Next technology category"
-                          onClick={() => changeCategory(1)}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#D6E4F7] bg-[#F7FAFF] text-[#10234B] transition hover:border-[#1670F5]/40 hover:bg-[#EAF2FF]"
-                        >
-                          <ChevronRight size={17} />
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                      {activeCategory.tools.map((tool, index) => (
-                        <div
-                          key={tool.id}
-                          style={{ animationDelay: `${index * 60}ms` }}
-                          className="tech-orbit-enter group flex items-center gap-3.5 rounded-2xl border border-[#DCE8F8] bg-[#F7FAFF] p-4 transition duration-300 hover:-translate-y-0.5 hover:border-[#B8D3F6] hover:bg-white hover:shadow-[0_12px_28px_rgba(9,47,88,0.08)]"
-                        >
-                          <span
-                            className="inline-flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl border border-[#DCE8F8] p-2.5 shadow-xs transition-transform duration-300 group-hover:scale-105"
-                            style={{ backgroundColor: tool.bg }}
-                          >
-                            {tool.image ? (
-                              <img
-                                src={tool.image}
-                                alt={tool.name}
-                                loading="lazy"
-                                decoding="async"
-                                className="h-full w-full object-contain"
-                              />
-                            ) : (
-                              <span className="font-montserrat text-sm font-bold" style={{ color: tool.color }}>
-                                {tool.name.slice(0, 2)}
-                              </span>
-                            )}
-                          </span>
-                          <div className="min-w-0">
-                            <p className="truncate font-montserrat text-sm font-bold text-[#10234B] sm:text-base">
-                              {tool.name}
-                            </p>
-                            <p className="mt-0.5 truncate font-inter text-xs text-[#526580]">
-                              {activeCategory.title}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E6EEF9] bg-[#F7FAFF] px-4 py-3">
-                    <span className="font-inter text-xs font-medium text-[#526580]">
-                      Production-proven stack for fast, secure delivery
-                    </span>
-                    <span className="font-montserrat text-xs font-bold text-[#092F58]">
-                      {toolCount} Total Technologies
-                    </span>
-                  </div>
-                </div>
-              )}
+                );
+              })}
             </div>
           </div>
-        </Reveal>
+
+          <div className="relative mt-3 w-full max-w-sm">
+            <div aria-hidden="true" className="absolute left-3 top-3 h-full w-full rounded-2xl border border-[#D6E4F7] bg-white/75" />
+            <div aria-hidden="true" className="absolute left-1.5 top-1.5 h-full w-full rounded-2xl border border-[#E1EAF6] bg-white" />
+            <article className="relative flex h-[256px] flex-col rounded-2xl border border-[#DCE8F8] bg-white p-5 shadow-[0_18px_44px_rgba(9,47,88,0.08)] sm:h-[236px]">
+              <div className="flex min-h-[2.5rem] items-center justify-between gap-2.5">
+                <div key={active.id} className="tech-card-reveal flex min-w-0 items-center gap-2.5">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#2878D8]">
+                    <ActiveIcon size={17} strokeWidth={1.9} aria-hidden="true" />
+                  </span>
+                  <h3 className="font-sora text-sm font-bold leading-snug text-[#102B50]">
+                    {active.title}
+                  </h3>
+                </div>
+
+                <div className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#DCE8F8] bg-[#F5F9FF] p-1 shadow-[0_2px_8px_rgba(16,43,80,0.05)]">
+                  <button
+                    type="button"
+                    onClick={goPrev}
+                    aria-label="Previous stack category"
+                    className="group inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#102B50] shadow-[0_1px_4px_rgba(16,43,80,0.08)] transition-all duration-200 hover:bg-[#2878D8] hover:text-white hover:shadow-[0_4px_10px_rgba(40,120,216,0.28)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8]"
+                  >
+                    <ArrowLeft
+                      size={14}
+                      strokeWidth={2.2}
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:-translate-x-0.5"
+                    />
+                  </button>
+                  <span className="min-w-[2.4rem] px-0.5 text-center font-inter text-[11px] font-semibold tabular-nums text-[#7C93B0]">
+                    <span className="text-[#102B50]">
+                      {String(activeIndex + 1).padStart(2, "0")}
+                    </span>
+                    /{String(techToolCategories.length).padStart(2, "0")}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    aria-label="Next stack category"
+                    className="group inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#102B50] shadow-[0_1px_4px_rgba(16,43,80,0.08)] transition-all duration-200 hover:bg-[#2878D8] hover:text-white hover:shadow-[0_4px_10px_rgba(40,120,216,0.28)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8]"
+                  >
+                    <ArrowRight
+                      size={14}
+                      strokeWidth={2.2}
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-0.5"
+                    />
+                  </button>
+                </div>
+              </div>
+
+              <div key={active.id} className="tech-card-reveal flex flex-1 flex-col overflow-hidden">
+                <p className="mt-2.5 font-inter text-sm leading-6 text-[#526987]">
+                  {active.description}
+                </p>
+
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {active.tools.map((tool) => (
+                    <li
+                      key={tool.id}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE8F8] bg-[#F5F9FF] px-3 py-1.5 font-inter text-[11px] font-semibold text-[#092F58]"
+                    >
+                      {tool.image && (
+                        <img
+                          src={tool.image}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className="h-4 w-4 object-contain"
+                        />
+                      )}
+                      {tool.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div className="relative mx-auto aspect-square w-full max-w-[22rem] min-[480px]:max-w-[26rem] sm:max-w-[30rem] lg:max-w-[33rem]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[9%] rounded-full border-[12px] border-[#DFECFC]/90 shadow-[inset_0_0_40px_rgba(40,120,216,0.08)] sm:border-[16px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-[25.5%] rounded-full border border-dashed border-[#BFD6F5]"
+          />
+
+          <OrbitRing
+            items={outerTools}
+            radiusPercent={41}
+            ringClass="tech-orbit-outer"
+            faceClass="tech-orbit-outer-face"
+            activeCategoryId={active.id}
+            onSelectCategory={setActiveIndex}
+            nodeSizeClass="h-[3.25rem] w-[3.25rem] min-[480px]:h-14 min-[480px]:w-14 sm:h-[4.25rem] sm:w-[4.25rem]"
+          />
+
+          <OrbitRing
+            items={innerTools}
+            radiusPercent={24.5}
+            ringClass="tech-orbit-inner"
+            faceClass="tech-orbit-inner-face"
+            activeCategoryId={active.id}
+            onSelectCategory={setActiveIndex}
+            nodeSizeClass="h-12 w-12 min-[480px]:h-[3.25rem] min-[480px]:w-[3.25rem] sm:h-[3.75rem] sm:w-[3.75rem]"
+          />
+
+          <div className="pointer-events-none absolute inset-0 grid place-items-center">
+            <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full border border-[#DCE8F8] bg-white/95 px-2 text-center shadow-[0_16px_40px_rgba(9,47,88,0.14)] backdrop-blur-md sm:h-28 sm:w-28">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#2878D8]">
+                <ActiveIcon size={16} strokeWidth={2} aria-hidden="true" />
+              </span>
+              <span className="mt-1.5 line-clamp-1 font-sora text-[10px] font-bold text-[#102B50] sm:text-[11px]">
+                {active.title.split(" ")[0]}
+              </span>
+              <span className="font-inter text-[9px] font-medium text-[#64748B] sm:text-[10px]">
+                {active.tools.length} Tools
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <dl className="grid grid-cols-3 gap-4 xl:grid-cols-1 xl:gap-7 xl:text-right">
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-2xl border border-[#E2ECF8] bg-white/80 px-3.5 py-3 text-center shadow-[0_8px_22px_rgba(15,48,91,0.04)] xl:border-0 xl:border-r-2 xl:border-[#2878D8]/30 xl:rounded-none xl:bg-transparent xl:px-0 xl:py-0 xl:pr-4 xl:text-right xl:shadow-none"
+            >
+              <dt className="font-sora text-2xl font-bold tracking-tight text-[#102B50] sm:text-3xl xl:text-4xl">
+                {stat.value}
+              </dt>
+              <dd className="mt-1 font-inter text-xs text-[#526987] sm:text-sm">
+                {stat.label}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

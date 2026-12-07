@@ -36,18 +36,18 @@ export function FeedbackFiltersBar({
     >
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div>
-          <h2 className="font-montserrat text-sm font-bold text-[#10234B]">Browse &amp; filter feedback</h2>
-          <p className="mt-0.5 font-inter text-xs text-[#526580]">Filter by moderation status, star rating, or keyword.</p>
+          <h2 className="font-sora text-sm font-bold text-[#102B50]">Browse &amp; filter feedback</h2>
+          <p className="mt-0.5 font-inter text-xs text-[#64748B]">Filter by moderation status, star rating, or keyword.</p>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(200px,1fr)_135px_135px] xl:w-[490px] xl:shrink-0">
           <label className="relative block">
             <span className="sr-only">Search feedback</span>
-            <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#91A0B5]" />
+            <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#2878D8]" />
             <input
               value={search}
               onChange={(event) => onSearchChange(event.target.value)}
               placeholder="Search author or message…"
-              className={`h-10 w-full rounded-xl border border-[#D6E4F7] bg-white pl-9 ${search ? "pr-8" : "pr-3"} font-inter text-sm text-[#10234B] outline-none transition placeholder:text-[#91A0B5] hover:border-[#1670F5]/35 focus:border-[#1670F5] focus:ring-4 focus:ring-[#1670F5]/10`}
+              className={`h-11 w-full rounded-xl border border-[#E1EAF6] bg-white pl-9 ${search ? "pr-8" : "pr-3"} font-inter text-sm text-[#102B50] outline-none transition placeholder:text-[#94A3B8] hover:border-[#2878D8]/40 focus:border-[#2878D8] focus:ring-4 focus:ring-[#2878D8]/10`}
             />
             {search && (
               <button
@@ -96,10 +96,10 @@ export function FeedbackFiltersBar({
               role="tab"
               aria-selected={active}
               onClick={() => onSelectTab(tab.value)}
-              className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3.5 py-2 font-inter text-xs font-semibold transition sm:text-sm ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 font-inter text-xs font-semibold transition sm:text-sm ${
                 active
-                  ? "border-[#092F58] bg-[#092F58] text-white shadow-[0_6px_16px_rgba(9,47,88,0.18)]"
-                  : "border-[#D6E4F7] bg-white text-[#344968] hover:border-[#1670F5]/35 hover:bg-[#EAF2FF]/60 hover:text-[#10234B]"
+                  ? "border-[#102B50] bg-[#102B50] text-white shadow-[0_6px_18px_rgba(9,47,88,0.18)]"
+                  : "border-[#E1EAF6] bg-white text-[#102B50] hover:border-[#2878D8] hover:text-[#2878D8]"
               }`}
             >
               <span>{tab.label}</span>

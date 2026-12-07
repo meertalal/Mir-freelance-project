@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { apiUrl } from "../admin/api/client";
+import { publicJson } from "../admin/api/client";
 import type { FaqEntry } from "../admin/api/tools";
 
 let current: FaqEntry[] | null = null;
@@ -10,10 +10,8 @@ function subscribe(listener: () => void) {
   listeners.add(listener);
   if (!started) {
     started = true;
-    void fetch(apiUrl("/api/faqs"), { headers: { Accept: "application/json" } })
-      .then((response) => response.ok ? response.json() : null)
-      .then((payload: { data?: FaqEntry[] } | null) => { if (Array.isArray(payload?.data)) current = payload.data; emit(); })
-      .catch(() => emit());
+    void publicJson<{ data?: FaqEntry[] }>("/api/faqs")
+      .then((payload) => { if (Array.isArray(payload?.data)) current = payload.data; emit(); });
   }
   return () => { listeners.delete(listener); };
 }

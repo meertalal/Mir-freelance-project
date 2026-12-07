@@ -1,4 +1,4 @@
-export type ServiceDetail = {
+type ServiceDetail = {
   id: string;
   tagline: string;
   intro: string;

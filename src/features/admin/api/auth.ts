@@ -8,7 +8,7 @@ export type Admin = {
   created_at: string;
 };
 
-export type LoginResult = {
+type LoginResult = {
   token: string;
   expires_at: string;
   admin: Admin;

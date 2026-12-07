@@ -50,99 +50,6 @@ export const servicesProcessCopy = {
     "A simple, transparent, and proven process to turn your idea into a successful digital product.",
 } as const;
 
-export const servicesTechCopy = {
-  eyebrow: "Technologies We Work With",
-  title: "Modern Technologies for Better Solutions",
-  description:
-    "We use proven tools to deliver fast, scalable and secure solutions for every project.",
-} as const;
-
-export const servicesTechStack = [
-  {
-    id: "react",
-    name: "React",
-    category: "Frontend",
-    description: "Interactive interfaces built with reusable, testable components.",
-    logo: "/image/technologies/react.webp",
-  },
-  {
-    id: "nodejs",
-    name: "Node.js",
-    category: "Backend",
-    description: "Fast APIs and live services powered by JavaScript.",
-    logo: "/image/technologies/nodejs.webp",
-  },
-  {
-    id: "php",
-    name: "PHP",
-    category: "Backend",
-    description: "Dependable server side logic for custom web platforms.",
-    logo: "/image/technologies/php.webp",
-  },
-  {
-    id: "mysql",
-    name: "MySQL",
-    category: "Database",
-    description: "Organized relational data with fast, reliable queries.",
-    logo: "/image/technologies/mysql.webp",
-  },
-  {
-    id: "android",
-    name: "Android",
-    category: "Mobile",
-    description: "Native Android apps tuned for speed and stability.",
-    logo: "/image/technologies/android.webp",
-  },
-  {
-    id: "docker",
-    name: "Docker",
-    category: "DevOps",
-    description: "Consistent environments from development to production.",
-    logo: "/image/technologies/docker.webp",
-  },
-  {
-    id: "aws",
-    name: "AWS",
-    category: "Cloud",
-    description: "Secure cloud hosting that grows with your business.",
-    logo: "/image/technologies/aws.webp",
-  },
-  {
-    id: "cicd",
-    name: "CI/CD",
-    category: "DevOps",
-    description: "Automated builds and deployments for faster releases.",
-    logo: "/image/technologies/cicd.webp",
-  },
-] as const;
-
-export const servicesAllTech = [
-  { id: "react", name: "React", logo: "/image/technologies/react.webp" },
-  { id: "next", name: "Next.js", logo: "/image/technologies/nextjs.webp" },
-  { id: "vue", name: "Vue.js", logo: "/image/technologies/vue.webp" },
-  { id: "tailwind", name: "Tailwind CSS", logo: "/image/technologies/tailwindcss.webp" },
-  { id: "laravel", name: "Laravel", logo: "/image/technologies/laravel.webp" },
-  { id: "node", name: "Node.js", logo: "/image/technologies/nodejs.webp" },
-  { id: "php", name: "PHP", logo: "/image/technologies/php.webp" },
-  { id: "django", name: "Django", logo: "/image/technologies/django.webp" },
-  { id: "flutter", name: "Flutter", logo: "/image/technologies/flutter.webp" },
-  { id: "react-native", name: "React Native", logo: "/image/technologies/reactnative.webp" },
-  { id: "android", name: "Android", logo: "/image/technologies/android.webp" },
-  { id: "ios", name: "iOS", logo: "/image/technologies/ios.webp" },
-  { id: "mysql", name: "MySQL", logo: "/image/technologies/mysql.webp" },
-  { id: "postgres", name: "PostgreSQL", logo: "/image/technologies/postgresql.webp" },
-  { id: "mongo", name: "MongoDB", logo: "/image/technologies/mongodb.webp" },
-  { id: "redis", name: "Redis", logo: "/image/technologies/redis.webp" },
-  { id: "aws", name: "AWS", logo: "/image/technologies/aws.webp" },
-  { id: "docker", name: "Docker", logo: "/image/technologies/docker.webp" },
-  { id: "github", name: "GitHub", logo: "/image/technologies/github.webp" },
-  { id: "cicd", name: "CI/CD", logo: "/image/technologies/cicd.webp" },
-  { id: "figma", name: "Figma", logo: "/image/technologies/figma.svg" },
-  { id: "git", name: "Git", logo: "/image/technologies/git.svg" },
-  { id: "jira", name: "Jira", logo: "/image/technologies/jira.svg" },
-  { id: "slack", name: "Slack", logo: "/image/technologies/slack.svg" },
-] as const;
-
 export const servicesFeedbackCopy = {
   eyebrow: "Client Feedback",
   title: "Tell Me About Your Experience",
@@ -367,7 +274,6 @@ export const servicesFaqCopy = {
   title: "Questions Before You Start",
   description:
     "Straight answers about scope, ownership, payments and what happens after launch.",
-  ctaTitle: "Still deciding?",
   ctaText: "Ask me anything before you commit — no pressure, no sales script.",
   cta: { label: "Ask a Question", href: "/contact" },
 } as const;

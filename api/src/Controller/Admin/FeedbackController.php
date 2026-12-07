@@ -58,9 +58,9 @@ final class FeedbackController
 
     public function updateStatus(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
     {
-        $body = $request->getParsedBody();
+        $body = Json::body($request);
 
-        if (!is_array($body) || !isset($body['status'])) {
+        if (!isset($body['status'])) {
             throw new ValidationException(['status' => 'A status value is required.']);
         }
 

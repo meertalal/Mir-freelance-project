@@ -60,15 +60,15 @@ export function statusLabel(status: AdminFeedback["status"]): string {
 export function statusClass(status: AdminFeedback["status"]): string {
   switch (status) {
     case "approved":
-      return "bg-emerald-50 text-emerald-700 ring-emerald-600/15";
+      return "bg-[#EAF2FF] text-[#0B5BC4] ring-[#2B7CFF]/20";
     case "rejected":
       return "bg-rose-50 text-rose-700 ring-rose-600/15";
     case "flagged":
-      return "bg-orange-50 text-orange-700 ring-orange-600/15";
-    case "reviewed":
-      return "bg-blue-50 text-blue-700 ring-blue-600/15";
-    default:
       return "bg-amber-50 text-amber-700 ring-amber-600/15";
+    case "reviewed":
+      return "bg-[#F1F6FD] text-[#526987] ring-[#CBD8E8]";
+    default:
+      return "bg-[#EAF2FF] text-[#0B5BC4] ring-[#2B7CFF]/20";
   }
 }
 

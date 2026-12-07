@@ -5,7 +5,6 @@ import {
   Headset,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
 } from "lucide-react";
 import { brand } from "../../../data/site.data";
@@ -328,25 +327,6 @@ export const budgetRanges = [
 ] as const;
 
 export const letsTalkProjectTypes = projectTypes;
-
-const whatsappNumber = brand.phone.replace(/[^\d]/g, "");
-
-export const letsTalkActions = [
-  {
-    id: "email",
-    title: "Email Me",
-    value: brand.email,
-    href: `mailto:${brand.email}`,
-    Icon: Mail,
-  },
-  {
-    id: "whatsapp",
-    title: "Chat on WhatsApp",
-    value: brand.phone,
-    href: `https://wa.me/${whatsappNumber}`,
-    Icon: MessageCircle,
-  },
-] as const;
 
 /** Contact rows for the Let's Talk left column (image layout). */
 export const letsTalkContactInfo = [

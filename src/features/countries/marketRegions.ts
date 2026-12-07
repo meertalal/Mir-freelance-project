@@ -1,4 +1,4 @@
-export const countryMarketRegionGroups = [
+const countryMarketRegionGroups = [
   { name: "North America", countries: ["Canada", "United States (USA)"] },
   { name: "South America", countries: ["Argentina", "Brazil"] },
   { name: "Western Europe", countries: ["Austria", "Belgium", "France", "Germany", "Ireland", "Luxembourg", "Netherlands", "Switzerland", "United Kingdom (UK)"] },

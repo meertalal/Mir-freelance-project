@@ -1,13 +1,20 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { GripVertical, LoaderCircle, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, FileText, Layers, LoaderCircle, Plus, RefreshCw } from "lucide-react";
 import { homeFaqs } from "../../home/data/faq.data";
 import { faqCategories } from "../../faq/data/faq-page.data";
 import { ApiError } from "../api/client";
 import { createFaq, deleteFaq, listFaqs, reorderFaqs, updateFaq, type FaqEntry } from "../api/tools";
 import { useAdminAuth } from "../context/adminAuth";
-import { adminCardClass, adminDangerButtonClass, adminFieldClass, adminHeadingClass, adminLabelClass, adminPrimaryButtonClass, adminSecondaryButtonClass, adminSubheadingClass } from "../admin.styles";
+import { adminCardClass, adminFieldClass, adminLabelClass } from "../admin.styles";
+import { FeedbackMetricCard, feedbackPrimaryButtonClass, feedbackSecondaryButtonClass } from "../components/feedback/FeedbackUiPrimitives";
+import { ModuleActions, ModuleHeader, ModulePager, ModuleSearch, ModuleTable, ModuleTabs, PublishPill } from "../components/module/AdminListChrome";
+import { moduleCellClass, moduleHeadClass, moduleTableClass } from "../components/module/adminListUtils";
+import { usePublishFilter } from "../hooks/usePublishFilter";
+import ModuleDetailsModal, { type ModuleDetailItem } from "../components/module/ModuleDetailsModal";
 
 const blank: Omit<FaqEntry, "id"> = { category: "General", question: "", answer: "", sort_order: 0, is_published: true };
+const faqSearch = (item: FaqEntry) => `${item.question} ${item.answer} ${item.category}`;
+const faqPublished = (item: FaqEntry) => item.is_published;
 export default function AdminFaqPage() {
   const { token } = useAdminAuth();
   const [items, setItems] = useState<FaqEntry[]>([]);
@@ -16,9 +23,9 @@ export default function AdminFaqPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [dragId, setDragId] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [details, setDetails] = useState<ModuleDetailItem | null>(null);
   const refresh = useCallback(() => { if (!token) return; listFaqs(token).then((r) => setItems(r.data)).catch((e) => setError(e instanceof ApiError ? e.message : "Could not load FAQs.")).finally(() => setLoading(false)); }, [token]);
   useEffect(() => { refresh(); }, [refresh]);
   const startEdit = (item: FaqEntry) => { setEditing(item.id); setForm({ category: item.category, question: item.question, answer: item.answer, sort_order: item.sort_order, is_published: item.is_published }); setFormOpen(true); setError(""); setNotice(""); };
@@ -36,17 +43,97 @@ export default function AdminFaqPage() {
     catch (e) { setError(e instanceof Error ? `${e.message} Import may be partial; review the list before retrying.` : "Could not import FAQs."); refresh(); }
     finally { setSaving(false); }
   };
-  const reorder = (targetId: number) => { if (dragId === null || dragId === targetId) return; setItems((current) => { const next = [...current]; const from = next.findIndex((item) => item.id === dragId); const to = next.findIndex((item) => item.id === targetId); const [moved] = next.splice(from, 1); next.splice(to, 0, moved); return next.map((item, i) => ({ ...item, sort_order: (i + 1) * 10 })); }); };
-  const saveOrder = async () => { if (!token) return; try { await reorderFaqs(token, items.map(({ id }) => ({ id }))); setNotice("FAQ order saved."); } catch (e) { setError(e instanceof Error ? e.message : "Could not save order."); } };
+  const moveFaq = (id: number, direction: -1 | 1) => {
+    const item = filtered.find((entry) => entry.id === id);
+    if (!item) return;
+    const categoryItems = filtered.filter((entry) => entry.category === item.category);
+    const categoryIndex = categoryItems.findIndex((entry) => entry.id === id);
+    const neighbor = categoryItems[categoryIndex + direction];
+    if (!neighbor) return;
 
-  return <div>
-    <div className="flex flex-wrap items-start justify-between gap-3"><div><h1 className={adminHeadingClass}>FAQ editor</h1><p className={adminSubheadingClass}>Manage questions on the home page and FAQ page.</p></div><div className="flex gap-2">{items.length > 1 && <button type="button" onClick={saveOrder} className={adminSecondaryButtonClass}>Save order</button>}<button type="button" onClick={() => { setEditing(null); setForm(blank); setFormOpen(true); }} className={adminPrimaryButtonClass}><Plus size={16}/>Add FAQ</button></div></div>
-    {error && <p role="alert" className="mt-4 rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-700">{error}</p>}{notice && <p className="mt-4 rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-700">{notice}</p>}
-    {formOpen && <form onSubmit={save} className={`${adminCardClass} mt-5 p-5 sm:p-6`}><div className="grid gap-4 sm:grid-cols-2"><label><span className={adminLabelClass}>Category *</span><input required maxLength={120} className={adminFieldClass} value={form.category} onChange={(e) => setForm((c) => ({ ...c, category: e.target.value }))} placeholder="Home, Pricing, Support…"/></label><label><span className={adminLabelClass}>Question *</span><input required maxLength={500} className={adminFieldClass} value={form.question} onChange={(e) => setForm((c) => ({ ...c, question: e.target.value }))}/></label><label className="sm:col-span-2"><span className={adminLabelClass}>Answer *</span><textarea required className={`${adminFieldClass} min-h-28 resize-y`} value={form.answer} onChange={(e) => setForm((c) => ({ ...c, answer: e.target.value }))}/></label><label className="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" checked={form.is_published} onChange={(e) => setForm((c) => ({ ...c, is_published: e.target.checked }))}/>Published on the website</label></div><div className="mt-4 flex gap-2"><button disabled={saving} className={adminPrimaryButtonClass}>{saving && <LoaderCircle size={16} className="animate-spin"/>}Save FAQ</button><button type="button" onClick={() => setFormOpen(false)} className={adminSecondaryButtonClass}>Cancel</button></div></form>}
-    <div className={`${adminCardClass} mt-5 overflow-hidden`}>
-      {loading && <p className="px-5 py-7 text-sm text-slate-500">Loading FAQs…</p>}
-      {!loading && items.length === 0 && <div className="px-5 py-10 text-center"><p className="font-semibold text-[#17375E]">No FAQ records yet</p><p className="mt-1 text-sm text-slate-500">Import the existing site questions as a starting point.</p><button disabled={saving} type="button" onClick={importCurrent} className={`${adminPrimaryButtonClass} mt-4`}>{saving && <LoaderCircle size={16} className="animate-spin"/>}Import existing FAQs</button></div>}
-      {!loading && items.length > 0 && <ul className="divide-y divide-slate-100">{items.map((item) => <li key={item.id} draggable onDragStart={() => setDragId(item.id)} onDragOver={(e) => e.preventDefault()} onDrop={() => reorder(item.id)} onDragEnd={() => setDragId(null)} className={`flex items-start gap-3 px-4 py-4 sm:px-5 ${dragId === item.id ? "opacity-40" : ""}`}><GripVertical size={18} className="mt-1 shrink-0 cursor-grab text-slate-300"/><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-[#EAF2FF] px-2.5 py-1 text-[11px] font-semibold text-[#0B5BC4]">{item.category}</span>{!item.is_published && <span className="text-xs text-amber-600">Draft</span>}</div><p className="mt-2 font-semibold text-[#17375E]">{item.question}</p><p className="mt-1 line-clamp-2 text-sm text-slate-500">{item.answer}</p></div><div className="flex gap-2"><button onClick={() => startEdit(item)} className={adminSecondaryButtonClass}>Edit</button><button onClick={() => remove(item)} className={adminDangerButtonClass}><Trash2 size={14}/></button></div></li>)}</ul>}
+    setItems((current) => {
+      const currentIndex = current.findIndex((entry) => entry.id === item.id);
+      const neighborIndex = current.findIndex((entry) => entry.id === neighbor.id);
+      if (currentIndex < 0 || neighborIndex < 0) return current;
+      const next = [...current];
+      [next[currentIndex], next[neighborIndex]] = [next[neighborIndex], next[currentIndex]];
+      return next.map((entry, orderIndex) => ({
+        ...entry,
+        sort_order: (orderIndex + 1) * 10,
+      }));
+    });
+  };
+  const saveOrder = async () => { if (!token) return; try { await reorderFaqs(token, items.map(({ id }) => ({ id }))); setNotice("FAQ order saved."); } catch (e) { setError(e instanceof Error ? e.message : "Could not save order."); } };
+  const { tab, setTab, query, setQuery, setPage, publishedCount, filtered, view } = usePublishFilter(items, faqSearch, faqPublished);
+  const categories = new Set(items.map((item) => item.category)).size;
+
+  return <div className="space-y-5">
+    <ModuleHeader eyebrow="FAQs / Overview" title="FAQ Management" description="Create, organize, and manage frequently asked questions for your website." actions={<><button type="button" onClick={() => { setLoading(true); refresh(); }} className={feedbackSecondaryButtonClass}><RefreshCw size={15} className={loading ? "animate-spin" : ""} />Refresh</button>{items.length > 1 && <button type="button" onClick={saveOrder} className={feedbackSecondaryButtonClass}>Save order</button>}<button type="button" onClick={() => { setEditing(null); setForm(blank); setFormOpen(true); }} className={feedbackPrimaryButtonClass}><Plus size={16}/>Add FAQ</button></>} />
+    {error && <p role="alert" className="rounded-xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</p>}{notice && <p className="rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</p>}
+    <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <FeedbackMetricCard label="Total FAQs" value={String(items.length)} detail="All questions in your system" tone="bg-[#EAF2FF] text-[#2878D8]" icon={<FileText size={20} />} />
+      <FeedbackMetricCard label="Categories" value={String(categories)} detail="FAQ category groups" tone="bg-[#EAF2FF] text-[#2878D8]" icon={<Layers size={20} />} />
+      <FeedbackMetricCard label="Published FAQs" value={String(publishedCount)} detail="Visible on your website" tone="bg-[#EAF2FF] text-[#2878D8]" icon={<FileText size={20} />} />
+      <FeedbackMetricCard label="Draft FAQs" value={String(items.length - publishedCount)} detail="Not published yet" tone="bg-amber-50 text-amber-700" icon={<FileText size={20} />} />
+    </section>
+    <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+      <ModuleTabs value={tab} onChange={setTab} tabs={[{ value: "all", label: "All FAQs", count: items.length }, { value: "published", label: "Published", count: publishedCount }, { value: "draft", label: "Drafts", count: items.length - publishedCount }]} />
+      <ModuleSearch value={query} onChange={setQuery} placeholder="Search FAQs..." />
     </div>
+    {formOpen && <form onSubmit={save} className={`${adminCardClass} p-5 sm:p-6`}><div className="grid gap-4 sm:grid-cols-2"><label><span className={adminLabelClass}>Category *</span><input required maxLength={120} className={adminFieldClass} value={form.category} onChange={(e) => setForm((c) => ({ ...c, category: e.target.value }))} placeholder="Home, Pricing, Support…"/></label><label><span className={adminLabelClass}>Question *</span><input required maxLength={500} className={adminFieldClass} value={form.question} onChange={(e) => setForm((c) => ({ ...c, question: e.target.value }))}/></label><label className="sm:col-span-2"><span className={adminLabelClass}>Answer *</span><textarea required className={`${adminFieldClass} min-h-28 resize-y`} value={form.answer} onChange={(e) => setForm((c) => ({ ...c, answer: e.target.value }))}/></label><label className="flex items-center gap-2 text-sm text-slate-600"><input type="checkbox" checked={form.is_published} onChange={(e) => setForm((c) => ({ ...c, is_published: e.target.checked }))}/>Published on the website</label></div><div className="mt-4 flex gap-2"><button disabled={saving} className={feedbackPrimaryButtonClass}>{saving && <LoaderCircle size={16} className="animate-spin"/>}Save FAQ</button><button type="button" onClick={() => setFormOpen(false)} className={feedbackSecondaryButtonClass}>Cancel</button></div></form>}
+    <ModuleTable title="Frequently Asked Questions" description="Manage, edit, and organize your FAQs." footer={<ModulePager page={view.page} pageCount={view.pageCount} from={view.from} to={view.to} total={view.total} noun="FAQs" onPage={setPage} />}>
+      {loading && <p className="px-6 py-10 text-center text-sm">Loading FAQs…</p>}
+      {!loading && filtered.length === 0 && <div className="px-6 py-12 text-center"><p className="font-sora text-sm font-bold text-[#102B50]">No FAQs match this view</p>{items.length === 0 && <button disabled={saving} type="button" onClick={importCurrent} className={`${feedbackPrimaryButtonClass} mt-4`}>Import existing FAQs</button>}</div>}
+      {!loading && filtered.length > 0 && (
+        <div className="overflow-x-auto">
+          <table className={moduleTableClass}>
+            <thead className={moduleHeadClass}>
+              <tr className="border-b border-[#E6EEF9]">
+                <th className="px-5 py-3.5 text-left">Question</th>
+                <th className="px-4 py-3.5 text-left">Category</th>
+                <th className="px-4 py-3.5 text-left">Status</th>
+                <th className="px-4 py-3.5 text-left">Order</th>
+                <th className="w-16 px-5 py-3.5"><span className="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E6EEF9]">
+              {view.rows.map((item) => {
+                const categoryItems = filtered.filter((entry) => entry.category === item.category);
+                const categoryIndex = categoryItems.findIndex((entry) => entry.id === item.id);
+                const canMoveUp = categoryIndex > 0;
+                const canMoveDown = categoryIndex < categoryItems.length - 1;
+                return (
+                  <tr key={item.id} className="bg-white hover:bg-[#F6FAFF]">
+                    <td className={moduleCellClass}>
+                      <p className="font-semibold text-[#102B50]">{item.question}</p>
+                      <p className="mt-0.5 line-clamp-1 text-xs">{item.answer}</p>
+                    </td>
+                    <td className={moduleCellClass}>
+                      <span className="inline-flex rounded-full bg-[#EAF2FF] px-2.5 py-1 text-[11px] font-semibold text-[#2878D8]">{item.category}</span>
+                    </td>
+                    <td className={moduleCellClass}><PublishPill published={item.is_published} /></td>
+                    <td className={moduleCellClass}>
+                      <div className="flex items-center gap-2">
+                        <span>{item.sort_order}</span>
+                        <button type="button" disabled={!canMoveUp} aria-label={`Move ${item.question} up`} onClick={() => moveFaq(item.id, -1)} className="rounded p-1 text-[#2878D8] disabled:opacity-30"><ArrowUp size={14} /></button>
+                        <button type="button" disabled={!canMoveDown} aria-label={`Move ${item.question} down`} onClick={() => moveFaq(item.id, 1)} className="rounded p-1 text-[#2878D8] disabled:opacity-30"><ArrowDown size={14} /></button>
+                      </div>
+                    </td>
+                    <td className="px-5 py-3.5 text-right">
+                      <ModuleActions label={`Actions for ${item.question}`} actions={[
+                        { label: "View details", onClick: () => setDetails({ title: item.question, description: item.category, fields: [{ label: "Category", value: item.category }, { label: "Status", value: item.is_published ? "Published" : "Draft" }, { label: "Display order", value: String(item.sort_order) }, { label: "Answer", value: item.answer, wide: true }] }) },
+                        { label: "Edit", onClick: () => startEdit(item) },
+                        { label: "Delete", danger: true, onClick: () => void remove(item) },
+                      ]} />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </ModuleTable>
+    <ModuleDetailsModal item={details} onClose={() => setDetails(null)} />
   </div>;
 }

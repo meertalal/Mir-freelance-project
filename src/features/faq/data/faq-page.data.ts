@@ -35,16 +35,6 @@ function pickFaqs<T extends FaqPageItem>(
   });
 }
 
-export const faqPageCopy = {
-  eyebrow: "FAQ",
-  title: "Frequently Asked Questions",
-  highlight: "Questions",
-  subtitle: "Straight answers before we start.",
-  description:
-    "Everything you need to know about scope, pricing, timelines and support, collected in one place.",
-  chips: ["Pricing", "Timelines", "Process", "Support"],
-} as const;
-
 export const faqCategories: FaqCategory[] = [
   {
     id: "getting-started",

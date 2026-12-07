@@ -5,12 +5,6 @@ import {
   Headset,
   Users,
   ShieldCheck,
-  Building2,
-  ShoppingBag,
-  HeartPulse,
-  Cloud,
-  GraduationCap,
-  Bot,
   FolderOpen,
   Sparkles,
   Clock3,
@@ -40,27 +34,11 @@ export const portfolioFilters = [
   { id: "ai", label: "AI & Automation" },
 ] as const;
 
-export const portfolioIndustriesCopy = {
-  eyebrow: "Industries & Specialties",
-  description:
-    "Project experience across real estate, commerce, healthcare, SaaS and education — plus AI and automation in every sector.",
-};
-
-export const portfolioIndustries = [
-  { id: "real-estate", label: "Real Estate", Icon: Building2 },
-  { id: "ecommerce", label: "E-commerce", Icon: ShoppingBag },
-  { id: "healthcare", label: "Healthcare", Icon: HeartPulse },
-  { id: "saas", label: "SaaS", Icon: Cloud },
-  { id: "education", label: "Education", Icon: GraduationCap },
-  { id: "ai", label: "AI & Automation", Icon: Bot },
-] as const;
-
 export const portfolioFaqCopy = {
   eyebrow: "Portfolio FAQ",
   title: "Questions About the Work",
   description:
     "How these projects were scoped, documented and delivered — and how yours would run.",
-  ctaTitle: "Want results like these?",
   ctaText:
     "Tell me what you're building and I'll map out the right approach, timeline and next step.",
   cta: { label: "Start a Project", href: "/contact" },

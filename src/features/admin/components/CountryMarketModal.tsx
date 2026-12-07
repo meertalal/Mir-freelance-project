@@ -1,6 +1,7 @@
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { FiChevronDown, FiLoader, FiX } from "react-icons/fi";
+import { FiLoader, FiX } from "react-icons/fi";
+import AdminSelect from "./AdminSelect";
 import type { AdminCountryMarket, CountryMarketInput, MarketStatus } from "../api/countries";
 import {
   countryMarketCountryOptions,
@@ -19,10 +20,10 @@ import {
   type PkrExchangeRates,
 } from "../utils/countryMarketExchangeRates";
 
-const marketFieldClass = "w-full min-h-11 rounded-xl border border-[#D2E2F8] bg-[#F7FAFF] px-3.5 py-2.5 font-inter text-base text-[#10234B] outline-none transition placeholder:text-[#91A0B5] hover:border-[#B9CBE0] focus:border-[#1670F5] focus:bg-white focus:ring-4 focus:ring-[#1670F5]/10 sm:text-sm";
-const marketLabelClass = "mb-1.5 block font-inter text-sm font-semibold text-[#344968]";
-const marketPrimaryButtonClass = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#092F58] px-4 font-inter text-sm font-bold text-white shadow-[0_10px_24px_rgba(9,47,88,0.22)] transition hover:-translate-y-px hover:bg-[#12427A] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1670F5]/20 disabled:cursor-not-allowed disabled:opacity-60";
-const marketSecondaryButtonClass = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#D6E4F7] bg-white px-4 font-inter text-sm font-semibold text-[#344968] transition hover:bg-[#F6FAFF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1670F5]/10 disabled:cursor-not-allowed disabled:opacity-60";
+const marketFieldClass = "w-full min-h-11 rounded-xl border border-[#E1EAF6] bg-[#F7FAFF] px-3.5 py-2.5 font-inter text-base text-[#102B50] outline-none transition placeholder:text-[#94A3B8] hover:border-[#B8D3F6] focus:border-[#2878D8] focus:bg-white focus:ring-4 focus:ring-[#2878D8]/10 sm:text-sm";
+const marketLabelClass = "mb-1.5 block font-inter text-sm font-semibold text-[#526987]";
+const marketPrimaryButtonClass = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#102B50] bg-[#102B50] px-6 font-inter text-sm font-semibold text-white shadow-[0_6px_18px_rgba(9,47,88,0.18)] transition hover:-translate-y-0.5 hover:border-[#2878D8] hover:bg-[#2878D8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8] disabled:cursor-not-allowed disabled:opacity-60";
+const marketSecondaryButtonClass = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#E1EAF6] bg-white px-6 font-inter text-sm font-semibold text-[#102B50] shadow-[0_8px_24px_rgba(15,48,91,0.08)] transition hover:-translate-y-0.5 hover:border-[#B8D3F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5882E8] disabled:cursor-not-allowed disabled:opacity-60";
 
 type Props = {
   item: AdminCountryMarket | null;
@@ -159,6 +160,25 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
   const setField = <K extends keyof CountryMarketInput>(key: K, value: CountryMarketInput[K]) =>
     setForm((current) => ({ ...current, [key]: value }));
 
+  const selectCountry = (name: string) => {
+    const matchingRegion = getCountryMarketRegion(name);
+    const callingCode = getCountryCallingCode(name) ?? "";
+    const currency = getCountryCurrency(name);
+    setForm((current) => {
+      const converted = currency && currency !== current.currency && exchangeRates
+        ? convertRevenueCurrency(Number(current.revenue), current.currency, currency, exchangeRates)
+        : null;
+      return {
+        ...current,
+        name,
+        country_code: callingCode,
+        ...(currency ? { currency } : {}),
+        ...(converted !== null ? { revenue: converted } : {}),
+        ...(matchingRegion ? { region: matchingRegion } : {}),
+      };
+    });
+  };
+
   const changeCurrency = (currency: string) => {
     setForm((current) => {
       if (!exchangeRates || current.currency === currency) return { ...current, currency };
@@ -241,19 +261,19 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[70] flex items-end justify-center bg-[#092F58]/55 p-0 backdrop-blur-sm sm:items-center sm:p-5"
+      className="fixed inset-0 z-[70] flex items-end justify-center bg-[#102B50]/55 p-0 backdrop-blur-sm sm:items-center sm:p-5"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !saving) onClose();
       }}
     >
-      <section ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="market-modal-title" className="max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-[#D6E4F7] bg-white shadow-2xl sm:max-w-3xl sm:rounded-3xl">
+      <section ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="market-modal-title" className="max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-[#E1EAF6] bg-white shadow-2xl sm:max-w-3xl sm:rounded-3xl">
         <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#E6EEF9] bg-white/95 px-5 py-4 backdrop-blur sm:px-7">
           <div>
-            <p className="font-playfair text-[11px] font-bold uppercase tracking-[.15em] text-[#1670F5]">{item ? "Market settings" : "New market"}</p>
-            <h2 id="market-modal-title" className="mt-1 font-montserrat text-xl font-bold text-[#10234B]">{item ? `Edit ${item.name}` : "Add country market"}</h2>
-            <p className="mt-1 font-inter text-sm text-[#526580]">Set the country, calling code, region, and market details.</p>
+            <p className="font-inter text-[11px] font-bold uppercase tracking-[.15em] text-[#2878D8]">{item ? "Market settings" : "New market"}</p>
+            <h2 id="market-modal-title" className="mt-1 font-sora text-xl font-bold text-[#102B50]">{item ? `Edit ${item.name}` : "Add country market"}</h2>
+            <p className="mt-1 font-inter text-sm text-[#64748B]">Set the country, calling code, region, and market details.</p>
           </div>
-          <button type="button" onClick={onClose} disabled={saving} aria-label="Close dialog" className="rounded-xl p-2 text-[#71819A] transition hover:bg-[#F1F6FD] hover:text-[#092F58]"><FiX size={19}/></button>
+          <button type="button" onClick={onClose} disabled={saving} aria-label="Close dialog" className="rounded-xl p-2 text-[#71819A] transition hover:bg-[#F1F6FD] hover:text-[#2878D8]"><FiX size={19}/></button>
         </div>
 
         <form onSubmit={submit} className="space-y-5 px-5 py-5 sm:px-7 sm:py-6">
@@ -262,46 +282,21 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
           <div className="grid gap-4 sm:grid-cols-2">
             <label>
               <span className={marketLabelClass}>Country *</span>
-              <input
+              <AdminSelect
                 required
-                maxLength={100}
-                list="country-market-country-options"
-                className={marketFieldClass}
+                label="Country"
                 value={form.name}
-                onChange={(event) => {
-                  const name = event.target.value;
-                  const matchingRegion = getCountryMarketRegion(name);
-                  const callingCode = getCountryCallingCode(name) ?? "";
-                  const currency = getCountryCurrency(name);
-                  setForm((current) => {
-                    const converted = currency && currency !== current.currency && exchangeRates
-                      ? convertRevenueCurrency(Number(current.revenue), current.currency, currency, exchangeRates)
-                      : null;
-                    return {
-                      ...current,
-                      name,
-                      country_code: callingCode,
-                      ...(currency ? { currency } : {}),
-                      ...(converted !== null ? { revenue: converted } : {}),
-                      ...(matchingRegion ? { region: matchingRegion } : {}),
-                    };
-                  });
-                }}
-                placeholder="Enter country name"
+                onChange={selectCountry}
+                options={[
+                  ...countryMarketCountryOptions,
+                  ...(form.name && !countryMarketCountryOptions.some((country) => country === form.name) ? [form.name] : []),
+                ].map((country) => ({ value: country, label: country }))}
               />
-              <datalist id="country-market-country-options">
-                {countryMarketCountryOptions.map((country) => <option key={country} value={country}/>)}
-              </datalist>
               <span className="mt-1 block font-inter text-[11px] text-[#71819A]">Choose from the 29 supported service countries.</span>
             </label>
             <label>
               <span className={marketLabelClass}>Region *</span>
-              <span className="relative block">
-                <select required className={`${marketFieldClass} appearance-none pr-10`} value={form.region} onChange={(event) => setField("region", event.target.value)}>
-                  {regions.map((region) => <option key={region} value={region}>{region}</option>)}
-                </select>
-                <FiChevronDown size={16} aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#71819A]"/>
-              </span>
+              <AdminSelect required name="region" label="Region" value={form.region} onChange={(value) => setField("region", value)} options={regions.map((region) => ({ value: region, label: region }))} />
             </label>
 
             <label>
@@ -321,11 +316,7 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
             </label>
             <label>
               <span className={marketLabelClass}>Market status</span>
-              <select className={marketFieldClass} value={form.market_status} onChange={(event) => setField("market_status", event.target.value as MarketStatus)}>
-                <option value="active">Active</option>
-                <option value="planned">Planned</option>
-                <option value="paused">Paused</option>
-              </select>
+              <AdminSelect label="Market status" value={form.market_status} onChange={(value) => setField("market_status", value as MarketStatus)} options={[{ value: "active", label: "Active" }, { value: "planned", label: "Planned" }, { value: "paused", label: "Paused" }]} />
             </label>
 
             <label>
@@ -356,10 +347,10 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#D2E2F8] bg-[#F7FAFF] p-4 sm:p-5">
+          <div className="rounded-2xl border border-[#E1EAF6] bg-[#F7FAFF] p-4 sm:p-5">
             <div className="mb-4">
-              <h3 className="font-montserrat text-sm font-bold text-[#10234B]">Performance snapshot</h3>
-              <p className="mt-1 font-inter text-xs text-[#526580]">Enter revenue in the country’s currency; it is converted to USD for storage and PKR for reports.</p>
+              <h3 className="font-sora text-sm font-bold text-[#102B50]">Performance snapshot</h3>
+              <p className="mt-1 font-inter text-xs text-[#64748B]">Enter revenue in the country’s currency; it is converted to USD for storage and PKR for reports.</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
               <label>
@@ -386,12 +377,7 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
               </label>
               <label>
                 <span className={marketLabelClass}>Currency</span>
-                <span className="relative block">
-                  <select className={`${marketFieldClass} appearance-none pr-10`} value={form.currency} onChange={(event) => changeCurrency(event.target.value)}>
-                    {currencyOptions.map(([code, label]) => <option key={code} value={code}>{label}</option>)}
-                  </select>
-                  <FiChevronDown size={16} aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#71819A]"/>
-                </span>
+                <AdminSelect label="Currency" value={form.currency} onChange={changeCurrency} options={currencyOptions.map(([code, label]) => ({ value: code, label }))} />
               </label>
               <label>
                 <span className={marketLabelClass}>Customers</span>
@@ -401,8 +387,8 @@ export default function CountryMarketModal({ item, open, regions, defaultRegion,
           </div>
 
           <div className="flex flex-wrap gap-x-6 gap-y-3">
-            <label className="flex items-center gap-2 font-inter text-sm text-[#526580]"><input type="checkbox" checked={form.show_in_hero} onChange={(event) => setField("show_in_hero", event.target.checked)}/>Show in Home hero</label>
-            <label className="flex items-center gap-2 font-inter text-sm text-[#526580]"><input type="checkbox" checked={form.show_in_coverage} onChange={(event) => setField("show_in_coverage", event.target.checked)}/>Show in Global Coverage</label>
+            <label className="flex items-center gap-2 font-inter text-sm text-[#64748B]"><input type="checkbox" checked={form.show_in_hero} onChange={(event) => setField("show_in_hero", event.target.checked)}/>Show in Home hero</label>
+            <label className="flex items-center gap-2 font-inter text-sm text-[#64748B]"><input type="checkbox" checked={form.show_in_coverage} onChange={(event) => setField("show_in_coverage", event.target.checked)}/>Show in Global Coverage</label>
           </div>
 
           <div className="flex justify-end gap-2 border-t border-[#E6EEF9] pt-4">

@@ -7,10 +7,13 @@ namespace App\Service;
 use App\Entity\CaseStudy;
 use App\Repository\CaseStudyRepository;
 use App\Support\ApiException;
+use App\Support\ReadsInput;
 use App\Support\ValidationException;
 
 final class CaseStudyService
 {
+    use ReadsInput;
+
     public function __construct(private readonly CaseStudyRepository $caseStudies) {}
 
     /** @return list<array<string, mixed>> */
@@ -80,6 +83,14 @@ final class CaseStudyService
     public function delete(int $id): void
     {
         $this->caseStudies->remove($this->get($id));
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    public function statusCounts(): array
+    {
+        return $this->caseStudies->statusCounts();
     }
 
     /**
@@ -170,14 +181,24 @@ final class CaseStudyService
             $errors['results'] = 'Results is too long.';
         }
 
+        $statusProvided = array_key_exists('status', $input);
+        $isPublishedProvided = array_key_exists('is_published', $input);
         $status = $this->text($input['status'] ?? $caseStudy->getStatus());
         if ($status !== CaseStudy::STATUS_DRAFT && $status !== CaseStudy::STATUS_PUBLISHED) {
             $errors['status'] = 'Status must be: draft, published.';
         }
 
         $isPublished = $caseStudy->isPublished();
-        if (isset($input['is_published'])) {
+        if ($isPublishedProvided) {
             $isPublished = $this->bool($input['is_published']);
+        }
+        if ($statusProvided) {
+            $isPublished = $status === CaseStudy::STATUS_PUBLISHED;
+        } elseif ($isPublishedProvided) {
+            $status = $isPublished ? CaseStudy::STATUS_PUBLISHED : CaseStudy::STATUS_DRAFT;
+        } elseif ($status === CaseStudy::STATUS_PUBLISHED || $isPublished) {
+            $status = CaseStudy::STATUS_PUBLISHED;
+            $isPublished = true;
         }
 
         $sortOrder = $this->intOrNull($input['sort_order'] ?? null) ?? $caseStudy->getSortOrder();
@@ -215,30 +236,4 @@ final class CaseStudyService
         $caseStudy->setTestimonialId($testimonialId);
     }
 
-    private function text(mixed $value): string
-    {
-        return is_scalar($value) ? trim((string) $value) : '';
-    }
-
-    private function intOrNull(mixed $value): ?int
-    {
-        return is_numeric($value) ? (int) $value : null;
-    }
-
-    private function bool(mixed $value): bool
-    {
-        if (is_bool($value)) {
-            return $value;
-        }
-
-        return in_array(strtolower((string) $value), ['1', 'true', 'yes', 'on'], true);
-    }
-
-    private function slugify(string $value): string
-    {
-        $slug = strtolower(trim($value));
-        $slug = preg_replace('/[^a-z0-9]+/', '-', $slug) ?? '';
-
-        return trim($slug, '-');
-    }
 }

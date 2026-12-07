@@ -5,61 +5,48 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Service\BlogPostService;
-use App\Support\Json;
-use Psr\Http\Message\ResponseInterface;
-use Psr\Http\Message\ServerRequestInterface;
 
-final class BlogController
+final class BlogController extends AdminResourceController
 {
-    public function __construct(private readonly BlogPostService $blogPosts) {}
-
-    public function index(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+    public function __construct(private readonly BlogPostService $blogPosts)
     {
-        return Json::write($response, [
-            'data' => $this->blogPosts->adminList(),
-            'meta' => [
-                'status_counts' => $this->blogPosts->statusCounts(),
-                'categories' => $this->blogPosts->categories(),
-            ],
-        ]);
     }
 
-    public function show(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    protected function records(): array
     {
-        return Json::write($response, [
-            'data' => $this->blogPosts->get((int) $args['id'])->toArray(),
-        ]);
+        return $this->blogPosts->adminList();
     }
 
-    public function store(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
+    protected function read(int $id): array
     {
-        $blogPost = $this->blogPosts->create($this->body($request));
-
-        return Json::write($response, ['data' => $blogPost->toArray()], 201);
+        return $this->blogPosts->get($id)->toArray();
     }
 
-    public function update(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    protected function storeRecord(array $input): array
     {
-        $blogPost = $this->blogPosts->update((int) $args['id'], $this->body($request));
-
-        return Json::write($response, ['data' => $blogPost->toArray()]);
+        return $this->blogPosts->create($input)->toArray();
     }
 
-    public function destroy(ServerRequestInterface $request, ResponseInterface $response, array $args): ResponseInterface
+    protected function updateRecord(int $id, array $input): array
     {
-        $this->blogPosts->delete((int) $args['id']);
-
-        return Json::write($response, ['message' => 'Blog post deleted.']);
+        return $this->blogPosts->update($id, $input)->toArray();
     }
 
-    /** @return array<string, mixed> */
-    private function body(ServerRequestInterface $request): array
+    protected function deleteRecord(int $id): void
     {
-        $body = $request->getParsedBody();
-        if (!is_array($body)) {
-            throw new \App\Support\ValidationException(['body' => 'A JSON body is required.']);
-        }
+        $this->blogPosts->delete($id);
+    }
 
-        return $body;
+    protected function deletedMessage(): string
+    {
+        return 'Blog post deleted.';
+    }
+
+    protected function indexMeta(): ?array
+    {
+        return [
+            'status_counts' => $this->blogPosts->statusCounts(),
+            'categories' => $this->blogPosts->categories(),
+        ];
     }
 }

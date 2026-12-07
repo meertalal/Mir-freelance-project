@@ -9,7 +9,6 @@ use App\Entity\AdminToken;
 use App\Service\AuthService;
 use App\Support\Json;
 use App\Support\ClientIp;
-use App\Support\ValidationException;
 use App\Service\RateLimitService;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -25,7 +24,7 @@ final class AuthController
 
     public function login(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
     {
-        $body = $this->body($request);
+        $body = Json::body($request);
         $ip = ClientIp::fromRequest($request);
         $email = mb_strtolower(trim((string) ($body['email'] ?? '')));
         $this->rateLimits->enforce('login-ip', $ip, 20, 900, 'Too many login attempts. Please wait 15 minutes and try again.');
@@ -57,19 +56,5 @@ final class AuthController
         }
 
         return Json::write($response, ['message' => 'Signed out.']);
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    private function body(ServerRequestInterface $request): array
-    {
-        $body = $request->getParsedBody();
-
-        if (!is_array($body)) {
-            throw new ValidationException(['body' => 'A JSON body is required.']);
-        }
-
-        return $body;
     }
 }

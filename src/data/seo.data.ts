@@ -13,7 +13,7 @@ export type Breadcrumb = {
   path: string;
 };
 
-export type RouteSeo = {
+type RouteSeo = {
   title: string;
   description: string;
   path: string;
@@ -117,6 +117,42 @@ export const routeSeo: Record<string, RouteSeo> = {
     path: "/terms",
     breadcrumbs: [{ label: "Terms of Service", path: "/terms" }],
   },
+  "/401": {
+    title: "Unauthorized | Mir Talal",
+    description: "You do not have access to open this page.",
+    path: "/401",
+    robots: "noindex, nofollow",
+  },
+  "/403": {
+    title: "Access Forbidden | Mir Talal",
+    description: "You do not have permission to view this page.",
+    path: "/403",
+    robots: "noindex, nofollow",
+  },
+  "/500": {
+    title: "Internal Server Error | Mir Talal",
+    description: "The server ran into a problem while loading this page.",
+    path: "/500",
+    robots: "noindex, nofollow",
+  },
+  "/502": {
+    title: "Bad Gateway | Mir Talal",
+    description: "The server received an invalid response.",
+    path: "/502",
+    robots: "noindex, nofollow",
+  },
+  "/503": {
+    title: "Service Unavailable | Mir Talal",
+    description: "The website is temporarily unavailable.",
+    path: "/503",
+    robots: "noindex, nofollow",
+  },
+  "/maintenance": {
+    title: "Scheduled Maintenance | Mir Talal",
+    description: "The website is offline for scheduled maintenance and will be back shortly.",
+    path: "/maintenance",
+    robots: "noindex, nofollow",
+  },
   "/cookies": {
     title: "Cookie Policy | Mir Talal",
     description:
@@ -126,7 +162,7 @@ export const routeSeo: Record<string, RouteSeo> = {
   },
 };
 
-export function absoluteUrl(path: string) {
+function absoluteUrl(path: string) {
   return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;
 }
 

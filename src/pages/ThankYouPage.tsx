@@ -38,14 +38,14 @@ const nextSteps = [
 
 export default function ThankYouPage() {
   return (
-    <section className="relative isolate flex min-h-[70vh] items-center overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F3F8FF_55%,#F7FAFF_100%)] px-4 py-16 min-[480px]:px-5 sm:px-6 sm:py-20 lg:px-8">
+    <section className="relative isolate -mt-[72px] flex min-h-svh items-center overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F3F8FF_55%,#F7FAFF_100%)] px-4 pt-[136px] pb-16 min-[480px]:px-5 sm:-mt-[82px] sm:px-6 sm:pt-[162px] sm:pb-20 lg:px-8 min-[1920px]:-mt-[100px] min-[1920px]:pt-[180px] min-[2560px]:-mt-[108px] min-[2560px]:pt-[188px]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-1/2 top-[-26rem] h-[46rem] w-[46rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,#DCEBFF_0%,rgba(220,235,255,0.5)_45%,transparent_70%)]" />
         <div className="absolute left-1/2 top-10 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full border border-[#E1EAF6]/90 sm:h-[38rem] sm:w-[38rem]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#E3ECF8_1px,transparent_1px),linear-gradient(to_bottom,#E3ECF8_1px,transparent_1px)] [background-size:64px_64px] opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_5%,transparent_62%)]" />
       </div>
 
-      <div className={innerContainerClass + " relative"}>
+      <div className={innerContainerClass + " relative -translate-y-[36px] sm:-translate-y-[41px] lg:-translate-y-[46px] min-[1920px]:-translate-y-[50px] min-[2560px]:-translate-y-[54px]"}>
         <div className="mx-auto max-w-3xl text-center motion-safe:animate-page-reveal">
           <span className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#EAF2FF] to-[#DCE9FF] text-[#1670F5] shadow-[0_16px_40px_rgba(22,112,245,0.18)] ring-1 ring-[#D6E4F7]">
             <CheckCircle2 size={32} strokeWidth={1.9} aria-hidden="true" />

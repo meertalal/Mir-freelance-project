@@ -1,14 +1,9 @@
 import { Headset, HelpCircle, MessageSquare, Rocket, Wallet } from "lucide-react";
-import { useMemo } from "react";
-import { Link } from "react-router-dom";
-import PageHeroCompact from "../components/shared/PageHeroCompact";
-import CtaBanner from "../components/shared/CtaBanner";
+import { useMemo, useState } from "react";
 import JsonLd from "../components/seo/JsonLd";
-import FaqCategory from "../features/faq/components/FaqCategory";
-import {
-  faqCategories,
-  faqPageCopy,
-} from "../features/faq/data/faq-page.data";
+import FaqHero from "../features/faq/components/FaqHero";
+import FaqSection from "../features/faq/components/FaqSection";
+import { faqCategories } from "../features/faq/data/faq-page.data";
 import type { FaqPageItem } from "../features/faq/data/faq-page.data";
 import { siteUrl } from "../data/seo.data";
 import { innerContainerClass } from "../components/shared/section.styles";
@@ -18,6 +13,7 @@ const categoryIcons = { "Getting Started": Rocket, "Services & Pricing": Wallet,
 
 export default function FaqPage() {
   const remoteFaqs = useFaqs();
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
   const categories = useMemo(() => {
     if (remoteFaqs === null) return faqCategories;
     const groups = new Map<string, FaqPageItem[]>();
@@ -28,6 +24,9 @@ export default function FaqPage() {
     }
     return [...groups.entries()].map(([title, items], index) => ({ id: `category-${index}`, title, description: "Answers to common project questions.", Icon: categoryIcons[title as keyof typeof categoryIcons] ?? HelpCircle, items }));
   }, [remoteFaqs]);
+  const visibleCategories = selectedCategoryId
+    ? categories.filter((category) => category.id === selectedCategoryId)
+    : categories;
   const faqStructuredData = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -46,22 +45,7 @@ export default function FaqPage() {
   return (
     <>
       <JsonLd data={faqStructuredData} />
-      <PageHeroCompact
-        eyebrow={faqPageCopy.eyebrow}
-        eyebrowIcon={HelpCircle}
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "FAQ" }]}
-        title={faqPageCopy.title}
-        highlight={faqPageCopy.highlight}
-        subtitle={faqPageCopy.subtitle}
-        description={faqPageCopy.description}
-        chips={faqPageCopy.chips}
-        primaryCta={{
-          label: "Get a Free Quote",
-          href: "/contact",
-          showArrow: true,
-        }}
-        secondaryCta={{ label: "View Pricing", href: "/pricing" }}
-      />
+      <FaqHero />
 
       <section
         aria-label="FAQ categories"
@@ -70,31 +54,38 @@ export default function FaqPage() {
         <div
           className={`${innerContainerClass} flex flex-wrap items-center justify-center gap-2 py-4`}
         >
-          <span className="font-inter text-[11px] font-bold uppercase tracking-[0.14em] text-[#526987]">
-            Jump to
-          </span>
-          {categories.map((category) => (
-            <Link
-              key={category.id}
-              to={"/faq#" + category.id}
-              className="inline-flex min-h-9 items-center rounded-full border border-[#DCE9FF] bg-[#F7FAFF] px-3.5 font-inter text-xs font-semibold text-[#0f2c56] transition hover:border-[#5882E8] hover:bg-white hover:text-[#1670F5]"
+          <div
+            className="flex flex-wrap items-center justify-center gap-2"
+            role="group"
+            aria-label="Filter frequently asked questions by category"
+          >
+            <button
+              type="button"
+              aria-pressed={selectedCategoryId === null}
+              onClick={() => setSelectedCategoryId(null)}
+              className={`min-h-10 rounded-full px-4 font-inter text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8] sm:px-5 sm:text-sm ${selectedCategoryId === null ? "bg-[#102B50] text-white shadow-sm" : "bg-[#F5F9FF] text-[#526987] ring-1 ring-[#D9E7FB] hover:bg-[#EAF2FF] hover:text-[#102B50]"}`}
             >
-              {category.title}
-            </Link>
-          ))}
+              All Questions
+            </button>
+            {categories.map((category) => {
+              const isSelected = selectedCategoryId === category.id;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedCategoryId(category.id)}
+                  className={`min-h-10 rounded-full px-4 font-inter text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8] sm:px-5 sm:text-sm ${isSelected ? "bg-[#102B50] text-white shadow-sm" : "bg-[#F5F9FF] text-[#526987] ring-1 ring-[#D9E7FB] hover:bg-[#EAF2FF] hover:text-[#102B50]"}`}
+                >
+                  {category.title}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {categories.map((category, index) => (
-        <FaqCategory key={category.id} category={category} index={index} />
-      ))}
-
-      <CtaBanner
-        centered
-        eyebrow="Still Have Questions?"
-        title="Ask Me Anything Before You Commit"
-        description="No pressure and no sales script. Send your question and I will reply within one business day."
-      />
+      <FaqSection categories={visibleCategories} />
     </>
   );
 }

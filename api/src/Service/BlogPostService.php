@@ -7,10 +7,13 @@ namespace App\Service;
 use App\Entity\BlogPost;
 use App\Repository\BlogPostRepository;
 use App\Support\ApiException;
+use App\Support\ReadsInput;
 use App\Support\ValidationException;
 
 final class BlogPostService
 {
+    use ReadsInput;
+
     public function __construct(private readonly BlogPostRepository $blogPosts) {}
 
     /** @return list<array<string, mixed>> */
@@ -88,8 +91,24 @@ final class BlogPostService
     public function meta(): array
     {
         return [
-            'categories' => $this->blogPosts->categories(),
+            'categories' => $this->categories(),
         ];
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    public function statusCounts(): array
+    {
+        return $this->blogPosts->statusCounts();
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function categories(): array
+    {
+        return $this->blogPosts->categories();
     }
 
     /**
@@ -187,6 +206,10 @@ final class BlogPostService
         if (isset($input['is_published'])) {
             $isPublished = $this->bool($input['is_published']);
         }
+        if ($status === BlogPost::STATUS_PUBLISHED || $isPublished) {
+            $status = BlogPost::STATUS_PUBLISHED;
+            $isPublished = true;
+        }
 
         $sortOrder = $this->intOrNull($input['sort_order'] ?? null) ?? $blogPost->getSortOrder();
         if ($sortOrder < 0 || $sortOrder > 100000) {
@@ -216,30 +239,4 @@ final class BlogPostService
         $blogPost->setSortOrder($sortOrder);
     }
 
-    private function text(mixed $value): string
-    {
-        return is_scalar($value) ? trim((string) $value) : '';
-    }
-
-    private function intOrNull(mixed $value): ?int
-    {
-        return is_numeric($value) ? (int) $value : null;
-    }
-
-    private function bool(mixed $value): bool
-    {
-        if (is_bool($value)) {
-            return $value;
-        }
-
-        return in_array(strtolower((string) $value), ['1', 'true', 'yes', 'on'], true);
-    }
-
-    private function slugify(string $value): string
-    {
-        $slug = strtolower(trim($value));
-        $slug = preg_replace('/[^a-z0-9]+/', '-', $slug) ?? '';
-
-        return trim($slug, '-');
-    }
 }

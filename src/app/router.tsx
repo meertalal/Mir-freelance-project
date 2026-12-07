@@ -16,6 +16,8 @@ import {
   AdminFaqPage,
   AdminLoginPage,
   AdminPortfolioPage,
+  AdminPricingPage,
+  AdminPricingSettingsPage,
   AdminServicesPage,
   AdminSeoPage,
   AdminSettingsPage,
@@ -31,15 +33,26 @@ import {
   HomePage,
   LegalPage,
   NotFoundPage,
+  StatusPage,
   PortfolioPage,
   PricingPage,
   ProcessPage,
   ServiceDetailPage,
   ServicesPage,
   ThankYouPage,
+  FiveUPage,
 } from "./lazy-pages";
 
 export const router = createBrowserRouter([
+  {
+    path: "/5u",
+    element: (
+      <Suspense fallback={<PageLoader />}>
+        <FiveUPage />
+      </Suspense>
+    ),
+    errorElement: <RouteErrorPage />,
+  },
   {
     path: "/",
     element: <MainLayout />,
@@ -61,6 +74,12 @@ export const router = createBrowserRouter([
       { path: "privacy", element: <LegalPage doc="privacy" /> },
       { path: "terms", element: <LegalPage doc="terms" /> },
       { path: "cookies", element: <LegalPage doc="cookies" /> },
+      { path: "401", element: <StatusPage status="401" /> },
+      { path: "403", element: <StatusPage status="403" /> },
+      { path: "500", element: <StatusPage status="500" /> },
+      { path: "502", element: <StatusPage status="502" /> },
+      { path: "503", element: <StatusPage status="503" /> },
+      { path: "maintenance", element: <StatusPage status="maintenance" /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },
@@ -93,6 +112,10 @@ export const router = createBrowserRouter([
           { path: "submissions/:id", element: <AdminSubmissionDetailPage /> },
           { path: "testimonials", element: <AdminTestimonialsPage /> },
           { path: "services", element: <AdminServicesPage /> },
+          { path: "pricing", element: <AdminPricingPage /> },
+          { path: "pricing/website", element: <AdminPricingPage /> },
+          { path: "pricing/hourly", element: <AdminPricingPage /> },
+          { path: "pricing/settings", element: <AdminPricingSettingsPage /> },
           { path: "portfolio", element: <AdminPortfolioPage /> },
           { path: "blog", element: <AdminBlogPage /> },
           { path: "feedback", element: <AdminFeedbackPage /> },

@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { sharedServices, sharedTestimonials } from "../../data/site.data";
+import { publicJson } from "../admin/api/client";
 
 export type SiteService = {
   id: string;
@@ -52,10 +53,6 @@ type TestimonialResponse = {
   avatar: string;
   rating: number;
 };
-
-const API_URL = (
-  (import.meta.env.VITE_API_URL as string | undefined) || ""
-).replace(/\/+$/, "");
 
 const iconMap: Record<string, LucideIcon> = {
   code2: Code2,
@@ -99,14 +96,8 @@ function emit() {
   listeners.forEach((listener) => listener());
 }
 
-async function fetchJson(path: string): Promise<unknown> {
-  const response = await fetch(`${API_URL}${path}`, {
-    headers: { Accept: "application/json" },
-  });
-
-  if (!response.ok) return null;
-
-  return response.json().catch(() => null);
+function fetchJson(path: string): Promise<unknown> {
+  return publicJson(path);
 }
 
 async function load() {

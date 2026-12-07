@@ -1,165 +1,95 @@
-import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
-import type { ServicesSectionProps } from "../../types/services.types";
-import { services, serviceStats } from "../../data/services.data";
-import Reveal from "../../../../components/shared/Reveal";
-import ServiceCard from "./ServiceCard";
-import ServiceStats from "./ServiceStats";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useServices } from "../../../content/useContent";
+import ServiceOfferCard from "./ServiceOfferCard";
+import { useServiceOfferRail } from "./useServiceOfferRail";
 
-export default function ServicesSection({
-  title = "End to End Digital Solutions",
-  subtitle =
-    "Everything you need to build, launch, and grow your business in the digital world.",
-  allServicesHref = "/services",
-}: ServicesSectionProps) {
+const description =
+  "Comprehensive tech solutions, including custom software development, mobile apps, cloud services, and UI/UX design, crafted to meet your business needs.";
+
+export default function ServicesSection() {
+  const services = useServices();
+  const { active, focus, goTo, resume } = useServiceOfferRail(services.length);
+
+  if (services.length === 0) return null;
+
+  const activeIndex = active % services.length;
+  const activeService = services[activeIndex];
+
   return (
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="
-        services-section relative isolate w-full overflow-hidden scroll-mt-20 sm:scroll-mt-24
-        border-t border-[#D6E4F7]
-        bg-[#EAF2FF] px-4 py-10
-        min-[480px]:px-5
-        sm:px-6 sm:py-14
-        lg:px-8 lg:py-16
-        xl:px-10 xl:py-20
-        2xl:px-14 2xl:py-24
-        min-[1920px]:px-20 min-[1920px]:py-28
-        min-[2560px]:px-24 min-[2560px]:py-32
-      "
+      className="scroll-mt-20 bg-[#EAF2FF] px-4 py-12 sm:scroll-mt-24 sm:px-6 sm:py-16 lg:px-8 lg:py-20 xl:px-12 xl:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute -left-28 -top-28
-          h-64 w-64 rounded-full bg-white/40 blur-3xl
-          motion-safe:animate-service-orb
-          xl:h-80 xl:w-80
-          2xl:h-96 2xl:w-96
-        "
-      />
-
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute -bottom-36 -right-24
-          h-80 w-80 rounded-full bg-[#C9DEFF]/40 blur-3xl
-          motion-safe:animate-service-orb
-          xl:h-96 xl:w-96
-          2xl:h-[30rem] 2xl:w-[30rem]
-        "
-        style={{ animationDelay: "1.5s" }}
-      />
-
-      <div
-        className="
-          relative z-10 mx-auto w-full max-w-[1280px]
-          xl:max-w-[1360px]
-          min-[1600px]:max-w-[1480px]
-          min-[1920px]:max-w-[1680px]
-          min-[2560px]:max-w-[1920px]
-        "
-      >
-        <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] xl:gap-14 2xl:gap-16">
-          <header className="services-heading mb-0 xl:sticky xl:top-24">
+      <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1440px] 2xl:max-w-[1600px]">
+        <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
             <div className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="h-px w-8 shrink-0 bg-[#092F58] sm:w-10"
-              />
-              <p className="font-playfair text-xs font-bold uppercase tracking-[0.14em] text-[#092F58] sm:text-sm">
-                Our Services
+              <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#092F58]" />
+              <p className="font-playfair text-[11px] font-bold uppercase tracking-[0.14em] text-[#092F58] sm:text-xs">
+                Services
               </p>
             </div>
-
-            <h2
-              id="services-heading"
-              className="
-                mt-3 max-w-md font-montserrat text-3xl font-bold
-                leading-[1.12] tracking-tight text-[#10234B]
-                min-[480px]:text-4xl
-                xl:text-[42px]
-                2xl:text-5xl
-              "
-            >
-              {title}
+            <h2 id="services-heading" className="mt-2 font-montserrat text-2xl font-bold leading-tight tracking-tight text-[#10234b] min-[480px]:text-3xl lg:text-4xl xl:text-[42px]">
+              What We Offer
             </h2>
+          </div>
+          <p className="max-w-md font-inter text-xs leading-6 text-[#526987] min-[480px]:text-sm lg:text-right lg:text-base">
+            {description}
+          </p>
+        </header>
 
-            <p className="mt-3 max-w-md font-inter text-sm leading-7 text-[#526580] xl:mt-4 xl:text-base xl:leading-8">
-              {subtitle}
-            </p>
-
-            <Link
-              to={allServicesHref}
-              className="
-                group mt-6 inline-flex min-h-12 items-center justify-center gap-2
-                rounded-xl bg-[#092F58] px-5 py-2.5
-                font-inter text-sm font-semibold text-white
-                shadow-[0_10px_24px_rgba(9,47,88,0.22)]
-                transition-colors duration-300
-                hover:bg-[#12427A]
-                focus-visible:outline-none focus-visible:ring-2
-                focus-visible:ring-[#5882E8] focus-visible:ring-offset-4
-              "
-            >
-              View All Services
-              <ArrowRight
-                aria-hidden="true"
-                size={16}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </Link>
-
-            <div className="mt-8 max-w-md rounded-2xl border border-[#D6E4F7] bg-white/70 p-4 backdrop-blur-sm sm:p-5">
-              <p className="font-montserrat text-sm font-bold text-[#10234B]">
-                Need something custom?
-              </p>
-              <p className="mt-1 font-inter text-xs leading-relaxed text-[#526580] sm:text-[13px]">
-                Tell me about your idea and I will map the right solution for your business.
-              </p>
-              <Link
-                to="/contact"
-                className="
-                  group mt-3 inline-flex items-center gap-1.5
-                  font-inter text-xs font-semibold text-[#1670F5]
-                  transition-colors duration-300 hover:text-[#092F58]
-                  focus-visible:outline-none focus-visible:ring-2
-                  focus-visible:ring-[#5882E8] focus-visible:ring-offset-2
-                "
+        <div className="mt-8 min-[1025px]:hidden">
+          <ServiceOfferCard
+            key={activeService.id}
+            service={activeService}
+            index={activeIndex}
+            open
+            onOpen={() => goTo(activeIndex)}
+            carousel
+          />
+          <div className="mx-auto mt-4 flex w-full max-w-[38rem] items-center justify-between">
+            <span className="font-inter text-sm font-semibold tracking-[0.08em] text-[#526987]" aria-live="polite">
+              {String(activeIndex + 1).padStart(2, "0")}
+              <span className="mx-1.5 text-[#A8B8CC]">/</span>
+              {String(services.length).padStart(2, "0")}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => goTo((activeIndex - 1 + services.length) % services.length)}
+                aria-label="Show previous service"
+                className="grid h-11 w-11 place-items-center rounded-full border border-[#C9DCF7] bg-white text-[#102B50] shadow-[0_5px_14px_rgba(9,47,88,0.08)] transition hover:border-[#2878D8] hover:bg-[#102B50] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8]"
               >
-                Start a conversation
-                <ArrowRight
-                  aria-hidden="true"
-                  size={13}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                />
-              </Link>
+                <ArrowLeft size={19} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => goTo((activeIndex + 1) % services.length)}
+                aria-label="Show next service"
+                className="grid h-11 w-11 place-items-center rounded-full border border-[#102B50] bg-[#102B50] text-white shadow-[0_8px_18px_rgba(16,43,80,0.2)] transition hover:border-[#2878D8] hover:bg-[#2878D8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8]"
+              >
+                <ArrowRight size={19} aria-hidden="true" />
+              </button>
             </div>
-          </header>
-
-          <ul className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:gap-5">
-            {services.map((service, index) => (
-              <li key={service.id} className="min-w-0">
-                <Reveal delay={(index % 2) * 80} className="h-full">
-                  <ServiceCard service={service} />
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+          </div>
         </div>
 
         <div
-          className="
-            services-stats-wrap mt-8
-            motion-safe:animate-service-stats
-            sm:mt-10
-            xl:mt-12
-            2xl:mt-14
-            min-[1920px]:mt-16
-          "
+          className="mt-8 hidden overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[1025px]:block"
+          onMouseLeave={resume}
         >
-          <ServiceStats stats={serviceStats} />
+          <div className="flex w-max min-w-full items-stretch gap-3 sm:gap-3.5 lg:w-full lg:gap-4">
+            {services.map((service, index) => (
+              <ServiceOfferCard
+                key={service.id}
+                service={service}
+                index={index}
+                open={index === activeIndex}
+                onOpen={() => focus(index)}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -23,7 +23,7 @@ export type TechTool = {
   image?: string;
 };
 
-export type TechToolCategory = {
+type TechToolCategory = {
   id: string;
   title: string;
   description: string;
