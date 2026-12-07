@@ -66,14 +66,21 @@ export function AppSelect({
   useEffect(() => {
     if (!open) return;
     placeMenu();
+    const isWithinSelect = (target: EventTarget | null) => {
+      if (!(target instanceof Node)) return false;
+      return (
+        rootRef.current?.contains(target) === true ||
+        document.getElementById(listId)?.contains(target) === true
+      );
+    };
     const closeOnOutside = (event: PointerEvent) => {
-      const target = event.target;
-      if (!(target instanceof Node)) return;
-      if (rootRef.current?.contains(target)) return;
-      if (target instanceof Element && target.closest(`[data-app-select="${listId}"]`)) return;
-      setOpen(false);
+      if (!isWithinSelect(event.target)) setOpen(false);
+    };
+    const closeOnFocusOutside = (event: FocusEvent) => {
+      if (!isWithinSelect(event.target)) setOpen(false);
     };
     const onKey = (event: KeyboardEvent) => {
+      if (!isWithinSelect(event.target)) return;
       if (event.key === "Escape") {
         setOpen(false);
         buttonRef.current?.focus();
@@ -95,11 +102,13 @@ export function AppSelect({
     };
     const onReflow = () => placeMenu();
     document.addEventListener("pointerdown", closeOnOutside);
+    document.addEventListener("focusin", closeOnFocusOutside);
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onReflow);
     window.addEventListener("scroll", onReflow, true);
     return () => {
       document.removeEventListener("pointerdown", closeOnOutside);
+      document.removeEventListener("focusin", closeOnFocusOutside);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onReflow);
       window.removeEventListener("scroll", onReflow, true);
@@ -109,11 +118,13 @@ export function AppSelect({
   useEffect(() => {
     if (!open) return;
     const frame = window.requestAnimationFrame(() => {
-      const selectedIndex = options.findIndex((option) => option.value === value);
-      optionRefs.current[selectedIndex >= 0 ? selectedIndex : 0]?.focus();
+      const list = document.getElementById(listId);
+      const selectedOption = list?.querySelector<HTMLButtonElement>('[aria-selected="true"]');
+      const firstOption = list?.querySelector<HTMLButtonElement>('[role="option"]');
+      (selectedOption ?? firstOption)?.focus();
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [open, options, value]);
+  }, [open, listId]);
 
   const choose = (next: string) => {
     onChange(next);

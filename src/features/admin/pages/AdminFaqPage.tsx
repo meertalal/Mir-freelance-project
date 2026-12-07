@@ -44,10 +44,12 @@ export default function AdminFaqPage() {
     finally { setSaving(false); }
   };
   const moveFaq = (id: number, direction: -1 | 1) => {
-    const index = filtered.findIndex((item) => item.id === id);
-    const item = filtered[index];
-    const neighbor = filtered[index + direction];
-    if (!item || !neighbor || item.category !== neighbor.category) return;
+    const item = filtered.find((entry) => entry.id === id);
+    if (!item) return;
+    const categoryItems = filtered.filter((entry) => entry.category === item.category);
+    const categoryIndex = categoryItems.findIndex((entry) => entry.id === id);
+    const neighbor = categoryItems[categoryIndex + direction];
+    if (!neighbor) return;
 
     setItems((current) => {
       const currentIndex = current.findIndex((entry) => entry.id === item.id);
@@ -96,9 +98,10 @@ export default function AdminFaqPage() {
             </thead>
             <tbody className="divide-y divide-[#E6EEF9]">
               {view.rows.map((item) => {
-                const filteredIndex = filtered.findIndex((entry) => entry.id === item.id);
-                const canMoveUp = filteredIndex > 0 && filtered[filteredIndex - 1].category === item.category;
-                const canMoveDown = filteredIndex < filtered.length - 1 && filtered[filteredIndex + 1].category === item.category;
+                const categoryItems = filtered.filter((entry) => entry.category === item.category);
+                const categoryIndex = categoryItems.findIndex((entry) => entry.id === item.id);
+                const canMoveUp = categoryIndex > 0;
+                const canMoveDown = categoryIndex < categoryItems.length - 1;
                 return (
                   <tr key={item.id} className="bg-white hover:bg-[#F6FAFF]">
                     <td className={moduleCellClass}>
