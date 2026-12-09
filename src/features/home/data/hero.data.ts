@@ -7,12 +7,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-// Country type
-export type Country = {
-  name: string;
-  flag: string;
-};
-
 // Trust item type
 export type TrustItem = {
   title: string;
@@ -20,65 +14,21 @@ export type TrustItem = {
   Icon: LucideIcon;
 };
 
-// Country flag images
-export const countries: Country[] = [
-  {
-    name: "USA",
-    flag: "/image/flags/usa-flag.webp",
-  },
-  {
-    name: "Canada",
-    flag: "/image/flags/canadian-flag.webp",
-  },
-  {
-    name: "UK",
-    flag: "/image/flags/uk-flag.webp",
-  },
-  {
-    name: "Australia",
-    flag: "/image/flags/australian-flag.webp",
-  },
-  {
-    name: "UAE",
-    flag: "/image/flags/uae-flag.webp",
-  },
-  {
-    name: "Oman",
-    flag: "/image/flags/omani-flag.webp",
-  },
-  {
-    name: "Bahrain",
-    flag: "/image/flags/bahrain-flag.webp",
-  },
-  {
-    name: "Switzerland",
-    flag: "/image/flags/switzerland-flag.webp",
-  },
-  {
-    name: "Turkey",
-    flag: "/image/flags/turkish-flag.webp",
-  },
-  {
-    name: "Germany",
-    flag: "/image/flags/german-flag.webp",
-  },
-];
-
 // Trust information
 export const trustItems: TrustItem[] = [
   {
     title: "Reliable & Trusted",
-    description: "100% Genuine Process",
+    description: "On-time delivery & quality.",
     Icon: ShieldCheck,
   },
   {
     title: "Expert Guidance",
-    description: "From Idea to Deployment",
+    description: "Right solution for your needs.",
     Icon: Users,
   },
   {
     title: "Global Clients",
-    description: "USA, Canada, UK, UAE, Etc.",
+    description: "Serving businesses worldwide.",
     Icon: Globe2,
   },
 ];
@@ -93,19 +43,19 @@ export const floatingCards = [
     title: "5+ Years",
     subtitle: "Experience",
     icon: "award" as const,
-    className: "left-0 top-[38%]",
+    className: "left-0 top-[18%] sm:-left-4 2xl:-left-6 min-[1920px]:-left-8",
   },
   {
     title: "100+",
     subtitle: "Projects Delivered",
     icon: "layers" as const,
-    className: "left-0 bottom-[2%]",
+    className: "left-0 bottom-[24%] sm:-left-4 2xl:-left-6 min-[1920px]:-left-8",
   },
   {
     title: "Global Clients",
-    subtitle: "128+ Countries",
+    subtitle: "Worldwide",
     icon: "globe" as const,
-    className: "right-0 bottom-[12%]",
+    className: "right-0 top-[40%] sm:-right-4 2xl:-right-6 min-[1920px]:-right-8",
   },
 ];
 
@@ -115,6 +65,3 @@ export const floatingCardIcons = {
   layers: Layers3,
   globe: Globe2,
 } as const;
-
-// Type for floating card icon keys
-export type FloatingCardIconKey = keyof typeof floatingCardIcons;

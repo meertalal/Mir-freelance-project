@@ -1,147 +1,217 @@
-
+import { useEffect, useMemo, useRef, useState, type TouchEvent } from "react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import SectionHeader from "../../../../components/shared/SectionHeader";
-import { featuredWorkCopy, projects } from "../../data/works.data";
+import { projects } from "../../data/works.data";
 import { innerContainerClass, innerSectionClass } from "../../../../components/shared/section.styles";
-import type { ProjectCardProps } from "../../types/works.types";
+import SectionHeader from "../../../../components/shared/SectionHeader";
+import Reveal from "../../../../components/shared/Reveal";
+import type { Project } from "../../types/works.types";
 
-interface FeaturedWorkProps {
-  showAllProjectsLink?: boolean;
-}
+const CASE_EYEBROW = "Our Selected Creations";
+const CASE_TITLE = "Where Ideas Take Shape";
+const CASE_DESCRIPTION = "Bringing bold ideas to life through thoughtful design and innovative digital solutions.";
+const COUNTRY_FLAGS: Record<string, string> = {
+  Bahrain: "🇧🇭",
+  Canada: "🇨🇦",
+  Australia: "🇦🇺",
+  USA: "🇺🇸",
+  UK: "🇬🇧",
+  UAE: "🇦🇪",
+  Oman: "🇴🇲",
+};
 
-function ProjectCard({ project }: ProjectCardProps) {
-  return (
-    <article
-      className="
-        group flex h-full min-w-0 flex-col overflow-hidden
-        rounded-xl border border-slate-100 bg-white
-        transition-[transform,box-shadow,border-color] duration-300
-        hover:-translate-y-1 hover:border-blue-100
-        hover:shadow-[0_14px_35px_rgba(15,48,91,0.10)]
-      "
-    >
-      {/* Project image */}
-      <Link
-        to={project.href}
-        aria-label={`View ${project.title} project`}
-        className="block overflow-hidden rounded-xl bg-slate-100"
-      >
-        <div className="aspect-[16/10] overflow-hidden">
-          <img
-            src={project.image}
-            alt={project.imageAlt}
-            width={640}
-            height={400}
-            loading="lazy"
-            decoding="async"
-            className="
-              h-full w-full object-cover
-              transition-transform duration-500 ease-out
-              group-hover:scale-105
-            "
-          />
-        </div>
-      </Link>
+export default function FeaturedWork() {
+  const slides = useMemo(() => projects, []);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStartXRef = useRef<number | null>(null);
 
-      {/* Project details */}
-      <div
-        className="
-          flex flex-1 flex-col
-          px-3 py-3
-          sm:px-3 sm:py-4
-          xl:px-4
-          2xl:px-5
-        "
-      >
-        <h3
-          className="
-            min-w-0 text-sm font-bold leading-snug text-slate-900
-            transition-colors duration-300 group-hover:text-blue-700
-            sm:text-base xl:text-lg
-          "
-        >
-          <Link
-            to={project.href}
-            className="inline-flex min-h-11 items-center focus-visible:outline-2 focus-visible:outline-blue-500"
-          >
-            {project.title}
-          </Link>
-        </h3>
+  const goToSlide = (index: number) => {
+    setActiveIndex(((index % slides.length) + slides.length) % slides.length);
+  };
 
-        {/* Technology tags and country flag */}
-        <div className="mt-3 flex min-w-0 items-start justify-between gap-2">
-          <div className="flex min-w-0 flex-wrap items-center gap-1.5 xl:gap-2">
-            {project.tags.slice(0, 3).map((tag) => (
-              <span
-                key={tag}
-                className="
-                  max-w-full rounded-md bg-[#edf4ff]
-                  px-2 py-1 text-[11px] font-medium
-                  leading-tight text-[#2761bb]
-                  sm:text-[11px] xl:text-xs
-                "
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+  useEffect(() => {
+    if (paused || slides.length <= 1) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setActiveIndex((i) => (i + 1) % slides.length), 5000);
+    return () => window.clearInterval(timer);
+  }, [paused, slides.length]);
 
-          <img
-            src={project.flag}
-            alt="Country flag"
-            loading="lazy"
-            className="mt-0.5 h-auto w-5 shrink-0 object-contain sm:w-6"
-          />
-        </div>
-      </div>
-    </article>
-  );
-}
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    setPaused(true);
+    touchStartXRef.current = event.touches[0]?.clientX ?? null;
+  };
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStartXRef.current;
+    const end = event.changedTouches[0]?.clientX ?? null;
+    touchStartXRef.current = null;
+    if (start === null || end === null || Math.abs(start - end) < 40) return;
+    goToSlide(activeIndex + (start > end ? 1 : -1));
+  };
 
-export default function FeaturedWork({
-  showAllProjectsLink = true,
-}: FeaturedWorkProps) {
+  const activeProject = slides[activeIndex];
+
   return (
     <section
       id="featured-work"
-      aria-label="Featured projects"
-      className={`
-        ${innerSectionClass}
-        bg-white
-        2xl:px-16
-        min-[1920px]:px-20
-        min-[2560px]:px-24
-      `}
+      aria-labelledby="featured-work-title"
+      className={`${innerSectionClass} scroll-mt-20 bg-[#F7FAFF] sm:scroll-mt-24`}
     >
       <div className={`relative z-10 ${innerContainerClass}`}>
-        <SectionHeader
-          eyebrow={featuredWorkCopy.eyebrow}
-          title={featuredWorkCopy.title}
-          description={featuredWorkCopy.description}
-          actionLabel={
-            showAllProjectsLink ? "View All Projects" : undefined
-          }
-          actionHref="/projects"
-        />
+        <Reveal>
+          <SectionHeader
+            titleId="featured-work-title"
+            eyebrow={CASE_EYEBROW}
+            title={CASE_TITLE}
+            description={CASE_DESCRIPTION}
+            align="center"
+            alignLg="center"
+          />
+        </Reveal>
 
-        {/* Responsive project grid */}
-        <div
-          className="
-            grid w-full grid-cols-1 items-stretch
-            gap-5
-            min-[480px]:gap-6
-            sm:grid-cols-2 sm:gap-6
-            lg:grid-cols-3 lg:gap-6
-            xl:gap-7
-            2xl:gap-8
-            min-[1920px]:gap-9
-          "
-        >
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
+        <Reveal delay={80}>
+          <div
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocusCapture={() => setPaused(true)}
+            onBlurCapture={() => setPaused(false)}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="featured-work-carousel relative mx-auto w-full max-w-[820px] min-h-[360px] min-[1200px]:max-w-[980px] min-[1200px]:min-h-[420px] xl:max-w-[1100px] xl:min-h-[460px]"
+          >
+            <CaseStudyCard
+              key={`case-study-${activeIndex}`}
+              project={activeProject}
+              isActive
+              total={slides.length}
+            />
+            <button
+              type="button"
+              aria-label="Previous case study"
+              onClick={() => goToSlide(activeIndex - 1)}
+              className="absolute left-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-0 bg-[#1670F5] text-white shadow-[0_10px_24px_rgba(22,112,245,0.35)] transition hover:bg-[#0e5ed6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8] max-[767px]:left-0 max-[767px]:h-[30px] max-[767px]:w-[30px] min-[768px]:max-[1199px]:left-[calc(12%-60px)] min-[768px]:max-[1199px]:h-[52px] min-[768px]:max-[1199px]:w-[52px] min-[1200px]:left-[-60px] min-[1200px]:h-[36px] min-[1200px]:w-[36px]"
+            >
+              <ArrowRight size={16} className="rotate-180 text-white" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next case study"
+              onClick={() => goToSlide(activeIndex + 1)}
+              className="absolute right-3 top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-0 bg-[#1670F5] text-white shadow-[0_10px_24px_rgba(22,112,245,0.35)] transition hover:bg-[#0e5ed6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8] max-[767px]:right-0 max-[767px]:h-[30px] max-[767px]:w-[30px] min-[768px]:max-[1199px]:right-[calc(12%-60px)] min-[768px]:max-[1199px]:h-[52px] min-[768px]:max-[1199px]:w-[52px] min-[1200px]:right-[-60px] min-[1200px]:h-[36px] min-[1200px]:w-[36px]"
+            >
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </div>
+        </Reveal>
+
+        <Reveal delay={140}>
+          <div className="mx-auto mt-10 flex w-fit flex-row items-center gap-3 lg:mt-12 lg:gap-4">
+            {slides.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={`Go to case study ${i + 1}`}
+                aria-current={i === activeIndex ? "step" : undefined}
+                onClick={() => goToSlide(i)}
+                className={`h-[7px] w-[7px] rounded-full transition-all duration-300 ${
+                  i === activeIndex
+                    ? "bg-[#1670F5] shadow-[0_0_0_6px_rgba(22,112,245,0.35)]"
+                    : "bg-[#d4d4d4] hover:bg-[#b8b8b8]"
+                }`} />
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
+  );
+}
+
+interface CaseStudyCardProps {
+  project: Project;
+  isActive: boolean;
+  total: number;
+}
+
+function CaseStudyCard({
+  project,
+  isActive,
+  total,
+}: CaseStudyCardProps) {
+  if (total <= 1 && !isActive) return null;
+
+  const flag = COUNTRY_FLAGS[project.country ?? ""] ?? "";
+
+  return (
+    <Link
+      to={project.href}
+      aria-label={`View ${project.title} case study`}
+      className={[
+        "block overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-[0_35px_70px_-20px_rgba(15,48,91,0.16)]",
+        isActive ? "z-10 relative opacity-100 scale-100" : "z-0 opacity-0 scale-90 pointer-events-none",
+        "featured-work-card w-full max-w-[820px] min-h-[360px] rounded-[2.5rem] bg-[#f2f2f2] max-[1024px]:mx-auto max-[767px]:w-[78%] max-[767px]:!h-[560px] min-[768px]:max-[1024px]:w-[76%] min-[768px]:max-[1199px]:min-h-[400px]",
+        isActive ? "min-[1200px]:max-w-[980px] min-[1200px]:h-[420px] min-[1200px]:rounded-[3rem]" : "min-[1200px]:max-w-[720px] min-[1200px]:h-[340px] min-[1200px]:rounded-[2.5rem]",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      <div className="relative h-full w-full overflow-hidden flex flex-col items-center min-[1200px]:flex-row">
+        {/* Image on left */}
+        <div className="featured-work-image-frame relative h-[240px] w-full shrink-0 rounded-[2.5rem] bg-[#092F58] overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] max-[767px]:h-[170px] min-[768px]:max-[1199px]:h-[300px] min-[1200px]:h-[340px] min-[1200px]:w-[360px] min-[1200px]:rounded-[3rem]">
+          <img
+            src={project.image}
+            alt={project.imageAlt}
+            width={900}
+            height={900}
+            loading="lazy"
+            decoding="async"
+            className="featured-work-image absolute inset-0 h-full w-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105 min-[768px]:max-[1199px]:object-contain"
+          />
+        </div>
+
+        {/* Text on right */}
+        <div className="flex-1 px-8 py-8 max-[767px]:px-4 max-[767px]:py-4 min-[1200px]:pl-14 min-[1200px]:pr-12 min-[1200px]:pt-14 min-[1200px]:pb-14">
+          {/* Country flag + country */}
+          <div className="inline-flex items-center gap-2 mb-4 max-[767px]:mb-3 min-[1200px]:mb-8">
+            <span className="text-[16px]">{flag}</span>
+            <span className="font-inter text-xs font-medium uppercase tracking-wider text-[#526580] min-[1200px]:text-sm">
+              {project.country}
+            </span>
+          </div>
+
+                    <h3 className="text-[22px] font-inter font-medium text-[#10234B] leading-[1.25] mb-4 max-[767px]:mb-3 min-[1200px]:text-[28px] min-[1200px]:mb-6"
+            >
+            {project.title}
+          </h3>
+
+          {(project.longDescription ?? project.description).split('\n').map((para, i) => (
+            <p key={i} className="text-[13px] font-inter text-[#526580] leading-[1.7] mb-4 max-[767px]:mb-3 min-[1200px]:text-[14px] min-[1200px]:mb-5 max-[767px]:line-clamp-4"
+              >
+              {para}
+            </p>
+          ))}
+
+          {project.tags.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-6 max-[767px]:mb-4 min-[1200px]:mb-8">
+              {project.tags.map((tag) => (
+                <span key={tag} className="text-[11px] font-inter font-medium uppercase tracking-wider text-[#1670F5] bg-[#1670F520] px-3 py-1 rounded-full">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
+          <a
+            href={project.href}
+            className="inline-flex items-center gap-2 text-[#10234B] font-inter text-[11px] font-medium underline underline-offset-2 hover:opacity-80 transition min-[1200px]:text-base"
+            aria-label={`Read more about ${project.title}`}
+          >
+            Read More
+            <span className="h-4 w-4 rounded-full border border-[#10234B] flex items-center justify-center">
+              <ArrowRight size={10} className="text-[#10234B]" aria-hidden="true" />
+            </span>
+          </a>
+        </div>
+      </div>
+    </Link>
   );
 }

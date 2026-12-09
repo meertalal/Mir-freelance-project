@@ -1,14 +1,11 @@
 export interface Project {
   id: string;
   title: string;
+  description: string;
+  longDescription?: string;
   image: string;
   imageAlt: string;
   tags: string[];
-  flag: string;
+  country?: string;
   href: string;
 }
-
-export interface ProjectCardProps {
-  project: Project;
-}
-export type { SectionHeaderProps } from "../../../components/shared/SectionHeader";

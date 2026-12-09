@@ -1,233 +1,37 @@
-import type { CSSProperties } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import WorldMapIllustration from "./WorldMapIllustration";
-import { countries, trustItems } from "../../data/hero.data";
+import HeroSectionContent from "./HeroSectionContent";
+import HeroVisual from "./HeroVisual";
+import HeroTrustIndicators from "./HeroTrustIndicators";
+import { homePageHeroFromTopClass, homePageHeroViewportClass } from "../../../../components/shared/section.styles";
 
 export default function HeroSection() {
   return (
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="hero-section relative isolate w-full overflow-hidden bg-white"
+      className={`hero-section relative isolate w-full overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F8FBFF_100%)] ${homePageHeroFromTopClass} ${homePageHeroViewportClass}`}
+      data-no-reveal
     >
-      {/* Background */}
       <div
         aria-hidden="true"
-        className="hero-background pointer-events-none absolute inset-0 z-0 bg-[url('/image/home-hero/global-connections-world-map.webp')] bg-cover bg-center bg-no-repeat motion-safe:animate-[heroBackground_24s_ease-in-out_infinite_alternate]"
+        className="hero-background pointer-events-none absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat"
       />
-
-      {/* Ambient glow */}
       <div
         aria-hidden="true"
-        className="hero-ambient-glow pointer-events-none absolute -right-16 top-12 z-[1] h-64 w-64 rounded-full bg-blue-300/20 blur-3xl sm:h-72 sm:w-72 2xl:h-96 2xl:w-96"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(255,255,255,0.52)_0%,rgba(255,255,255,0.34)_52%,rgba(255,255,255,0.58)_100%)]"
       />
-
-      {/* Responsive hero container */}
       <div
         className={[
-          "relative z-10 mx-auto grid w-[calc(100%-3rem)]",
-          "max-w-[1248px] grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]",
-          "items-center gap-6 py-10",
-          "xl:min-h-[calc(100svh-76px)]",
-          "xl:max-w-[1360px] xl:gap-8 xl:py-[clamp(2rem,5vh,4rem)]",
-          "2xl:w-[calc(100%-5rem)] 2xl:max-w-[1680px]",
-          "2xl:min-h-[calc(100svh-80px)] 2xl:gap-12",
-          "min-[1920px]:w-[calc(100%-6rem)]",
-          "min-[1920px]:max-w-[2000px]",
-          "min-[1920px]:min-h-[calc(100svh-92px)]",
-          "min-[1920px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]",
-          "min-[1920px]:gap-16",
-          "min-[1920px]:py-[clamp(2.5rem,6vh,5.5rem)]",
-          "min-[2560px]:w-[calc(100%-10rem)]",
-          "min-[2560px]:max-w-[2400px]",
-          "min-[2560px]:min-h-[calc(100svh-104px)]",
-          "min-[2560px]:gap-24",
-          "max-[1279px]:min-h-0",
-          "max-[767px]:w-[calc(100%-2rem)]",
-          "max-[767px]:grid-cols-1 max-[767px]:gap-2 max-[767px]:py-5",
-          "max-[420px]:w-[calc(100%-1.5rem)]",
+          "relative z-10 mx-auto w-[calc(100%-3rem)] max-w-[1280px] origin-top scale-100",
+          "flex flex-col min-[1025px]:grid min-[1025px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[1025px]:grid-rows-[auto_auto] min-[1025px]:items-start min-[1025px]:gap-x-8 xl:gap-x-10",
+          "pb-8 pt-0 xl:pb-12 2xl:pb-16",
         ].join(" ")}
       >
-        {/* LEFT: Content */}
-        <div className="relative z-10 min-w-0 xl:py-4 2xl:py-6 min-[1920px]:py-8 min-[2560px]:py-10">
-          {/* Eyebrow */}
-          <div className="mb-5 flex w-full max-w-max items-center gap-3 motion-safe:animate-[heroReveal_700ms_cubic-bezier(0.22,1,0.36,1)_both] 2xl:mb-6 max-[767px]:mb-3 max-[420px]:gap-2">
-            <span
-              aria-hidden="true"
-              className="h-px w-8 shrink-0 bg-[#092f58] sm:w-12 2xl:w-16"
-            />
-
-            <p className="whitespace-nowrap font-playfair text-[11px] font-semibold uppercase tracking-[0.12em] text-[#092f58] sm:text-xs 2xl:text-sm max-[420px]:text-[11px] max-[420px]:tracking-[0.06em]">
-              Software Development · AI · Automation
-            </p>
-
-            <span
-              aria-hidden="true"
-              className="h-px min-w-3 flex-1 bg-[#092f58] sm:min-w-8"
-            />
-          </div>
-
-          {/* Heading */}
-          <h1
-            id="hero-title"
-            className={[
-              "mb-4 max-w-[600px] font-montserrat font-bold",
-              "text-[clamp(2rem,3.2vw,2.9rem)] leading-[1.08]",
-              "tracking-[-0.045em] text-[#10234b]",
-              "motion-safe:animate-[heroReveal_850ms_cubic-bezier(0.22,1,0.36,1)_120ms_both]",
-              "2xl:max-w-[780px]",
-              "2xl:text-[clamp(3.1rem,3.2vw,4rem)]",
-              "min-[1920px]:max-w-[920px]",
-              "min-[1920px]:text-[clamp(3.8rem,3vw,5rem)]",
-              "min-[2560px]:max-w-[1100px]",
-              "min-[2560px]:text-[5.5rem]",
-              "max-[767px]:mb-3",
-              "max-[420px]:text-[clamp(1.65rem,8vw,2.15rem)]",
-            ].join(" ")}
-          >
-            Digital Solutions
-            <br />
-            for Businesses in
-            <br />
-            <span className="text-[#2563eb]">
-              Worldwide
-            </span>
-          </h1>
-
-          {/* Description */}
-          <p
-            className={[
-              "mb-5 max-w-[490px] font-inter text-xs",
-              "leading-[1.8] text-slate-700",
-              "motion-safe:animate-[heroReveal_800ms_cubic-bezier(0.22,1,0.36,1)_240ms_both]",
-              "2xl:mb-6 2xl:max-w-[640px] 2xl:text-base",
-              "min-[1920px]:max-w-[760px] min-[1920px]:text-lg min-[1920px]:leading-8",
-              "min-[2560px]:max-w-[880px] min-[2560px]:text-xl min-[2560px]:leading-9",
-              "max-[767px]:mb-4 max-[767px]:text-[13px]",
-              "max-[420px]:text-[12px] max-[420px]:leading-[1.65]",
-            ].join(" ")}
-          >
-            We help startups and businesses build modern websites, mobile apps
-            and automation solutions — backed by reliable support and on-time
-            delivery.
-          </p>
-
-          {/* Buttons */}
-          <div className="flex flex-wrap items-center gap-3 motion-safe:animate-[heroReveal_800ms_cubic-bezier(0.22,1,0.36,1)_340ms_both] 2xl:gap-4 max-[420px]:gap-2">
-            <Link
-              to="/contact"
-              className={[
-                "group inline-flex min-h-12 items-center justify-center gap-4",
-                "rounded-xl border border-[#092f58] bg-[#092f58] px-6",
-                "font-inter text-xs font-bold uppercase tracking-wide text-white",
-                "no-underline shadow-[0_6px_18px_rgba(9,47,88,0.18)]",
-                "transition-[transform,box-shadow,background-color] duration-300",
-                "hover:-translate-y-1 hover:border-[#5882E8]",
-                "hover:bg-[#5882E8] hover:shadow-[0_12px_28px_rgba(88,130,232,0.35)]",
-                "focus-visible:outline-2 focus-visible:outline-offset-4",
-                "focus-visible:outline-[#5882E8] motion-reduce:transition-none",
-                "2xl:min-h-14 2xl:px-8 2xl:text-sm",
-                "min-[1920px]:min-h-16 min-[1920px]:px-10 min-[1920px]:text-base",
-                "min-[2560px]:min-h-[4.25rem] min-[2560px]:px-12 min-[2560px]:text-lg",
-                "max-[420px]:min-h-11 max-[420px]:gap-2",
-                "max-[420px]:rounded-lg max-[420px]:px-3 max-[420px]:text-[11px]",
-              ].join(" ")}
-            >
-              Get a Quote
-              <ArrowRight
-                size={18}
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none"
-              />
-            </Link>
-
-            <Link
-              to="/portfolio"
-              className={[
-                "inline-flex min-h-12 items-center justify-center rounded-xl",
-                "border border-slate-200 bg-white/95 px-6",
-                "font-inter text-xs font-bold text-[#092f58] no-underline",
-                "shadow-sm transition-[transform,box-shadow,background-color,border-color] duration-300",
-                "hover:-translate-y-1 hover:border-[#5882E8]",
-                "hover:bg-[#f0f5ff] hover:shadow-[0_10px_24px_rgba(9,47,88,0.12)]",
-                "focus-visible:outline-2 focus-visible:outline-offset-4",
-                "focus-visible:outline-[#5882E8] motion-reduce:transition-none",
-                "2xl:min-h-14 2xl:px-8 2xl:text-sm",
-                "min-[1920px]:min-h-16 min-[1920px]:px-10 min-[1920px]:text-base",
-                "min-[2560px]:min-h-[4.25rem] min-[2560px]:px-12 min-[2560px]:text-lg",
-                "max-[420px]:min-h-11 max-[420px]:rounded-lg",
-                "max-[420px]:px-3 max-[420px]:text-[11px]",
-              ].join(" ")}
-            >
-              View Our Work
-            </Link>
-          </div>
-
-          {/* Trust information */}
-          <div className="hero-trust-grid mt-7 grid grid-cols-3 gap-3 2xl:mt-10 2xl:gap-6 min-[1920px]:mt-12 min-[1920px]:gap-8 min-[2560px]:gap-10 max-[767px]:mt-5 max-[767px]:gap-2 max-[420px]:gap-1">
-            {trustItems.map(({ title, description, Icon }, index) => (
-              <div
-                key={title}
-                style={{
-                  animationDelay: `${450 + index * 140}ms`,
-                }}
-                className="flex min-w-0 items-start gap-2 motion-safe:animate-[heroReveal_750ms_cubic-bezier(0.22,1,0.36,1)_both] 2xl:gap-3 max-[767px]:gap-1.5"
-              >
-                <Icon
-                  size={23}
-                  aria-hidden="true"
-                  className="mt-0.5 shrink-0 text-[#2580ff] sm:h-7 sm:w-7 2xl:h-8 2xl:w-8 max-[420px]:h-4 max-[420px]:w-4"
-                />
-
-                <div className="min-w-0">
-                  <p className="font-roboto-condensed text-xs font-bold leading-snug text-[#092f58] sm:text-sm 2xl:text-base">
-                    {title}
-                  </p>
-
-                  <p className="mt-1 font-inter text-[11px] leading-relaxed text-slate-500 sm:text-xs 2xl:text-sm">
-                    {description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Country flags */}
-          <div
-            className="hero-country-flags mt-7 flex flex-wrap items-center gap-2 motion-safe:animate-[heroReveal_800ms_cubic-bezier(0.22,1,0.36,1)_650ms_both] 2xl:mt-8 2xl:gap-3 max-[767px]:mt-4"
-            aria-label="Countries served"
-          >
-            {countries.map(({ name, flag }, index) => (
-              <span
-                key={name}
-                title={name}
-                style={
-                  {
-                    "--flag-delay": `${index * 100}ms`,
-                  } as CSSProperties
-                }
-                className="hero-country-flag inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-white shadow-[0_2px_8px_rgba(9,47,88,0.18)] ring-1 ring-slate-200 transition-[transform,box-shadow] duration-300 hover:-translate-y-2 hover:scale-110 hover:shadow-[0_8px_18px_rgba(88,130,232,0.28)] motion-reduce:animate-none max-[767px]:h-7 max-[767px]:w-7 max-[420px]:h-6 max-[420px]:w-6 sm:h-10 sm:w-10 2xl:h-11 2xl:w-11"
-              >
-                <img
-                  src={flag}
-                  alt={`${name} flag`}
-                  width={40}
-                  height={40}
-                  loading="eager"
-                  decoding="async"
-                  className="block h-full w-full rounded-full object-cover"
-                />
-              </span>
-            ))}
-          </div>
+        <div className="relative z-10 order-1 min-w-0 min-[1025px]:col-start-1 min-[1025px]:row-start-1">
+          <HeroSectionContent />
         </div>
-
-        {/* RIGHT: Illustration */}
-        <div className="relative z-10 flex min-w-0 items-center justify-center motion-safe:animate-[heroVisualReveal_1100ms_cubic-bezier(0.22,1,0.36,1)_180ms_both] max-[767px]:mt-0">
-          <div className="w-full max-w-[650px] xl:max-w-[700px] 2xl:max-w-[820px] min-[1920px]:max-w-[960px] min-[2560px]:max-w-[1100px]">
-            <WorldMapIllustration />
-          </div>
+        <HeroVisual />
+        <div className="relative z-10 order-3 min-w-0 min-[1025px]:col-start-1 min-[1025px]:row-start-2">
+          <HeroTrustIndicators />
         </div>
       </div>
     </section>

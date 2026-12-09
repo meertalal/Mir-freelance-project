@@ -16,47 +16,22 @@ import {
 
 export const brand = {
   name: "Mir Talal",
-  subtitle: "Freelance Web Developer",
+  subtitle: "Full-Stack & AI Developer",
   tagline:
     "Helping startups and businesses build modern websites, mobile apps and automation solutions that actually deliver.",
   email: "mirtalal.baloch@yahoo.com",
   phone: "+1 438 905 4165",
-  location: "Pakistan (Serving Worldwide)",
-  hours: "Mon – Sat · 10:00 AM – 7:00 PM (PKT)",
+  whatsappHref: "https://wa.me/14389054165",
+  location: "Serving Clients Worldwide",
+  hours: "Mon to Sat, 10:00 AM to 7:00 PM",
 } as const;
-
-export const socialLinks = [
-  { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" },
-  { id: "facebook", label: "Facebook", href: "https://facebook.com" },
-  { id: "twitter", label: "Twitter", href: "https://twitter.com" },
-  { id: "instagram", label: "Instagram", href: "https://instagram.com" },
-  { id: "github", label: "GitHub", href: "https://github.com" },
-  { id: "youtube", label: "YouTube", href: "https://youtube.com" },
-] as const;
-
-export const footerQuickLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Process", href: "/process" },
-  { label: "Contact", href: "/contact" },
-] as const;
-
-export const footerServices = [
-  { label: "Web Development", href: "/services" },
-  { label: "Mobile Apps", href: "/services" },
-  { label: "AI Agents", href: "/services" },
-  { label: "SaaS Development", href: "/services" },
-  { label: "Cloud & DevOps", href: "/services" },
-  { label: "Digital Marketing", href: "/services" },
-] as const;
 
 export const processSteps: {
   id: string;
   step: number;
   title: string;
   description: string;
+  duration: string;
   icon: LucideIcon;
   tasks: string[];
 }[] = [
@@ -65,6 +40,7 @@ export const processSteps: {
     step: 1,
     title: "Discovery",
     description: "Understanding goals, users, and requirements.",
+    duration: "2-3 days",
     icon: Search,
     tasks: [
       "Requirement analysis",
@@ -78,6 +54,7 @@ export const processSteps: {
     step: 2,
     title: "Planning",
     description: "Creating timelines, architecture, and roadmaps.",
+    duration: "3-5 days",
     icon: CalendarDays,
     tasks: [
       "Project roadmap",
@@ -91,6 +68,7 @@ export const processSteps: {
     step: 3,
     title: "Development",
     description: "Design, build, and rigorously test the product.",
+    duration: "2-4 weeks",
     icon: Code2,
     tasks: [
       "UI/UX design",
@@ -104,6 +82,7 @@ export const processSteps: {
     step: 4,
     title: "Launch",
     description: "Smooth rollout with monitoring and handover.",
+    duration: "3-5 days",
     icon: Rocket,
     tasks: [
       "Production deployment",
@@ -117,6 +96,7 @@ export const processSteps: {
     step: 5,
     title: "Ongoing Support",
     description: "Maintenance, updates, and continuous improvement.",
+    duration: "Ongoing",
     icon: Headset,
     tasks: [
       "Bug fixes",
@@ -148,56 +128,72 @@ export const sharedServices = [
     title: "Web Development",
     description: "Modern, responsive websites using latest technologies.",
     icon: Code2,
-    href: "/services",
+    href: "/services/web-development",
+    image: "/image/services/serviceWebDevelopment.webp",
+    imageAlt: "Laptop displaying code in a modern workspace",
   },
   {
     id: "mobile-app-development",
     title: "Mobile App Development",
     description: "iOS & Android apps tailored to your business needs.",
     icon: Smartphone,
-    href: "/services",
+    href: "/services/mobile-app-development",
+    image: "/image/services/serviceMobileAppDevelopment.webp",
+    imageAlt: "Smartphone displaying a mobile app beside design sketches",
   },
   {
     id: "ai-agents-automation",
     title: "AI Agents & Automation",
     description: "AI voice agents, chatbots and workflow automation.",
     icon: Bot,
-    href: "/services",
+    href: "/services/ai-agents-automation",
+    image: "/image/services/serviceAiAgentsAutomation.webp",
+    imageAlt: "Glowing AI neural network orb above a laptop",
   },
   {
     id: "chatbot-development",
     title: "Chatbot Development",
     description: "Smart chatbots for websites, WhatsApp and business platforms.",
     icon: MessageSquareMore,
-    href: "/services",
+    href: "/services/chatbot-development",
+    image: "/image/services/serviceChatbotDevelopment.webp",
+    imageAlt: "Smartphone showing a chatbot conversation on a desk",
   },
   {
     id: "saas-development",
     title: "SaaS & Product Development",
-    description: "Scalable SaaS products with multi-tenant architecture.",
+    description: "Scalable SaaS products built for multiple tenants.",
     icon: Database,
-    href: "/services",
+    href: "/services/saas-development",
+    image: "/image/services/serviceSaasProductDevelopment.webp",
+    imageAlt: "Laptop displaying a SaaS analytics dashboard",
   },
   {
     id: "ui-ux-design",
     title: "UI/UX Design",
-    description: "Clean, modern and conversion-focused designs.",
+    description: "Clean, modern designs built to convert.",
     icon: Palette,
-    href: "/services",
+    href: "/services/ui-ux-design",
+    image: "/image/services/serviceUiUxDesign.webp",
+    imageAlt: "Designer wireframes, tablet mockup and blue color swatches",
   },
   {
     id: "cloud-devops",
     title: "Cloud & DevOps",
     description: "Deployment, server setup, CI/CD and maintenance.",
     icon: Cloud,
-    href: "/services",
+    href: "/services/cloud-devops",
+    image: "/image/services/serviceCloudDevops.webp",
+    imageAlt: "Server room with blue-lit racks and cabling",
   },
   {
     id: "digital-marketing",
     title: "Digital Marketing",
     description: "SEO, content strategy and social media marketing.",
     icon: ChartNoAxesCombined,
-    href: "/services",
+    href: "/services/digital-marketing",
+    image: "/image/services/serviceDigitalMarketing.webp",
+    imageAlt: "Laptop with marketing analytics charts beside a planning notebook",
   },
 ] as const;
 
@@ -212,8 +208,7 @@ export const sharedProjects = [
     tags: ["AI", "SaaS", "Web App"],
     category: "saas",
     country: "USA",
-    flag: "/image/flags/usa-flag.webp",
-    href: "/portfolio",
+    href: "/portfolio/voice-agent",
   },
   {
     id: "estate-crm",
@@ -225,8 +220,7 @@ export const sharedProjects = [
     tags: ["Web", "CRM", "Automation"],
     category: "web",
     country: "Canada",
-    flag: "/image/flags/canadian-flag.webp",
-    href: "/portfolio",
+    href: "/portfolio/estate-crm",
   },
   {
     id: "ecommerce-marketplace",
@@ -238,8 +232,7 @@ export const sharedProjects = [
     tags: ["Mobile", "Payment", "SaaS"],
     category: "mobile",
     country: "Australia",
-    flag: "/image/flags/australian-flag.webp",
-    href: "/portfolio",
+    href: "/portfolio/ecommerce-marketplace",
   },
   {
     id: "healthcare-app",
@@ -251,8 +244,7 @@ export const sharedProjects = [
     tags: ["Mobile", "Health", "UX"],
     category: "mobile",
     country: "UK",
-    flag: "/image/flags/uk-flag.webp",
-    href: "/portfolio",
+    href: "/portfolio/healthcare-app",
   },
   {
     id: "saas-analytics",
@@ -264,8 +256,7 @@ export const sharedProjects = [
     tags: ["SaaS", "Analytics", "Web"],
     category: "saas",
     country: "UAE",
-    flag: "/image/flags/uae-flag.webp",
-    href: "/portfolio",
+    href: "/portfolio/saas-analytics",
   },
   {
     id: "lms",
@@ -277,8 +268,7 @@ export const sharedProjects = [
     tags: ["Web", "EdTech", "SaaS"],
     category: "web",
     country: "Oman",
-    flag: "/image/flags/omani-flag.webp",
-    href: "/portfolio",
+    href: "/portfolio/lms",
   },
 ] as const;
 
@@ -290,7 +280,7 @@ export const sharedTestimonials = [
     author: "Michael Thompson",
     role: "CEO",
     company: "Real Estate Company",
-    avatar: "/image/profile.webp",
+    avatar: "/image/clients/clientMichaelThompson.webp",
     rating: 5,
   },
   {
@@ -300,7 +290,7 @@ export const sharedTestimonials = [
     author: "Sarah Johnson",
     role: "Founder",
     company: "Digital Solutions",
-    avatar: "/image/profile.webp",
+    avatar: "/image/clients/clientSarahJohnson.webp",
     rating: 5,
   },
   {
@@ -310,7 +300,7 @@ export const sharedTestimonials = [
     author: "David Lee",
     role: "Product Manager",
     company: "Technology Company",
-    avatar: "/image/profile.webp",
+    avatar: "/image/clients/clientDavidLee.webp",
     rating: 5,
   },
   {
@@ -320,7 +310,7 @@ export const sharedTestimonials = [
     author: "James Wilson",
     role: "CEO",
     company: "Growth Labs",
-    avatar: "/image/profile.webp",
+    avatar: "/image/clients/clientJamesWilson.webp",
     rating: 5,
   },
 ] as const;

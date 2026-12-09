@@ -1,0 +1,32 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    DirectoryIndex index.html index.php index.htm
+
+    # Do not expose application internals when this directory is the FTP document root.
+    RewriteRule ^(?:\.|vendor(?:/|$)|src(?:/|$)|bootstrap(?:/|$)|config(?:/|$)|migrations(?:/|$)|var(?:/|$)|logs(?:/|$)|bin(?:/|$)|composer\.(?:json|lock)$) - [F,L,NC]
+
+    # Send API requests to the PHP front controller.
+    RewriteRule ^api(?:/.*)?$ public/index.php [QSA,L]
+
+    # Uploaded media is stored under the API public directory.
+    RewriteRule ^uploads/(.*)$ public/uploads/$1 [L]
+
+    # Serve existing site files directly, then send client-side routes to React.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+    RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+    <FilesMatch "\.html$">
+        Header always set Cache-Control "no-cache, no-store, must-revalidate"
+        Header always set Pragma "no-cache"
+        Header always set Expires "0"
+    </FilesMatch>
+</IfModule>

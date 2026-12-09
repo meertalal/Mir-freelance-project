@@ -8,7 +8,13 @@ type CountrySearchSelectProps = {
   onChange: (countryName: string) => void;
   countries: CountryOption[];
   placeholder?: string;
+  showDialCode?: boolean;
+  panelClassName?: string;
+  triggerClassName?: string;
 };
+
+const defaultTriggerClass =
+  "flex min-h-11 w-full items-center justify-between rounded-xl border border-slate-200 bg-[#F7FAFF] py-3 text-left text-base text-slate-800 outline-none transition focus:border-[#1670F5] focus:bg-white focus:ring-2 focus:ring-[#1670F5]/20 focus:shadow-[0_0_0_1px_#1670F5] sm:text-sm";
 
 export default function CountrySearchSelect({
   id,
@@ -16,6 +22,9 @@ export default function CountrySearchSelect({
   onChange,
   countries,
   placeholder = "Select a country",
+  showDialCode = false,
+  panelClassName = "",
+  triggerClassName,
 }: CountrySearchSelectProps) {
   const [open, setOpen] = useState(false);
   const [dropUp, setDropUp] = useState(false);
@@ -84,10 +93,12 @@ export default function CountrySearchSelect({
       return countries;
     }
 
-    return countries.filter((country) =>
-      country.name.toLowerCase().includes(normalizedQuery),
+    return countries.filter(
+      (country) =>
+        country.name.toLowerCase().includes(normalizedQuery) ||
+        (showDialCode && country.phoneCode.includes(normalizedQuery)),
     );
-  }, [countries, query]);
+  }, [countries, query, showDialCode]);
 
   const handleSelect = (countryName: string) => {
     onChange(countryName);
@@ -101,7 +112,16 @@ export default function CountrySearchSelect({
         id={id}
         type="button"
         onClick={openList}
-        className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-slate-200 bg-[#F7FAFF] px-3.5 py-3 text-left text-base text-slate-800 outline-none transition focus:border-[#1670F5] focus:bg-white focus:ring-2 focus:ring-[#1670F5]/20 focus:shadow-[0_0_0_1px_#1670F5] sm:text-sm"
+        title={
+          showDialCode && selectedCountry
+            ? `${selectedCountry.name} (${selectedCountry.phoneCode})`
+            : undefined
+        }
+        className={
+          triggerClassName
+            ? triggerClassName
+            : `${defaultTriggerClass} ${showDialCode ? "gap-1.5 px-2.5" : "gap-2 px-3.5"}`
+        }
         aria-haspopup="listbox"
         aria-expanded={open}
       >
@@ -110,19 +130,23 @@ export default function CountrySearchSelect({
             {selectedCountry?.flag}
           </span>
           <span className="truncate">
-            {selectedCountry?.name ?? placeholder}
+            {selectedCountry
+              ? showDialCode
+                ? selectedCountry.phoneCode
+                : selectedCountry.name
+              : placeholder}
           </span>
         </span>
-        <ChevronDown size={16} aria-hidden="true" className="shrink-0 text-slate-500" />
+        <ChevronDown size={16} aria-hidden="true" className={`shrink-0 text-[#2878D8] transition ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open ? (
         <div
-          className={`absolute z-20 w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_18px_50px_rgba(15,48,91,0.08)] ${
+          className={`absolute z-20 w-full overflow-hidden rounded-xl border border-[#E1EAF6] bg-white shadow-[0_18px_48px_rgba(16,43,80,0.16)] ${
             dropUp ? "bottom-full mb-2" : "top-full mt-2"
-          }`}
+          } ${panelClassName}`}
         >
-          <div className="border-b border-slate-200 p-2">
+          <div className="border-b border-[#E1EAF6] p-1.5">
             <div className="relative">
               <Search
                 size={14}
@@ -134,9 +158,9 @@ export default function CountrySearchSelect({
                 type="text"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search country..."
+                placeholder={showDialCode ? "Search country or code..." : "Search country..."}
                 aria-label="Search country"
-                className="w-full min-h-11 rounded-lg border border-slate-200 bg-[#F7FAFF] py-2 pl-9 pr-3 text-base text-slate-800 outline-none transition focus:border-[#1670F5] focus:bg-white focus:ring-2 focus:ring-[#1670F5]/20 focus:shadow-[0_0_0_1px_#1670F5] sm:text-sm"
+                className="w-full min-h-11 rounded-lg border border-[#E1EAF6] bg-[#F7FAFF] py-2 pl-9 pr-3 text-base text-[#102B50] outline-none transition focus:border-[#2878D8] focus:bg-white focus:ring-4 focus:ring-[#2878D8]/10 sm:text-sm"
               />
             </div>
           </div>
@@ -151,16 +175,21 @@ export default function CountrySearchSelect({
                     role="option"
                     aria-selected={country.name === value}
                     onClick={() => handleSelect(country.name)}
-                    className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1670F5] ${
+                    className={`flex min-h-10 w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-inter text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8] ${
                       country.name === value
-                        ? "bg-[#EAF2FF] text-[#092f58]"
-                        : "text-slate-800 hover:bg-slate-50"
+                        ? "bg-[#EAF2FF] font-semibold text-[#102B50]"
+                        : "text-[#344968] hover:bg-[#F7FAFF] hover:text-[#102B50]"
                     }`}
                   >
                     <span aria-hidden="true" className="shrink-0 text-base">
                       {country.flag}
                     </span>
                     <span className="truncate">{country.name}</span>
+                    {showDialCode ? (
+                      <span className="ml-auto shrink-0 text-xs font-semibold text-slate-400">
+                        {country.phoneCode}
+                      </span>
+                    ) : null}
                   </button>
                 </li>
               ))

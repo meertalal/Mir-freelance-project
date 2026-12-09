@@ -1,5 +1,9 @@
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useMemo } from "react";
+import { useLocation } from "react-router-dom";
+import { publicJson } from "../../features/admin/api/client";
+import { useSiteSettings } from "../../features/site-settings/useSiteSettings";
 import {
+  breadcrumbSchema,
   defaultImage,
   organization,
   routeSeo,
@@ -7,6 +11,7 @@ import {
   siteUrl,
   websiteSchema,
 } from "../../data/seo.data";
+import { resolveImageUrl } from "../../utils/resolveImageUrl";
 
 function upsertMeta(attr: "name" | "property", key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(
@@ -30,23 +35,23 @@ function upsertLink(rel: string, href: string) {
   el.setAttribute("href", href);
 }
 
-const subscribeToRoute = (onChange: () => void) => {
-  window.addEventListener("popstate", onChange);
-  return () => window.removeEventListener("popstate", onChange);
-};
-
-const getPathname = () => window.location.pathname.replace(/\/+$/, "") || "/";
-
 export default function Seo() {
-  const pathname = useSyncExternalStore(
-    subscribeToRoute,
-    getPathname,
-    () => "/",
+  const pathname = useLocation().pathname.replace(/\/+$/, "") || "/";
+  const settings = useSiteSettings();
+  const route = routeSeo[pathname] ?? routeSeo["/"];
+  const seo = useMemo(
+    () => pathname === "/" ? {
+      ...route,
+      title: settings.seo.title || route.title,
+      description: settings.seo.description || route.description,
+      image: settings.seo.ogImage || route.image,
+    } : route,
+    [pathname, route, settings.seo.title, settings.seo.description, settings.seo.ogImage],
   );
-  const seo = routeSeo[pathname] ?? routeSeo["/"];
   const isKnown = pathname in routeSeo;
   const canonical = `${siteUrl}${seo.path === "/" ? "/" : seo.path}`;
-  const image = `${siteUrl}${seo.image ?? defaultImage}`;
+  const imagePath = seo.image ?? defaultImage;
+  const image = resolveImageUrl(imagePath, siteUrl);
   const robots = isKnown ? (seo.robots ?? "index, follow") : "noindex, follow";
 
   useEffect(() => {
@@ -61,28 +66,60 @@ export default function Seo() {
     upsertMeta("property", "og:description", seo.description);
     upsertMeta("property", "og:url", canonical);
     upsertMeta("property", "og:image", image);
+    upsertMeta("property", "og:image:alt", seo.title);
+    upsertMeta("property", "og:image:width", "1200");
+    upsertMeta("property", "og:image:height", "630");
     upsertMeta("property", "og:locale", "en_US");
 
     upsertMeta("name", "twitter:card", "summary_large_image");
     upsertMeta("name", "twitter:title", seo.title);
     upsertMeta("name", "twitter:description", seo.description);
     upsertMeta("name", "twitter:image", image);
-  }, [seo, canonical, image, robots]);
+    upsertMeta("name", "twitter:image:alt", seo.title);
+
+    let cancelled = false;
+    const query = new URLSearchParams({ path: pathname });
+    void publicJson<{ data?: { title?: string; description?: string; og_title?: string; og_description?: string; og_image?: string } | null }>(`/api/seo/page?${query}`)
+      .then((payload) => {
+        if (cancelled || !payload?.data) return;
+        const row = payload.data;
+        if (row.title) { document.title = row.title; upsertMeta("property", "og:title", row.title); upsertMeta("name", "twitter:title", row.title); }
+        if (row.description) { upsertMeta("name", "description", row.description); upsertMeta("property", "og:description", row.description); upsertMeta("name", "twitter:description", row.description); }
+        if (row.og_title) { upsertMeta("property", "og:title", row.og_title); upsertMeta("name", "twitter:title", row.og_title); }
+        if (row.og_description) { upsertMeta("property", "og:description", row.og_description); upsertMeta("name", "twitter:description", row.og_description); }
+        if (row.og_image) { const imageUrl = resolveImageUrl(row.og_image, siteUrl); upsertMeta("property", "og:image", imageUrl); upsertMeta("name", "twitter:image", imageUrl); }
+      })
+      .catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [seo, canonical, image, robots, pathname]);
+
+  const breadcrumbs =
+    isKnown && seo.breadcrumbs?.length
+      ? breadcrumbSchema(seo.breadcrumbs, `${canonical}#breadcrumb`)
+      : null;
 
   const pageSchema = {
     "@context": "https://schema.org",
     "@graph": [
       organization,
       websiteSchema,
-      {
-        "@type": "WebPage",
-        "@id": `${canonical}#webpage`,
-        url: canonical,
-        name: seo.title,
-        description: seo.description,
-        isPartOf: { "@id": `${siteUrl}/#website` },
-        inLanguage: "en",
-      },
+      ...(isKnown
+        ? [
+            {
+              "@type": "WebPage",
+              "@id": `${canonical}#webpage`,
+              url: canonical,
+              name: seo.title,
+              description: seo.description,
+              isPartOf: { "@id": `${siteUrl}/#website` },
+              inLanguage: "en",
+              ...(breadcrumbs
+                ? { breadcrumb: { "@id": `${canonical}#breadcrumb` } }
+                : {}),
+            },
+          ]
+        : []),
+      ...(breadcrumbs ? [breadcrumbs] : []),
     ],
   };
 

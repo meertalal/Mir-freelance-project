@@ -4,9 +4,9 @@
    ========================================================= */
 
 .hero-background {
-  transform-origin: center;
-  will-change: transform;
+  background-image: url("/image/home-page/background-images/global-connections-purple-world-map.webp");
   background-position: center center;
+  background-size: cover;
   background-repeat: no-repeat;
 }
 
@@ -60,7 +60,7 @@
   }
 
   50% {
-    opacity: 0.8;
+    opacity: 1;
     transform: translate3d(-18px, 12px, 0) scale(1.08);
   }
 }
@@ -199,38 +199,27 @@
 
 .hero-country-flag {
   flex-shrink: 0;
-  animation: flagFloat 4s ease-in-out infinite;
-  animation-delay: var(--flag-delay, 0ms);
-  will-change: transform;
+  animation: none;
 }
 
 /* =========================================================
-   MOBILE BACKGROUND
-   Applies to 767px and below, including 533px screens.
-   Desktop/tablet widths above 767px retain the desktop image.
+   MOBILE AND TABLET BACKGROUND
+   Applies through 1024px; desktop widths retain the desktop image.
    ========================================================= */
 
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 1024px) {
   .hero-section {
     min-height: auto;
     isolation: isolate;
-    background-color: #f5faff;
+    background-color: #ffffff;
   }
 
-  /*
-    Mobile image path:
-    public/image/home-hero/global-connections-world-map-mobile.webp
-
-    Use cover so the portrait image fills the hero background.
-    The background layer stretches with the full hero section,
-    including content below the initial viewport.
-  */
-
   .hero-background {
-    background-image: url("/image/home-hero/global-connections-world-map-mobile.webp") !important;
-    background-position: center top !important;
-    background-size: cover !important;
+    background-image: url("/image/home-page/background-images/dotted-world-map-on-blue-waves.webp") !important;
+    background-position: center 62% !important;
+    background-size: 100% 100% !important;
     background-repeat: no-repeat !important;
+    opacity: 1;
     animation: none !important;
     transform: none !important;
     will-change: auto;
@@ -241,23 +230,16 @@
     top: 16rem;
   }
 
-  /* Trust items: stay 3-up on phones, stack below 380px */
-
   .hero-trust-grid {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    align-items: start;
-    gap: 10px;
+    align-items: stretch;
+    gap: 8px;
     width: 100%;
   }
 
   .hero-trust-grid > div {
     min-width: 0;
-    gap: 5px;
-  }
-
-  .hero-trust-grid > div p {
-    overflow-wrap: break-word;
   }
 
   /* Country flags: one row when they fit, wrap on very small phones */
@@ -266,16 +248,27 @@
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     gap: 6px !important;
     width: 100%;
     min-width: 0;
   }
 
+  .hero-country-group {
+    display: grid !important;
+    justify-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .hero-country-flag.mobile-only-country-flag {
+    display: inline-flex !important;
+  }
+
   .hero-country-flag {
-    flex: 0 1 32px;
-    width: 32px;
-    height: 32px;
+    flex: 0 1 34px;
+    width: 34px;
+    height: 34px;
     min-width: 0;
     animation: none !important;
   }
@@ -302,24 +295,20 @@
   /* Mobile floating cards */
 
   .floating-card-experience {
-    top: 3%;
+    top: 10%;
     left: -1%;
   }
 
   .floating-card-projects {
-    top: 17%;
-    right: -1%;
+    right: auto;
+    bottom: 10%;
+    left: -1%;
   }
 
   .floating-card-global {
     right: -1%;
-    bottom: 4%;
-  }
-}
-
-@media screen and (max-width: 379px) {
-  .hero-trust-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    top: 40%;
+    bottom: auto;
   }
 }
 
@@ -329,22 +318,18 @@
 
 @media screen and (max-width: 420px) {
   .hero-background {
-    background-position: center top !important;
-    background-size: cover !important;
+    background-position: center 62% !important;
+    background-size: 100% 100% !important;
   }
 
   .hero-trust-grid {
-    gap: 4px;
-  }
-
-  .hero-trust-grid > div {
-    gap: 3px;
+    gap: 8px;
   }
 
   .hero-country-flag {
-    flex-basis: 24px;
-    width: 24px;
-    height: 24px;
+    flex-basis: 28px;
+    width: 28px;
+    height: 28px;
     border-width: 1px;
   }
 
@@ -359,19 +344,40 @@
   }
 
   .floating-card-experience {
-    top: 3%;
+    top: 10%;
     left: -2%;
   }
 
   .floating-card-projects {
-    top: 17%;
-    right: -2%;
+    right: auto;
+    bottom: 10%;
+    left: -2%;
   }
 
   .floating-card-global {
     right: -1%;
-    bottom: 3%;
+    top: 40%;
+    bottom: auto;
   }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .hero-country-group {
+    display: grid !important;
+    justify-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .hero-country-flag {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.mobile-only-country-flag {
+  display: none !important;
 }
 
 /* =========================================================
@@ -628,5 +634,85 @@
 
   .services-section .service-card::before {
     display: none;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  #featured-work .featured-work-carousel {
+    height: 560px !important;
+    min-height: 560px !important;
+  }
+
+  #featured-work .featured-work-card {
+    position: absolute !important;
+    top: 0 !important;
+    left: 11% !important;
+    width: 78% !important;
+    height: 560px !important;
+    min-height: 560px !important;
+    max-height: 560px !important;
+    margin: 0 !important;
+  }
+
+  #featured-work .featured-work-image-frame {
+    height: 170px !important;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  #featured-work .featured-work-card {
+    width: 76% !important;
+    margin-inline: auto !important;
+  }
+
+  #featured-work .featured-work-image-frame {
+    width: 100% !important;
+    height: 300px !important;
+  }
+
+  #featured-work .featured-work-image {
+    object-fit: cover !important;
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  #testimonials .testimonial-intro > p:first-child {
+    display: none;
+  }
+}
+
+@keyframes whyWorkCardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media screen and (max-width: 767px) {
+  #why-work-with-me .why-work-mobile-card {
+    animation: whyWorkCardEntrance 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  }
+
+  #why-work-with-me .why-work-mobile-card:hover {
+    transform: translateY(-4px);
+    border-color: #9bbce7;
+    box-shadow: 0 16px 32px rgba(15, 48, 91, 0.14);
+  }
+
+  #why-work-with-me .why-work-mobile-card:active {
+    transform: scale(0.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #why-work-with-me .why-work-mobile-card {
+    animation: none !important;
+    transition: none !important;
   }
 }

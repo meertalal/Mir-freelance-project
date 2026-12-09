@@ -30,6 +30,11 @@ export const footerSocialLinks = [
     label: "Facebook",
     href: "https://facebook.com",
   },
+  {
+    id: "youtube",
+    label: "YouTube",
+    href: "https://youtube.com",
+  },
 ] as const;
 
 export const footerQuickLinks = [
@@ -37,7 +42,11 @@ export const footerQuickLinks = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Testimonials", href: "/#why-work-with-me" },
+  { label: "Process", href: "/process" },
+  { label: "Testimonials", href: "/#testimonials" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

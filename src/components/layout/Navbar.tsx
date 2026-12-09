@@ -1,3 +1,4 @@
+import { MessageCircle } from "lucide-react";
 import {
   navigationLinks,
   navbarBrand,
@@ -5,6 +6,7 @@ import {
 } from "../../data/navigation";
 import type { NavbarProps } from "../../types/navigation";
 import useNavbarUi from "../../hooks/useNavbarUi";
+import { brand } from "../../data/site.data";
 import NavBrand from "./navbar/NavBrand";
 import NavLinks from "./navbar/NavLinks";
 import NavCta from "./navbar/NavCta";
@@ -26,14 +28,23 @@ export default function Navbar({
           name={brandName}
           subtitle={brandSubtitle}
           href={navbarBrand.href}
-          isScrolled={isScrolled}
         />
 
-        <div className="hidden min-h-11 min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex 2xl:gap-1 min-[1920px]:gap-2 min-[2560px]:gap-3">
+        <div className="hidden min-h-10 min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex 2xl:gap-1 min-[1920px]:gap-1.5">
           <NavLinks links={navigationLinks} />
         </div>
 
-        <div className="hidden shrink-0 items-center lg:ml-2 lg:flex 2xl:ml-4 min-[1920px]:ml-6 min-[2560px]:ml-8">
+        <div className="ml-auto hidden shrink-0 items-center gap-2 lg:flex xl:ml-2 2xl:gap-2.5">
+          <a
+            href={brand.whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Chat on WhatsApp"
+            title="Chat on WhatsApp"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/75 transition duration-300 hover:-translate-y-0.5 hover:border-emerald-300/30 hover:bg-emerald-400/15 hover:text-emerald-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93C5FD] 2xl:h-11 2xl:w-11"
+          >
+            <MessageCircle size={17} aria-hidden="true" />
+          </a>
           <NavCta label={ctaLabel} href={ctaHref} />
         </div>
 

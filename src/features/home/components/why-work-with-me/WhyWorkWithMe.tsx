@@ -1,118 +1,72 @@
-import { useState } from "react";
-import FeatureItem from "./FeatureItem";
-import TestimonialCard from "./TestimonialCard";
+import Reveal from "../../../../components/shared/Reveal";
 import SectionHeader from "../../../../components/shared/SectionHeader";
 import { innerContainerClass } from "../../../../components/shared/section.styles";
+import { workFeatures, whyWorkCopy } from "../../data/why-work.data";
+import FeatureItem from "./FeatureItem";
 import {
-  workFeatures,
-  whyWorkCopy,
-  testimonials,
-} from "../../data/why-work.data";
+  whyWorkSectionClass,
+  whyWorkStemHeights,
+} from "./why-work.styles";
 
+/**
+ * Soft-blue timeline section — layout same, bg/header improved.
+ */
 export default function WhyWorkWithMe() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const totalTestimonials = testimonials.length;
-
-  const goToPrevious = () => {
-    setCurrentIndex((current) =>
-      totalTestimonials > 0
-        ? (current - 1 + totalTestimonials) % totalTestimonials
-        : 0
-    );
-  };
-
-  const goToNext = () => {
-    setCurrentIndex((current) =>
-      totalTestimonials > 0
-        ? (current + 1) % totalTestimonials
-        : 0
-    );
-  };
-
-  const goToTestimonial = (index: number) => {
-    if (index >= 0 && index < totalTestimonials) {
-      setCurrentIndex(index);
-    }
-  };
-
   return (
     <section
       id="why-work-with-me"
       aria-labelledby="why-work-title"
-      className="
-        relative isolate w-full overflow-hidden
-        bg-slate-50
-        px-4 py-10
-        sm:px-6 sm:py-14
-        lg:px-10 lg:py-16
-        xl:px-12 xl:py-20
-        2xl:px-16 2xl:py-24
-        min-[2560px]:px-24 min-[2560px]:py-28
-      "
+      className={whyWorkSectionClass}
     >
       <div
         aria-hidden="true"
-        className="
-          pointer-events-none absolute -right-24 top-10
-          h-64 w-64 rounded-full bg-blue-100/60 blur-3xl
-          lg:h-80 lg:w-80
-          2xl:h-96 2xl:w-96
-        "
+        className="pointer-events-none absolute -left-20 top-10 h-64 w-64 rounded-full bg-[#D6E8FF]/70 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-16 bottom-8 h-72 w-72 rounded-full bg-[#BFD7F4]/40 blur-3xl"
       />
 
       <div className={`${innerContainerClass} relative z-10`}>
-        <div
-          className="
-            grid w-full grid-cols-1 items-start gap-8
-            sm:gap-10
-            xl:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)]
-            xl:items-center xl:gap-16
-            2xl:gap-20
-            min-[2560px]:gap-24
-          "
-        >
-          <div className="min-w-0">
-            <SectionHeader
-              align="center"
-              alignLg="left"
-              titleId="why-work-title"
-              eyebrow={whyWorkCopy.eyebrow}
-              title={whyWorkCopy.title}
-              description={whyWorkCopy.description}
+        <Reveal className="[&>header]:mb-0">
+          <SectionHeader
+            titleId="why-work-title"
+            eyebrow={whyWorkCopy.eyebrow}
+            title={whyWorkCopy.title}
+            description={whyWorkCopy.description}
+            className="mx-auto max-w-3xl"
+          />
+        </Reveal>
+
+        <Reveal delay={100}>
+          <div className="relative mt-7 sm:mt-8 lg:mt-9">
+            <div
+              aria-hidden="true"
+              className="
+                pointer-events-none absolute inset-x-0 bottom-[1.35rem]
+                hidden h-px bg-[repeating-linear-gradient(90deg,#B9CBE0_0_2px,transparent_2px_8px)]
+                sm:bottom-[1.55rem] lg:block
+              "
             />
 
-            <div
-              className="
-                grid grid-cols-1
-                gap-x-4 gap-y-5
-                min-[480px]:grid-cols-2
-                sm:gap-x-8 sm:gap-y-7
-                lg:gap-x-10 lg:gap-y-8
-                2xl:gap-x-12 2xl:gap-y-10
-              "
-            >
-              {workFeatures.map((feature) => (
-                <FeatureItem
+            <ol className="flex items-end justify-between gap-3 overflow-x-auto pb-1 pt-2 sm:gap-4 lg:gap-6 lg:overflow-visible max-[767px]:grid max-[767px]:grid-cols-1 max-[767px]:items-stretch max-[767px]:gap-3 max-[767px]:overflow-visible min-[360px]:max-[767px]:grid-cols-2 min-[360px]:max-[767px]:gap-3">
+              {workFeatures.map((feature, index) => (
+                <li
                   key={feature.id}
-                  feature={feature}
-                />
+                  className="flex min-w-[11.5rem] flex-1 justify-center sm:min-w-0 max-[767px]:w-full max-[767px]:min-w-0"
+                >
+                  <FeatureItem
+                    feature={feature}
+                    index={index}
+                    stemClassName={
+                      whyWorkStemHeights[index] ?? whyWorkStemHeights[0]
+                    }
+                  />
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
-
-          {testimonials.length > 0 && (
-            <div className="min-w-0 w-full xl:justify-self-stretch">
-              <TestimonialCard
-                testimonials={testimonials}
-                onPrevious={goToPrevious}
-                onNext={goToNext}
-                currentIndex={currentIndex}
-                onSelect={goToTestimonial}
-              />
-            </div>
-          )}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

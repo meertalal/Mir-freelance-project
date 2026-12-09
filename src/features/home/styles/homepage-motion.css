@@ -1,0 +1,20 @@
+.homepage-motion :is(a, button, [role="button"]) {
+  transition-duration: 360ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .homepage-motion :is(a[class*="shadow-"], button[class*="shadow-"], [role="button"][class*="shadow-"]):hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homepage-motion-section {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
