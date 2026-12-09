@@ -19,9 +19,20 @@ final class PricingSettingsService
     /** @return array<string, mixed> */
     public function get(): array
     {
-        $settings = $this->em->find(PricingSettings::class, 1);
+        try {
+            $settings = $this->em->find(PricingSettings::class, 1);
+        } catch (\Throwable) {
+            return (new PricingSettings())->toArray();
+        }
+
         if ($settings === null) {
-            throw new ApiException('Pricing settings are not configured.', 500);
+            $settings = new PricingSettings();
+            try {
+                $this->em->persist($settings);
+                $this->em->flush();
+            } catch (\Throwable) {
+                // Keep serving defaults when the table or row is unavailable.
+            }
         }
 
         return $settings->toArray();
