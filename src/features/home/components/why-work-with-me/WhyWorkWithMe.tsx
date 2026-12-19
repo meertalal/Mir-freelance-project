@@ -1,4 +1,3 @@
-import Reveal from "../../../../components/shared/Reveal";
 import SectionHeader from "../../../../components/shared/SectionHeader";
 import { innerContainerClass } from "../../../../components/shared/section.styles";
 import { workFeatures, whyWorkCopy } from "../../data/why-work.data";
@@ -18,28 +17,19 @@ export default function WhyWorkWithMe() {
       aria-labelledby="why-work-title"
       className={whyWorkSectionClass}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-20 top-10 h-64 w-64 rounded-full bg-[#D6E8FF]/70 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-16 bottom-8 h-72 w-72 rounded-full bg-[#BFD7F4]/40 blur-3xl"
-      />
-
       <div className={`${innerContainerClass} relative z-10`}>
-        <Reveal className="[&>header]:mb-0">
+        <div className="[&>header]:mb-0">
           <SectionHeader
             titleId="why-work-title"
-            eyebrow={whyWorkCopy.eyebrow}
+
             title={whyWorkCopy.title}
             description={whyWorkCopy.description}
             className="mx-auto max-w-3xl"
+            descriptionClassName="text-section-subtitle"
           />
-        </Reveal>
+        </div>
 
-        <Reveal delay={100}>
-          <div className="relative mt-7 sm:mt-8 lg:mt-9">
+        <div className="relative mt-7 sm:mt-8 lg:mt-9">
             <div
               aria-hidden="true"
               className="
@@ -66,7 +56,6 @@ export default function WhyWorkWithMe() {
               ))}
             </ol>
           </div>
-        </Reveal>
       </div>
     </section>
   );

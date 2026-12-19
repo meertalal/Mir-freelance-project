@@ -1,6 +1,8 @@
 import Reveal from "../components/shared/Reveal";
 import "../features/home/styles/homepage-motion.css";
-import Hero from "../features/home/components/home/hero";
+import "../features/home/styles/home-theme.css";
+import "../features/home/styles/home-hero-redesign.css";
+import Hero from "../features/home/components/home/VetraHero";
 import Service from "../features/home/components/service/ServicesSection";
 import Works from "../features/home/components/Works/FeaturedWork";
 import HomeTestimonialsSection from "../features/home/components/testimonials/HomeTestimonialsSection";
@@ -14,6 +16,7 @@ export default function HomePage() {
   return (
     <div className="homepage-motion">
       <Reveal className="homepage-motion-section">
+
         <Hero />
       </Reveal>
       <Service />
@@ -29,9 +32,7 @@ export default function HomePage() {
       <Reveal className="homepage-motion-section">
         <WorkingProcessSection />
       </Reveal>
-      <Reveal className="homepage-motion-section">
-        <WhyWithUs />
-      </Reveal>
+      <WhyWithUs />
       <Reveal className="homepage-motion-section">
         <HomeFaqSection />
       </Reveal>

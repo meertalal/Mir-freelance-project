@@ -11,6 +11,7 @@ export type SectionHeaderProps = {
   actionLabel?: string;
   actionHref?: string;
   className?: string;
+  descriptionClassName?: string;
 };
 
 const actionClass = `
@@ -66,6 +67,7 @@ export default function SectionHeader({
   actionLabel,
   actionHref = "#",
   className = "",
+  descriptionClassName = "",
 }: SectionHeaderProps) {
   const isLeft = align === "left";
   const isLeftLg = (alignLg ?? align) === "left";
@@ -101,7 +103,7 @@ export default function SectionHeader({
               aria-hidden="true"
               className="h-px w-5 shrink-0 bg-[#092F58] sm:w-8 lg:w-10"
             />
-            <p className="whitespace-nowrap font-playfair font-bold uppercase tracking-[0.10em] text-[#092F58] text-[11px] sm:text-xs sm:tracking-[0.14em] lg:text-sm">
+            <p className="whitespace-nowrap font-merriweather font-bold uppercase tracking-[0.10em] text-[#092F58] text-[11px] sm:text-xs sm:tracking-[0.14em] lg:text-sm">
               {eyebrow}
             </p>
             <span
@@ -144,7 +146,7 @@ export default function SectionHeader({
         {description && (
           <p
             className={[
-              "mt-3 w-full px-0 font-inter leading-6 text-[#526987]",
+              "mt-3 w-full px-0 hero-description leading-6 text-[#526987]",
               "text-xs min-[480px]:text-sm lg:mt-4 lg:text-base",
               isLeft ? "max-w-md" : "mx-auto max-w-2xl px-1",
               isLeftLg
@@ -152,6 +154,7 @@ export default function SectionHeader({
                   ? "lg:max-w-md lg:max-w-xl"
                   : "lg:max-w-xl lg:mx-0 lg:px-0"
                 : "lg:mx-auto lg:max-w-2xl lg:px-1",
+                descriptionClassName,
             ].join(" ")}
           >
             {description}

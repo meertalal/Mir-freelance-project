@@ -26,7 +26,7 @@ export default function AboutBeyondCode() {
 
             <div className="relative grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
               <div>
-                <p className="flex items-center gap-2.5 font-playfair text-[11px] font-bold uppercase tracking-[0.14em] text-[#092F58]">
+                <p className="about-section-eyebrow flex items-center gap-2.5 font-playfair text-[11px] font-bold uppercase tracking-[0.14em] text-[#092F58]">
                   <span
                     aria-hidden="true"
                     className="h-px w-6 shrink-0 bg-[#092F58]"
@@ -39,7 +39,7 @@ export default function AboutBeyondCode() {
                 >
                   {aboutBeyondCopy.title}
                 </h2>
-                <p className="mt-3 max-w-xl font-inter text-sm leading-relaxed text-[#526987] sm:text-base">
+                <p className="hero-description mt-3 max-w-xl font-inter text-sm leading-relaxed text-[#526987] sm:text-base">
                   {aboutBeyondCopy.description}
                 </p>
 

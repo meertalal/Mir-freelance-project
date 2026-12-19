@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
 import { resolveImageUrl } from "../../../../utils/resolveImageUrl";
 import { siteUrl } from "../../../../data/seo.data";
 import type { SiteService } from "../../../content/useContent";
@@ -27,6 +28,17 @@ export default function ServiceOfferCard({ service, index, open, onOpen, carouse
           : "w-[4.35rem] border border-[#E1EAF6] sm:w-[4.75rem] lg:w-[5.15rem] xl:w-[5.5rem]"
       }`;
 
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== "undefined" && window.innerWidth < 1025
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 1024px)");
+    const handler = () => setIsMobile(media.matches);
+    media.addEventListener("change", handler);
+    return () => media.removeEventListener("change", handler);
+  }, []);
+
   return (
     <article
       onMouseEnter={onOpen}
@@ -43,19 +55,25 @@ export default function ServiceOfferCard({ service, index, open, onOpen, carouse
             <h3 className="max-w-[16rem] font-montserrat text-[1.7rem] font-bold leading-tight min-[1025px]:text-2xl xl:text-[2rem]">
               {service.title}
             </h3>
-            <p className="mt-3 max-w-[18rem] font-inter text-sm leading-6 text-white/85">
-              {service.description}
-            </p>
+            {isMobile && service.shortDescription ? (
+              <p className="hero-description mt-3 max-w-[18rem] text-sm font-medium uppercase tracking-[0.06em] [word-spacing:normal] leading-6 text-white/85">
+                {service.shortDescription}
+              </p>
+            ) : (
+              <p className="hero-description mt-3 max-w-[18rem] text-sm font-medium uppercase tracking-[0.06em] [word-spacing:normal] leading-6 text-white/85">
+                {service.description}
+              </p>
+            )}
             <div className="mt-6 flex items-center justify-between">
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-white font-inter text-sm font-semibold text-[#10234B] shadow-sm">
+              <span className="service-number-badge grid h-11 w-11 place-items-center rounded-full bg-white font-inter text-sm font-semibold text-[#10234B] shadow-sm">
                 {numberLabel(index)}
               </span>
               <Link
                 to={service.href}
                 aria-label={`Open ${service.title}`}
-                className="grid h-12 w-12 place-items-center rounded-full bg-[#102B50] text-white shadow-[0_10px_24px_rgba(16,43,80,0.28)] transition hover:-translate-y-0.5 hover:bg-[#2878D8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="grid h-12 w-12 place-items-center rounded-full bg-[#102B50] text-white shadow-[0_10px_24px_rgba(16,43,80,0.28)] transition max-[1024px]:!bg-[#D9B85F] hover:-translate-y-0.5 hover:bg-[#2878D8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <ArrowUpRight size={20} aria-hidden="true" />
+                <ArrowUpRight size={20} aria-hidden="true" className="max-[1024px]:text-[#030A10]" />
               </Link>
             </div>
           </div>
@@ -71,7 +89,7 @@ export default function ServiceOfferCard({ service, index, open, onOpen, carouse
           <span className="font-montserrat text-[15px] font-semibold leading-none [writing-mode:vertical-rl] rotate-180">
             {service.title}
           </span>
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-white font-inter text-xs font-semibold text-[#2878D8] shadow-sm">
+          <span className="service-number-badge grid h-10 w-10 place-items-center rounded-full bg-white font-inter text-xs font-semibold text-[#2878D8] shadow-sm">
             {numberLabel(index)}
           </span>
         </button>

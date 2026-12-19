@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import LinkButton from "../../../../components/ui/LinkButton";
 import { techToolCategories, techToolsCopy } from "../../data/tech-tools.data";
 import "./tech-tools.css";
 
@@ -62,10 +62,10 @@ function OrbitRing({
                 title={`${tool.name} (${tool.categoryTitle})`}
                 aria-label={`${tool.name} — ${tool.categoryTitle}`}
                 className={[
-                  "grid h-full w-full place-items-center rounded-full border bg-white p-1.5 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8] sm:p-2",
+                  "tech-orbit-tool grid h-full w-full place-items-center rounded-full border bg-white p-1.5 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8D18A] sm:p-2",
                   isHighlighted
-                    ? "scale-110 border-[#2878D8] shadow-[0_12px_28px_rgba(40,120,216,0.28)] ring-4 ring-[#2878D8]/15"
-                    : "border-[#DCE8F8] shadow-[0_8px_22px_rgba(16,43,80,0.1)] hover:scale-105 hover:border-[#9CC3F6] hover:shadow-[0_12px_26px_rgba(16,43,80,0.16)]",
+                    ? "scale-110 border-[#E8D18A] shadow-[0_12px_28px_rgba(217,184,95,0.28)] ring-4 ring-[#E8D18A]/15"
+                    : "border-[#DCE8F8] shadow-[0_8px_22px_rgba(16,43,80,0.1)] hover:scale-105 hover:border-[#E8D18A] hover:shadow-[0_12px_26px_rgba(217,184,95,0.16)]",
                 ].join(" ")}
               >
                 {tool.image ? (
@@ -77,7 +77,7 @@ function OrbitRing({
                     className="h-[78%] w-[78%] object-contain"
                   />
                 ) : (
-                  <span className="font-sora text-xs font-bold text-[#102B50]">
+                  <span                   className="font-sora text-xs font-bold text-[#102B50]">
                     {tool.name.slice(0, 2)}
                   </span>
                 )}
@@ -92,7 +92,6 @@ function OrbitRing({
 
 export default function TechToolsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const active = techToolCategories[activeIndex] ?? techToolCategories[0];
   const ActiveIcon = active.Icon;
 
@@ -103,169 +102,65 @@ export default function TechToolsSection() {
   const goNext = () =>
     setActiveIndex((current) => (current + 1) % techToolCategories.length);
 
-  useEffect(() => {
-    if (paused || techToolCategories.length < 2) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % techToolCategories.length);
-    }, 3600);
-
-    return () => window.clearInterval(timer);
-  }, [paused]);
-
   return (
     <section
       id="tech-tools"
       aria-labelledby="tech-tools-title"
       className="relative isolate scroll-mt-20 overflow-hidden bg-[linear-gradient(180deg,#F7FAFF_0%,#F3F8FF_100%)] px-4 py-12 min-[480px]:px-5 sm:scroll-mt-24 sm:px-6 sm:py-16 lg:px-8 lg:py-20 xl:px-12 xl:py-24"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-[12%] top-12 -z-10 h-72 w-72 rounded-full bg-[#DCEBFF]/70 blur-3xl"
       />
 
-      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-10 xl:max-w-[1440px] xl:grid-cols-[minmax(0,32rem)_minmax(22rem,1fr)_10.5rem] xl:gap-8 2xl:max-w-[1600px]">
+      <div className="mx-auto grid w-full max-w-[1280px] items-center gap-10 xl:max-w-[1440px] xl:grid-cols-[minmax(0,32rem)_minmax(22rem,1fr)] xl:gap-8 2xl:max-w-[1600px]">
         <div className="relative z-10 min-w-0">
           <div className="flex items-center gap-3">
-            <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#2878D8]" />
-            <p className="font-inter text-xs font-semibold uppercase tracking-[0.16em] text-[#2878D8]">
-              {techToolsCopy.eyebrow}
-            </p>
+            {/* Technologies eyebrow removed */}
+
           </div>
           <h2
             id="tech-tools-title"
-            className="mt-3 max-w-xl font-sora text-2xl font-bold leading-tight tracking-[-0.025em] text-[#102B50] min-[480px]:text-3xl lg:text-4xl xl:text-[42px]"
+            className="mt-3 max-w-xl font-montserrat text-2xl font-bold leading-tight tracking-tight text-[#102B50] min-[480px]:text-3xl lg:text-4xl xl:text-[42px]"
           >
             {techToolsCopy.title}
           </h2>
-          <p className="mt-3 max-w-md font-inter text-xs leading-6 text-[#526987] min-[480px]:text-sm lg:text-base">
+          <p className="tech-tools-description text-section-subtitle mt-3 max-w-md text-xs leading-6 text-[#526987] min-[480px]:text-sm lg:text-base">
             {techToolsCopy.description}
           </p>
-          <Link
+          <LinkButton
             to="/contact"
-            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#102B50] px-6 font-inter text-sm font-semibold text-white shadow-[0_8px_22px_rgba(16,43,80,0.18)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#2878D8]"
+            showArrow
+            className="contact-action-match tech-tools-cta mt-8 !min-h-11 !w-full !rounded-full !border-[#E8D18A] !bg-[#E8D18A] !px-5 !text-sm !font-semibold !normal-case !tracking-normal !text-[#030A10] !shadow-none hover:!border-[#E8D18A] hover:!bg-[#E8D18A] hover:!text-[#030A10] hover:!shadow-none max-[1024px]:!min-h-10 max-[1024px]:!w-auto max-[1024px]:!flex-1 max-[1024px]:!px-2.5 max-[1024px]:!text-[11px] min-[768px]:max-[1024px]:!min-h-[52px] min-[768px]:max-[1024px]:!px-5 min-[768px]:max-[1024px]:!text-[13px] min-[1025px]:!w-auto min-[1025px]:!min-h-11 min-[1025px]:!px-6 min-[1025px]:!text-sm min-[1025px]:[&>svg]:h-4 min-[1025px]:[&>svg]:w-4"
           >
             Contact us
-            <ArrowRight aria-hidden="true" size={16} />
-          </Link>
+          </LinkButton>
 
-          <div className="mt-9 flex items-center justify-between max-w-sm">
-            <p className="font-inter text-[11px] font-bold uppercase tracking-[0.16em] text-[#092F58]">
-              The stack
-            </p>
-            <div className="flex items-center gap-1.5" role="tablist" aria-label="Tech stack categories">
-              {techToolCategories.map((category, index) => {
-                const isActive = index === activeIndex;
-                return (
-                  <button
-                    key={category.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={category.title}
-                    onClick={() => setActiveIndex(index)}
-                    className={[
-                      "h-2 rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8]",
-                      isActive ? "w-6 bg-[#2878D8]" : "w-2 bg-[#C8DCF5] hover:bg-[#93B9EC]",
-                    ].join(" ")}
-                  />
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="relative mt-3 w-full max-w-sm">
-            <div aria-hidden="true" className="absolute left-3 top-3 h-full w-full rounded-2xl border border-[#D6E4F7] bg-white/75" />
-            <div aria-hidden="true" className="absolute left-1.5 top-1.5 h-full w-full rounded-2xl border border-[#E1EAF6] bg-white" />
-            <article className="relative flex h-[256px] flex-col rounded-2xl border border-[#DCE8F8] bg-white p-5 shadow-[0_18px_44px_rgba(9,47,88,0.08)] sm:h-[236px]">
-              <div className="flex min-h-[2.5rem] items-center justify-between gap-2.5">
-                <div key={active.id} className="tech-card-reveal flex min-w-0 items-center gap-2.5">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#2878D8]">
-                    <ActiveIcon size={17} strokeWidth={1.9} aria-hidden="true" />
-                  </span>
-                  <h3 className="font-sora text-sm font-bold leading-snug text-[#102B50]">
-                    {active.title}
-                  </h3>
-                </div>
-
-                <div className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#DCE8F8] bg-[#F5F9FF] p-1 shadow-[0_2px_8px_rgba(16,43,80,0.05)]">
-                  <button
-                    type="button"
-                    onClick={goPrev}
-                    aria-label="Previous stack category"
-                    className="group inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#102B50] shadow-[0_1px_4px_rgba(16,43,80,0.08)] transition-all duration-200 hover:bg-[#2878D8] hover:text-white hover:shadow-[0_4px_10px_rgba(40,120,216,0.28)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8]"
-                  >
-                    <ArrowLeft
-                      size={14}
-                      strokeWidth={2.2}
-                      aria-hidden="true"
-                      className="transition-transform duration-200 group-hover:-translate-x-0.5"
-                    />
-                  </button>
-                  <span className="min-w-[2.4rem] px-0.5 text-center font-inter text-[11px] font-semibold tabular-nums text-[#7C93B0]">
-                    <span className="text-[#102B50]">
-                      {String(activeIndex + 1).padStart(2, "0")}
-                    </span>
-                    /{String(techToolCategories.length).padStart(2, "0")}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={goNext}
-                    aria-label="Next stack category"
-                    className="group inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#102B50] shadow-[0_1px_4px_rgba(16,43,80,0.08)] transition-all duration-200 hover:bg-[#2878D8] hover:text-white hover:shadow-[0_4px_10px_rgba(40,120,216,0.28)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8]"
-                  >
-                    <ArrowRight
-                      size={14}
-                      strokeWidth={2.2}
-                      aria-hidden="true"
-                      className="transition-transform duration-200 group-hover:translate-x-0.5"
-                    />
-                  </button>
-                </div>
+          <dl className="mt-8 grid w-full max-w-md grid-cols-3 gap-3 sm:gap-4">
+            {stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="tech-stat rounded-2xl border border-[#E2ECF8] bg-white/80 px-3.5 py-3 text-center shadow-[0_8px_22px_rgba(15,48,91,0.04)]"
+              >
+                <dt className="font-sora text-2xl font-bold tracking-tight text-[#102B50] sm:text-3xl">
+                  {stat.value}
+                </dt>
+                <dd className="mt-1 font-inter text-xs text-[#526987] sm:text-sm">
+                  {stat.label}
+                </dd>
               </div>
-
-              <div key={active.id} className="tech-card-reveal flex flex-1 flex-col overflow-hidden">
-                <p className="mt-2.5 font-inter text-sm leading-6 text-[#526987]">
-                  {active.description}
-                </p>
-
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {active.tools.map((tool) => (
-                    <li
-                      key={tool.id}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE8F8] bg-[#F5F9FF] px-3 py-1.5 font-inter text-[11px] font-semibold text-[#092F58]"
-                    >
-                      {tool.image && (
-                        <img
-                          src={tool.image}
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                          className="h-4 w-4 object-contain"
-                        />
-                      )}
-                      {tool.name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          </div>
+            ))}
+          </dl>
         </div>
 
-        <div className="relative mx-auto aspect-square w-full max-w-[22rem] min-[480px]:max-w-[26rem] sm:max-w-[30rem] lg:max-w-[33rem]">
+        <div className="tech-orbit-canvas relative mx-auto aspect-square w-full max-w-[22rem] min-[480px]:max-w-[26rem] sm:max-w-[30rem] lg:max-w-[33rem]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-[9%] rounded-full border-[12px] border-[#DFECFC]/90 shadow-[inset_0_0_40px_rgba(40,120,216,0.08)] sm:border-[16px]"
+            className="tech-orbit-track pointer-events-none absolute inset-[9%] rounded-full border-[12px] border-[#DFECFC]/90 shadow-[inset_0_0_40px_rgba(217,184,95,0.08)] sm:border-[16px]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-[25.5%] rounded-full border border-dashed border-[#BFD6F5]"
+            className="tech-orbit-divider pointer-events-none absolute inset-[25.5%] rounded-full border border-dashed border-[#C8B875]"
           />
 
           <OrbitRing
@@ -275,7 +170,7 @@ export default function TechToolsSection() {
             faceClass="tech-orbit-outer-face"
             activeCategoryId={active.id}
             onSelectCategory={setActiveIndex}
-            nodeSizeClass="h-[3.25rem] w-[3.25rem] min-[480px]:h-14 min-[480px]:w-14 sm:h-[4.25rem] sm:w-[4.25rem]"
+            nodeSizeClass="h-[3.25rem] w-[3.25rem] min-[480px]:h-[3.75rem] min-[480px]:w-[3.75rem] sm:h-[4.5rem] sm:w-[4.5rem]"
           />
 
           <OrbitRing
@@ -285,12 +180,29 @@ export default function TechToolsSection() {
             faceClass="tech-orbit-inner-face"
             activeCategoryId={active.id}
             onSelectCategory={setActiveIndex}
-            nodeSizeClass="h-12 w-12 min-[480px]:h-[3.25rem] min-[480px]:w-[3.25rem] sm:h-[3.75rem] sm:w-[3.75rem]"
+            nodeSizeClass="h-12 w-12 min-[480px]:h-[3.5rem] min-[480px]:w-[3.5rem] sm:h-16 sm:w-16"
           />
 
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous technology category"
+            className="tech-orbit-arrow absolute -left-14 top-1/2 z-20 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-[#E8D18A] bg-[#E8D18A] text-[#030A10] transition-colors hover:bg-[#E8D18A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8D18A] sm:-left-16"
+          >
+            <ArrowLeft size={17} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next technology category"
+            className="tech-orbit-arrow absolute -right-14 top-1/2 z-20 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-[#E8D18A] bg-[#E8D18A] text-[#030A10] transition-colors hover:bg-[#E8D18A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8D18A] sm:-right-16"
+          >
+            <ArrowRight size={17} aria-hidden="true" />
+          </button>
+
           <div className="pointer-events-none absolute inset-0 grid place-items-center">
-            <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full border border-[#DCE8F8] bg-white/95 px-2 text-center shadow-[0_16px_40px_rgba(9,47,88,0.14)] backdrop-blur-md sm:h-28 sm:w-28">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#2878D8]">
+            <div className="tech-orbit-center flex h-24 w-24 flex-col items-center justify-center rounded-full border border-[#DCE8F8] bg-white/95 px-2 text-center shadow-[0_16px_40px_rgba(9,47,88,0.14)] backdrop-blur-md sm:h-28 sm:w-28">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#E8D18A] text-[#030A10]">
                 <ActiveIcon size={16} strokeWidth={2} aria-hidden="true" />
               </span>
               <span className="mt-1.5 line-clamp-1 font-sora text-[10px] font-bold text-[#102B50] sm:text-[11px]">
@@ -303,21 +215,6 @@ export default function TechToolsSection() {
           </div>
         </div>
 
-        <dl className="grid grid-cols-3 gap-4 xl:grid-cols-1 xl:gap-7 xl:text-right">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-2xl border border-[#E2ECF8] bg-white/80 px-3.5 py-3 text-center shadow-[0_8px_22px_rgba(15,48,91,0.04)] xl:border-0 xl:border-r-2 xl:border-[#2878D8]/30 xl:rounded-none xl:bg-transparent xl:px-0 xl:py-0 xl:pr-4 xl:text-right xl:shadow-none"
-            >
-              <dt className="font-sora text-2xl font-bold tracking-tight text-[#102B50] sm:text-3xl xl:text-4xl">
-                {stat.value}
-              </dt>
-              <dd className="mt-1 font-inter text-xs text-[#526987] sm:text-sm">
-                {stat.label}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

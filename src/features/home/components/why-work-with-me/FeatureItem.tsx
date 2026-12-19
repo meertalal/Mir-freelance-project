@@ -25,21 +25,20 @@ export default function FeatureItem({
 }: FeatureItemProps) {
   return (
     <article
-      style={{ animationDelay: `${index * 90}ms` }}
-      className="why-work-mobile-card group relative flex h-full min-w-[11.5rem] flex-1 flex-col items-center transition duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0 sm:min-w-0 max-[767px]:h-auto max-[767px]:w-full max-[767px]:min-w-0 max-[767px]:items-stretch max-[767px]:rounded-[1.15rem] max-[767px]:border max-[767px]:border-l-4 max-[767px]:border-[#D6E5F7] max-[767px]:border-l-[#2878D8] max-[767px]:bg-gradient-to-br max-[767px]:from-white max-[767px]:to-[#F2F7FF] max-[767px]:p-4 max-[767px]:shadow-[0_10px_26px_rgba(15,48,91,0.09)]"
+      className="why-work-mobile-card relative flex h-full min-w-[11.5rem] flex-1 flex-col items-center sm:min-w-0 max-[767px]:h-auto max-[767px]:w-full max-[767px]:min-w-0 max-[767px]:items-stretch max-[767px]:rounded-[1.15rem] max-[767px]:border max-[767px]:border-l-4 max-[767px]:border-[#D6E5F7] max-[767px]:border-l-[#2878D8] max-[767px]:bg-gradient-to-br max-[767px]:from-white max-[767px]:to-[#F2F7FF] max-[767px]:p-4 max-[767px]:shadow-[0_10px_26px_rgba(15,48,91,0.09)]"
     >
       <div className="mb-2 flex min-h-[3.25rem] flex-col items-center justify-end px-1 text-center sm:mb-2.5 sm:min-h-[3.75rem] max-[767px]:mb-0 max-[767px]:min-h-0 max-[767px]:items-start max-[767px]:px-0 max-[767px]:text-left">
         <h3 className="font-montserrat text-sm font-bold leading-snug text-[#10234B] sm:text-base max-[767px]:text-base">
           {feature.title}
         </h3>
-        <p className="mt-0.5 max-w-[12rem] font-inter text-[11px] leading-snug text-[#526987] sm:text-xs max-[767px]:max-w-none max-[767px]:text-[13px] max-[767px]:leading-relaxed">
+        <p className="hero-description mt-0.5 max-w-[12rem] font-inter text-[11px] !tracking-normal leading-snug text-[#526987] sm:text-xs max-[767px]:max-w-none max-[767px]:text-[13px] max-[767px]:leading-relaxed">
           {feature.description}
         </p>
       </div>
 
       <span
         aria-hidden="true"
-        className="relative z-[1] h-3 w-3 shrink-0 rounded-full border-2 border-[#1670F5] bg-white shadow-[0_0_0_4px_rgba(22,112,245,0.12)] transition duration-300 group-hover:scale-110 max-[767px]:hidden"
+        className="relative z-[1] h-3 w-3 shrink-0 rounded-full border-2 border-[#1670F5] bg-white shadow-[0_0_0_4px_rgba(22,112,245,0.12)] max-[767px]:hidden"
       />
 
       <span
@@ -48,12 +47,12 @@ export default function FeatureItem({
       />
 
       <div
-        className={`${whyWorkPillClass} mt-1 transition duration-300 group-hover:border-[#B8D3F6] group-hover:shadow-[0_10px_24px_rgba(15,48,91,0.1)] max-[767px]:mt-3 max-[767px]:w-full max-[767px]:justify-between max-[767px]:rounded-xl max-[767px]:border-[#DCE9F8] max-[767px]:bg-white`}
+        className={`why-work-pill ${whyWorkPillClass} mt-1 max-[767px]:mt-3 max-[767px]:w-full max-[767px]:justify-between max-[767px]:border-[#DCE9F8] max-[767px]:bg-white`}
       >
-        <span className="truncate font-inter text-[10px] font-semibold uppercase tracking-[0.12em] text-[#344968] sm:text-[11px]">
+        <span className="why-work-label truncate text-[10px] text-[#344968] sm:text-[11px]">
           {String(index + 1).padStart(2, "0")} · {feature.title.split(" ")[0]}
         </span>
-        <span className={`${whyWorkIconBadgeClass} transition duration-300 group-hover:scale-105`}>
+        <span className={`why-work-icon-badge ${whyWorkIconBadgeClass}`}>
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -68,6 +67,7 @@ export default function FeatureItem({
           </svg>
         </span>
       </div>
+
     </article>
   );
 }

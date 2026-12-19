@@ -13,7 +13,7 @@ import {
 function WorkProcessStepItem({ step, title, description, Icon }: WorkingProcessStep) {
   return (
     <li className="group flex flex-col items-center text-center">
-      <div className="relative z-[1] inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1670F5] to-[#092f58] text-white ring-8 ring-[#F7FAFF] shadow-[0_12px_28px_rgba(22,112,245,0.24)] transition-transform duration-300 group-hover:-translate-y-1">
+      <div className="process-step-icon relative z-[1] inline-flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1670F5] to-[#092f58] text-white ring-8 ring-[#F7FAFF] shadow-[0_12px_28px_rgba(22,112,245,0.24)] transition-transform duration-300 group-hover:-translate-y-1">
         <Icon size={30} strokeWidth={1.9} aria-hidden="true" />
         <span className="absolute -right-1 -top-1 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-[#F7FAFF] bg-[#092F58] font-inter text-[11px] font-bold tabular-nums text-white shadow-xs">
           {step}
@@ -23,7 +23,7 @@ function WorkProcessStepItem({ step, title, description, Icon }: WorkingProcessS
       <h3 className="mt-5 font-montserrat text-lg font-bold leading-snug text-[#10234B]">
         {title}
       </h3>
-      <p className="mt-2 max-w-[16rem] font-inter text-sm leading-relaxed text-[#526987]">
+      <p className="hero-description text-section-subtitle mt-2 max-w-[16rem] text-sm leading-relaxed text-[#526987] uppercase">
         {description}
       </p>
     </li>
@@ -50,9 +50,10 @@ export default function WorkingProcessSection() {
         <Reveal className="[&>header]:mb-0">
           <SectionHeader
             titleId="working-process-title"
-            eyebrow={workingProcessCopy.eyebrow}
+
             title={workingProcessCopy.title}
             description={workingProcessCopy.description}
+            descriptionClassName="text-section-subtitle"
           />
         </Reveal>
 

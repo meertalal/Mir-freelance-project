@@ -19,7 +19,10 @@ export default function LetsTalkField({
 }: LetsTalkFieldProps) {
   return (
     <div className={`min-w-0 ${className}`}>
-      <label htmlFor={htmlFor} className={letsTalkLabelClass}>
+      <label
+        htmlFor={htmlFor}
+        className={`contact-form-label ${letsTalkLabelClass}`}
+      >
         {label}
         {required ? (
           <span className="normal-case tracking-normal text-[#1670F5]"> *</span>

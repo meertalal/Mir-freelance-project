@@ -1,0 +1,2580 @@
+@import url(https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=New+Rocker&display=swap);
+.vetra-hero {
+  --hero-bg-main: #050B16;
+  --hero-bg-deep: #02060D;
+  --hero-bg-section: #0E1A2B;
+  --hero-bg-card: #0E1A2B;
+  --hero-border: rgba(255, 255, 255, 0.1);
+  --hero-gold: #E8B93C;
+  --hero-gold-light: #F5D26B;
+  --hero-gold-dark: #C9951F;
+  --hero-orange: #E8B93C;
+  --hero-orange-soft: #F5D26B;
+  --hero-text-primary: #FFFFFF;
+  --hero-text-secondary: #A7B0BF;
+  --hero-text-muted: #7C8798;
+  --vetra-orange: var(--hero-orange);
+  --vetra-orange-light: var(--hero-orange-soft);
+  --vetra-orange-deep: #3a1405;
+  --vetra-accent-rgb: 232, 185, 60;
+  --vetra-grey: var(--hero-text-muted);
+  --vetra-muted: var(--hero-text-secondary);
+  --vetra-muted-2: var(--hero-text-muted);
+  --vetra-text: var(--hero-text-secondary);
+  --vetra-surface: var(--hero-bg-section);
+  --vetra-card: var(--hero-bg-section);
+  --vetra-card-2: var(--hero-bg-card);
+  --vetra-input: var(--hero-bg-main);
+}
+
+.homepage-motion #home.vetra-hero {
+  position: relative;
+  max-height: 100svh;
+  min-height: 100svh;
+  padding: calc(64px + 12px) 24px 0;
+  overflow: hidden;
+  background-color: transparent !important;
+  background: radial-gradient(ellipse at 50% 30%, #0A1424 0%, var(--hero-bg-main) 55%, var(--hero-bg-deep) 100%) !important;
+}
+
+.vetra-hero .vetra-hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0 1px,
+    transparent 1px 6px
+  );
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 85%);
+  pointer-events: none;
+}
+
+.vetra-hero .vetra-hero__grid::after {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 106, 26, 0.12) 0 1px,
+    transparent 1px 6px
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 38%,
+    #000 48%,
+    #000 58%,
+    transparent 72%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 38%,
+    #000 48%,
+    #000 58%,
+    transparent 72%
+  );
+  content: "";
+}
+
+.vetra-hero__stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.vetra-hero__star {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+}
+
+.vetra-hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.vetra-hero__glow--tl,
+.vetra-hero__glow--tr {
+  width: min(70vmax, 900px);
+  height: min(70vmax, 900px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08), transparent 70%);
+}
+
+.vetra-hero__glow--tl {
+  top: -10%;
+  right: auto;
+  left: -8%;
+}
+
+.vetra-hero__glow--tr {
+  top: -10%;
+  left: auto;
+  right: -8%;
+}
+
+.vetra-hero__smoke {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.vetra-hero__container {
+  position: relative;
+  z-index: 10;
+  margin: auto;
+  width: min(calc(100% - 3rem), 1320px);
+  max-width: 1320px;
+  height: auto; padding: calc(64px + 12px) 24px 12px;
+  border-radius: 32px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.35) 70%), var(--hero-bg-main);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vetra-hero__badge {
+  position: relative;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px auto 0;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background-color: var(--vetra-surface);
+  color: var(--vetra-text);
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  max-width: min(90%, 360px);
+  line-height: 1.4;
+  transition: transform 180ms ease;
+}
+
+.vetra-hero__badge:hover {
+  transform: translateY(-1px);
+}
+
+.vetra-hero__badge-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal; min-width: 80px;
+}
+
+.vetra-hero__badge-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 22px;
+  border-radius: 999px;
+  background-color: var(--vetra-orange);
+  color: #ffffff;
+  flex: none;
+  transition: transform 180ms ease;
+}
+
+.vetra-hero__badge:hover .vetra-hero__badge-arrow {
+  transform: translateX(2px);
+}
+
+.vetra-hero__badge-arrow svg {
+  width: 12px;
+  height: 12px;
+}
+
+.vetra-hero__heading {
+  position: relative;
+  z-index: 30;
+  margin-top: 14px; margin-bottom: 0;
+  max-width: 780px;
+  text-align: center;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: clamp(32px, 4.5vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--vetra-text);
+}
+
+.homepage-motion #home.vetra-hero h1.vetra-hero__heading {
+  max-width: 780px !important;
+  color: var(--hero-text-primary) !important;
+  font-size: clamp(32px, 4.5vw, 56px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.homepage-motion #home.vetra-hero h1.vetra-hero__heading em {
+  color: transparent !important;
+  background: linear-gradient(90deg, #F5D26B, var(--hero-gold));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.vetra-hero__subheading {
+  position: relative;
+  z-index: 30;
+  margin: 0 0 0;
+  max-width: 620px;
+  text-align: center;
+  color: var(--vetra-muted);
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__subheading {
+  color: var(--hero-text-secondary) !important;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.vetra-hero__actions {
+  position: relative;
+  z-index: 30;
+  margin-top: 14px; margin-bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vetra-hero__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px; min-height: 26px; height: 44px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.vetra-hero__button--secondary {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.vetra-hero__button--secondary:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.vetra-hero__button--secondary svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  background-color: #ffffff;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.vetra-hero__button--secondary svg svg {
+  width: 9px;
+  height: 9px;
+  background-color: #000000;
+  border-radius: 1px;
+  fill: currentColor;
+  padding: 0;
+  display: block;
+}
+
+.vetra-hero__button--primary {
+  background: linear-gradient(135deg, var(--hero-orange), var(--hero-orange-soft));
+  border: 1px solid var(--hero-orange);
+  color: var(--hero-text-primary);
+  box-shadow: 0 0 30px rgba(var(--vetra-accent-rgb), 0.4);
+}
+
+.vetra-hero__button--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 40px rgba(var(--vetra-accent-rgb), 0.5);
+}
+
+.homepage-motion #home.vetra-hero a.vetra-hero__button--primary {
+  background: linear-gradient(135deg, var(--hero-orange), var(--hero-orange-soft)) !important;
+  border-color: var(--hero-orange) !important;
+  color: var(--hero-text-primary) !important;
+  box-shadow: 0 0 30px rgba(var(--vetra-accent-rgb), 0.4) !important;
+}
+
+.homepage-motion #home.vetra-hero a.vetra-hero__button--primary:hover {
+  box-shadow: 0 0 40px rgba(var(--vetra-accent-rgb), 0.5) !important;
+}
+
+.homepage-motion #home.vetra-hero a.vetra-hero__button--secondary {
+  background: rgba(11, 23, 48, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: var(--hero-text-primary) !important;
+}
+
+.homepage-motion #home.vetra-hero a.vetra-hero__button--secondary:hover {
+  border-color: var(--hero-gold) !important;
+}
+
+.vetra-hero__trusted {
+  position: relative;
+  z-index: 20;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 24px 0;
+  text-align: center;
+}
+
+.vetra-hero__trusted-caption {
+  color: var(--vetra-muted-2);
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  margin: 0 0 18px;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__trusted-caption {
+  color: var(--hero-text-muted) !important;
+}
+
+.vetra-hero__trusted-logos {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 16px 22px;
+  border-radius: 14px;
+  background-color: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  filter: grayscale(0.85) opacity(0.4);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.vetra-hero__trusted-logos::-webkit-scrollbar {
+  display: none;
+}
+
+.vetra-hero__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  white-space: normal; min-width: 80px;
+}
+
+.vetra-hero__logo svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.planet-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  width: 160%;
+  height: 60%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.planet-haze {
+  position: absolute;
+  inset: -20% 0 0;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 30%,
+    rgba(255, 106, 26, 0.28) 0%,
+    rgba(255, 106, 26, 0.1) 40%,
+    transparent 70%
+  );
+  filter: blur(60px);
+}
+
+.planet-rim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 200%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #FF6A1A 0%,
+    #C2490F 12%,
+    #7A2C0A 25%,
+    #3A1405 40%,
+    #000 60%
+  );
+  box-shadow:
+    0 -10px 80px rgba(255, 106, 26, 0.55),
+    0 -40px 160px rgba(255, 106, 26, 0.25),
+    inset 0 20px 60px rgba(255, 138, 61, 0.5);
+}
+
+.planet-rim::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 106, 26, 0.5) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(255, 106, 26, 0.5) 100%
+  );
+  mix-blend-mode: screen;
+  content: "";
+}
+
+.planet-core {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 200%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0%, #0a0300 0%, #000 35%, #000 100%);
+  box-shadow: inset 0 30px 80px rgba(0, 0, 0, 0.9);
+}
+
+.planet-bottom-fade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 45%;
+  background: linear-gradient(to bottom, transparent 0%, #02060D 55%, #02060D 100%);
+  pointer-events: none;
+}
+
+.vetra-hero__dashboard {
+  position: relative;
+  z-index: 5;
+  margin-top: -48px;
+  width: min(90%, 1000px);
+  max-width: 1000px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: var(--vetra-card);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0);
+}
+
+.vetra-hero__dashboard-inner {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  min-height: 120px;
+}
+
+.vetra-hero__sidebar {
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.vetra-hero__sidebar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.vetra-hero__sidebar-brand svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.vetra-hero__sidebar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--vetra-muted);
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.vetra-hero__sidebar-link svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.vetra-hero__sidebar-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.vetra-hero__sidebar-link--active {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.vetra-hero__topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.vetra-hero__search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 220px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: var(--vetra-input);
+  color: var(--vetra-muted-2);
+  font-family: inherit;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  outline: none;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.vetra-hero__search svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.vetra-hero__search:focus {
+  border-color: rgba(var(--vetra-accent-rgb), 0.6);
+  box-shadow: 0 0 0 1px rgba(var(--vetra-accent-rgb), 0.4);
+}
+
+.vetra-hero__topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.vetra-hero__bell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  color: var(--vetra-muted);
+  transition: color 180ms ease, background-color 180ms ease;
+  cursor: pointer;
+}
+
+.vetra-hero__bell:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.vetra-hero__bell svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.vetra-hero__avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--vetra-orange), var(--vetra-orange-light));
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vetra-hero__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 14px 18px 18px;
+}
+
+.vetra-hero__card {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: var(--vetra-card-2);
+  padding: 14px;
+  overflow: hidden;
+}
+
+.vetra-hero__card-title {
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  margin: 0 0 12px;
+}
+
+.vetra-hero__table-head {
+  display: grid;
+  grid-template-columns: 32px 1fr 1fr 1fr;
+  gap: 8px;
+  color: var(--vetra-muted);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.vetra-hero__chart {
+  height: 110px;
+  position: relative;
+}
+
+.vetra-hero__chart-y {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  color: var(--vetra-muted-2);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.vetra-hero__chart-box {
+  position: absolute;
+  inset: 0 0 0 36px;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.vetra-hero__chart-line {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.vetra-hero__chart-line polyline {
+  fill: none;
+  stroke: var(--vetra-orange);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.vetra-hero__chart-line polygon {
+  fill: rgba(var(--vetra-accent-rgb), 0.25);
+  stroke: none;
+}
+
+.vetra-hero__products {
+  position: relative;
+  z-index: 30;
+  margin-top: auto;
+  max-width: 720px;
+  text-align: center;
+}
+
+.vetra-hero__stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 18px;
+}
+
+.vetra-hero__stat {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 96px;
+}
+
+.vetra-hero__stat-value {
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.vetra-hero__stat-label {
+  color: var(--vetra-muted);
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 768px) {
+  .vetra-hero__badge {
+    margin-top: 0;
+    font-size: 12px;
+    padding: 5px 5px 5px 12px;
+  }
+
+  .vetra-hero__badge-arrow {
+    width: 30px;
+    height: 20px;
+  }
+
+  .vetra-hero__heading {
+    font-size: clamp(28px, 9vw, 42px);
+    max-width: 90%;
+  }
+
+  .homepage-motion #home.vetra-hero h1.vetra-hero__heading {
+    font-size: clamp(28px, 9vw, 42px) !important;
+    max-width: 90% !important;
+  }
+
+  .vetra-hero__subheading {
+    font-size: 14px;
+    max-width: 90%;
+  }
+
+  .vetra-hero__actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .vetra-hero__trusted {
+    padding: 40px 18px 0;
+  }
+
+  .vetra-hero__trusted-logos {
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 14px 16px;
+  }
+
+  .vetra-hero__dashboard {
+    width: 95%;
+    margin-top: -32px;
+  }
+
+  .vetra-hero__dashboard-inner {
+    grid-template-columns: 96px 1fr;
+    min-height: 100px;
+  }
+
+  .vetra-hero__sidebar {
+    padding: 12px 8px;
+    gap: 14px;
+  }
+
+  .vetra-hero__sidebar-brand {
+    font-size: 12px;
+  }
+
+  .vetra-hero__sidebar-brand svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .vetra-hero__sidebar-link {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+
+  .vetra-hero__topbar {
+    padding: 6px 10px;
+    gap: 10px;
+  }
+
+  .vetra-hero__search {
+    max-width: 160px;
+    height: 30px;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+
+  .vetra-hero__topbar-actions {
+    gap: 8px;
+  }
+
+  .vetra-hero__bell,
+  .vetra-hero__avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  .vetra-hero__content {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px 14px 14px;
+  }
+
+  .vetra-hero__table-head {
+    grid-template-columns: 24px 1fr 1fr 1fr;
+  }
+
+  .vetra-hero__card {
+    padding: 12px;
+  }
+
+  .vetra-hero__card-title {
+    font-size: 12px;
+  }
+
+  .vetra-hero__stats-grid {
+    gap: 16px;
+  }
+
+  .vetra-hero__stat {
+    min-width: 80px;
+  }
+
+  .vetra-hero__stat-value {
+    font-size: 22px;
+  }
+
+  .vetra-hero__stat-label {
+    font-size: 12px;
+  }
+}
+
+.vetra-hero__container {
+  width: 100%;
+  max-width: none;
+  height: auto; padding: calc(64px + 12px) 24px 12px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.world-map-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.world-map-background img {
+  position: absolute;
+  top: -72px;
+  left: 50%;
+  width: 105%;
+  max-width: 1800px;
+  height: auto; padding: 32px 24px 32px;
+  object-fit: contain;
+  opacity: 0.38;
+  transform: translateX(-50%);
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 38%, #000 32%, transparent 78%);
+  mask-image: radial-gradient(ellipse 78% 68% at 50% 38%, #000 32%, transparent 78%);
+  animation: world-map-zoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes world-map-zoom {
+  from {
+    transform: translateX(-50%) scale(0.9);
+  }
+  to {
+    transform: translateX(-50%) scale(0.94);
+  }
+}
+
+.vetra-hero__container {
+  padding-top: 32px;
+}
+
+.vetra-hero__badge {
+  margin-top: 0;
+  padding: 8px 8px 8px 22px;
+  gap: 12px;
+  max-width: min(94vw, 430px);
+  border-color: var(--hero-border);
+  background: rgba(14, 26, 43, 0.85);
+  color: #E5E9F0;
+  backdrop-filter: blur(8px);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.vetra-hero__badge-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--hero-gold);
+  color: #1A1405;
+}
+
+.vetra-hero__badge-arrow svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+
+.homepage-motion #home.vetra-hero h1.vetra-hero__heading {
+  width: 100%;
+  max-width: 1500px !important;
+  margin-top: 14px; margin-bottom: 0;
+  color: var(--hero-text-primary) !important;
+  font-size: clamp(40px, 6vw, 88px) !important;
+  font-weight: 700 !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.02em !important;
+  text-align: center;
+  text-transform: uppercase !important;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.6);
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.hero-title-white {
+  color: #FFFFFF;
+  -webkit-text-fill-color: #FFFFFF;
+}
+
+.hero-title-muted {
+  background: linear-gradient(90deg, #D5D9E0 0%, #9AA3B2 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-title-gold {
+  background: linear-gradient(120deg, #F5D26B 0%, #E8B93C 52%, #C9951F 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__subheading {
+  max-width: 820px;
+  margin-top: 24px;
+  color: var(--hero-text-secondary) !important;
+  font-size: clamp(16px, 1.6vw, 22px);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.vetra-hero__actions {
+  margin-top: 40px;
+  gap: 20px;
+}
+
+.vetra-hero__button {
+  min-height: 64px;
+  padding: 18px 30px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.homepage-motion #home.vetra-hero a.vetra-hero__button--secondary {
+  gap: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: #FFFFFF !important;
+}
+
+.homepage-motion #home.vetra-hero a.vetra-hero__button--secondary:hover {
+  border-color: rgba(232, 185, 60, 0.6) !important;
+}
+
+.vetra-hero__play {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #050B16;
+}
+
+.vetra-hero__play svg {
+  margin-left: 2px;
+}
+
+.homepage-motion #home.vetra-hero a.vetra-hero__button--primary {
+  min-height: 64px;
+  padding: 18px 36px;
+  border: 1px solid transparent !important;
+  background: linear-gradient(135deg, #F5D26B 0%, #E8B93C 50%, #C9951F 100%) !important;
+  color: #1A1405 !important;
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow:
+    0 0 40px rgba(232, 185, 60, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+.homepage-motion #home.vetra-hero a.vetra-hero__button--primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 54px rgba(232, 185, 60, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+}
+
+.earth-atmosphere {
+  position: absolute;
+  bottom: 58%;
+  left: 50%;
+  z-index: 1;
+  width: 160%;
+  height: 34%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse 50% 100% at 50% 100%,
+    rgba(232, 185, 60, 0.12) 0%,
+    transparent 72%
+  );
+  filter: blur(36px);
+  pointer-events: none;
+}
+
+.earth-wrap {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 2;
+  width: 100%;
+  height: 72%;
+  overflow: hidden;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.earth-body,
+.earth-rim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-radius: 50%;
+}
+
+.earth-body {
+  top: 2%;
+  height: 220%;
+  background: transparent;
+}
+
+.earth-rim {
+  top: 1.5%;
+  z-index: 1;
+  height: 220%;
+  border-top: 2px solid rgba(245, 210, 107, 0.85);
+  box-shadow:
+    0 -2px 16px rgba(245, 210, 107, 0.55),
+    0 -8px 48px rgba(232, 185, 60, 0.28),
+    0 -18px 90px rgba(232, 185, 60, 0.14);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 25%, #000 75%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 25%, #000 75%, transparent 100%);
+}
+
+.global-presence {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  z-index: 10;
+  display: flex;
+  width: min(720px, 100%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px auto 0;
+  transform: none;
+}
+
+.global-presence__line {
+  width: 130px;
+  height: 1px;
+  flex: none;
+}
+
+.global-presence__line--left {
+  background: linear-gradient(90deg, transparent, #E8B93C);
+}
+
+.global-presence__line--right {
+  background: linear-gradient(90deg, #E8B93C, transparent);
+}
+
+.global-presence__flags {
+  display: flex;
+  position: relative;
+  top: 0;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.global-presence__country {
+  display: block;
+  flex: none;
+  color: #E5E9F0;
+  font-size: 13px!important;
+  font-family: "Metal Mania", system-ui, sans-serif!important;
+  white-space: normal; min-width: 80px;
+  margin-top: 4px;
+}
+
+.global-presence__country > span {
+  display: block;
+  text-align: center;
+  margin-top: 4px;
+  font-family: "New Rocker", system-ui, cursive;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.global-presence__flags img {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  margin: 0 auto;
+  display: block;
+}
+
+.global-presence__label {
+  text-align: center;
+  margin: 16px 0 8px;
+  font-family: "New Rocker", system-ui, cursive;
+  font-weight: 400!important;
+  font-size: 14px;
+  color: var(--vetra-text);
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.global-presence__divider {
+  width: 1px;
+  height: 26px;
+  flex: none;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.homepage-motion #home.vetra-hero .global-presence__label {
+  margin: 0;
+  color: var(--hero-text-secondary) !important;
+  font-size: 18px;
+  white-space: normal; min-width: 80px;
+  font-family: "New Rocker", system-ui, cursive;
+  font-weight: 400!important;
+  letter-spacing: 0.08em!important;
+  text-transform: uppercase!important;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__label {
+  font-family: "New Rocker", system-ui, cursive !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  word-spacing: normal !important;
+}
+
+@media (max-width: 767px) {
+  .homepage-motion #home.vetra-hero .global-presence__label {
+    font-size: 14px;
+    white-space: normal;
+    max-width: 16rem;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 1023px) {
+  .world-map-background img {
+    width: 130%;
+    opacity: 0.34;
+  }
+
+  .homepage-motion #home.vetra-hero h1.vetra-hero__heading {
+    max-width: 95vw !important;
+    font-size: clamp(36px, 7vw, 64px) !important;
+  }
+
+  .global-presence {
+    gap: 10px;
+  }
+
+  .global-presence__line {
+    width: 70px;
+  }
+
+  .global-presence__flags {
+    gap: 7px;
+  }
+
+  .global-presence__flags img {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 767px) {
+  .homepage-motion #home.vetra-hero {
+    max-height: 100svh; min-height: 0; padding: calc(64px + 12px) 24px 12px; overflow: visible;
+  }
+
+  .vetra-hero__container {
+    max-height: 100svh; min-height: 0; padding: calc(64px + 12px) 24px 12px; overflow: visible;
+    padding: 100px 20px 48px;
+  }
+
+  .world-map-background img {
+    width: 148%;
+    opacity: 0.3;
+  }
+
+  .vetra-hero__badge {
+    padding: 6px 6px 6px 16px;
+    font-size: 13px;
+  }
+
+  .vetra-hero__badge-arrow {
+    width: 26px;
+    height: 26px;
+  }
+
+  .homepage-motion #home.vetra-hero h1.vetra-hero__heading {
+    max-width: 94vw !important;
+    margin-top: 0;
+    font-size: clamp(28px, 8vw, 40px) !important;
+    line-height: 1.1 !important;
+    white-space: normal;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__subheading {
+    max-width: 92%;
+    margin-top: 0;
+    font-size: 14px;
+  }
+
+  .vetra-hero__actions {
+    width: 100%;
+    max-width: 320px;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .vetra-hero__button,
+  .homepage-motion #home.vetra-hero a.vetra-hero__button--primary {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+    padding: 6px 10px;
+    font-size: 10px;
+  }
+
+  .earth-wrap {
+    height: 22%;
+  }
+
+  .earth-atmosphere {
+    bottom: 18%;
+    height: 26%;
+  }
+
+  .global-presence {
+    width: 100%;
+    margin-top: 0;
+    gap: 10px;
+  }
+
+  .global-presence__line,
+  .global-presence__divider {
+    display: none;
+  }
+
+  .homepage-motion #home.vetra-hero .global-presence__label {
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .global-presence__flags {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .global-presence__flags img {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.vetra-hero__actions {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  width: auto;
+  margin: 36px auto 0;
+}
+
+@media (max-width: 767px) {
+  .vetra-hero__actions {
+    width: 100%;
+  }
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container a.vetra-hero__button--secondary,
+.homepage-motion #home.vetra-hero .vetra-hero__container a.vetra-hero__button--primary {
+  min-height: 2.75rem !important;
+  padding: 0 1.5rem !important;
+  border: 1px solid var(--lux-gold) !important;
+  border-radius: 9999px !important;
+  background: var(--lux-gold) !important;
+  color: var(--lux-black) !important;
+  font-family: "Oswald", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  box-shadow: none !important;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container a.vetra-hero__button--secondary:hover,
+.homepage-motion #home.vetra-hero .vetra-hero__container a.vetra-hero__button--primary:hover {
+  transform: translateY(-0.125rem);
+  border-color: var(--lux-gold-light) !important;
+  background: var(--lux-gold-light) !important;
+  color: var(--lux-black) !important;
+  box-shadow: none !important;
+}
+
+.vetra-hero__button-arrow {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: transform 300ms ease;
+}
+
+.vetra-hero__button:hover .vetra-hero__button-arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 1024px) {
+  .homepage-motion #home.vetra-hero .vetra-hero__container a.vetra-hero__button--secondary,
+  .homepage-motion #home.vetra-hero .vetra-hero__container a.vetra-hero__button--primary {
+    min-height: 2.5rem !important;
+    padding: 0 0.75rem !important;
+    font-size: 13px !important;
+  }
+}
+
+.homepage-motion #home.vetra-hero::before {
+  position: absolute;
+  inset: 8% 0 18%;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    rgba(2, 6, 13, 0.52) 0%,
+    rgba(2, 6, 13, 0.24) 40%,
+    transparent 74%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.hero-title-gold {
+  filter: drop-shadow(0 0 18px rgba(232, 185, 60, 0.22));
+}
+
+.vetra-hero__badge {
+  border-color: rgba(232, 185, 60, 0.2);
+  background: linear-gradient(180deg, rgba(14, 26, 43, 0.94), rgba(7, 16, 29, 0.9));
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.vetra-hero__badge:hover {
+  border-color: rgba(232, 185, 60, 0.48);
+  box-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.32),
+    0 0 20px rgba(232, 185, 60, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.vetra-hero__badge-arrow {
+  background: linear-gradient(135deg, #F5D26B, #E8B93C);
+  box-shadow: 0 0 18px rgba(232, 185, 60, 0.28);
+}
+
+.homepage-motion #home.vetra-hero::before {
+  background:
+    radial-gradient(ellipse at 50% 88%, rgba(232, 185, 60, 0.05), transparent 42%),
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(2, 6, 13, 0.52) 0%,
+      rgba(2, 6, 13, 0.24) 40%,
+      transparent 74%
+    );
+}
+
+.vetra-hero__subheading {
+  text-shadow: 0 2px 18px rgba(2, 6, 13, 0.75);
+}
+
+.global-presence__flags img {
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.global-presence__flags img:hover {
+  transform: translateY(-3px) scale(1.05);
+  border-color: #F5D26B;
+  box-shadow:
+    0 5px 16px rgba(0, 0, 0, 0.55),
+    0 0 14px rgba(232, 185, 60, 0.24);
+}
+
+.vetra-hero__actions::before {
+  position: absolute;
+  inset: -24px -48px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(232, 185, 60, 0.14) 0%,
+    rgba(232, 185, 60, 0.05) 42%,
+    transparent 74%
+  );
+  filter: blur(22px);
+  content: "";
+  pointer-events: none;
+}
+
+.global-presence__divider {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-map-background img,
+  .vetra-hero [style*="animation"] {
+    animation: none !important;
+  }
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container,
+.homepage-motion #home.vetra-hero .vetra-hero__container * {
+  font-family: inherit !important;
+  font-style: normal !important;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__heading,
+.homepage-motion #home.vetra-hero .vetra-hero__subheading {
+  font-family: inherit !important;
+  font-style: normal !important;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container h1.vetra-hero__heading {
+  font-family: "Oswald", sans-serif !important;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container p.vetra-hero__subheading {
+  font-family: var(--font-open-sans) !important;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__badge,
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__badge-text {
+  font-family: "Oswald", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+.vetra-hero__container {
+  justify-content: center;
+  padding: 120px 24px 56px;
+}
+
+/* Shift the hero text group slightly upward without changing the rest of the layout. */
+.homepage-motion #home.vetra-hero .vetra-hero__container {
+  transform: translateY(-40px);
+}
+
+.vetra-hero__badge {
+  margin: 0 auto 26px;
+  padding: 7px 7px 7px 20px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.vetra-hero__badge-arrow {
+  width: 34px;
+  height: 34px;
+}
+
+.homepage-motion #home.vetra-hero h1.vetra-hero__heading {
+  max-width: 1200px !important;
+  margin: 0;
+  font-family: inherit !important;
+  font-size: clamp(36px, 5.2vw, 76px) !important;
+  font-weight: 700 !important;
+  font-stretch: normal;
+  line-height: 1.08 !important;
+  letter-spacing: -0.02em !important;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__subheading {
+  max-width: 760px;
+  margin: 22px auto 0;
+  color: #A7B0BF !important;
+  font-family: inherit !important;
+  font-size: clamp(16px, 1.5vw, 21px);
+  font-style: normal !important;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.vetra-hero__actions {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.vetra-hero__badge,
+.vetra-hero__heading,
+.vetra-hero__subheading,
+.vetra-hero__actions {
+  top: auto;
+}
+
+.vetra-hero__badge {
+  font-size: 12px;
+}
+
+.homepage-motion #home.vetra-hero h1.vetra-hero__heading {
+  font-size: clamp(30px, 4vw, 56px) !important;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__subheading {
+  font-size: clamp(14px, 1.15vw, 16px);
+}
+
+.vetra-hero__button {
+  font-size: 12px;
+  min-height: 0;
+  border-radius: 999px;
+  font-family: inherit !important;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.homepage-motion #home.vetra-hero a.vetra-hero__button--secondary {
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 999px !important;
+  font-weight: 500;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.homepage-motion #home.vetra-hero a.vetra-hero__button--primary {
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #F5D26B, #E8B93C, #C9951F) !important;
+  border-radius: 999px !important;
+  color: #1A1405 !important;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.earth-wrap {
+  width: 160%;
+  height: 28%;
+}
+
+.earth-body,
+.earth-rim {
+  height: 220%;
+  border-radius: 50%;
+}
+
+.earth-body {
+  top: 18%;
+  background:
+    radial-gradient(ellipse at 24% 24%, rgba(120, 160, 220, 0.08), transparent 27%),
+    radial-gradient(ellipse at 72% 31%, rgba(120, 160, 220, 0.07), transparent 30%),
+    radial-gradient(ellipse at 48% 58%, rgba(120, 160, 220, 0.06), transparent 38%),
+    radial-gradient(ellipse at 50% 0%, #0F1D33 0%, #0B1423 50%, #050B16 100%);
+}
+
+.earth-rim {
+  top: 17.5%;
+}
+
+@keyframes global-presence-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.global-presence__line {
+  width: 120px;
+}
+
+.global-presence__flags {
+  gap: 16px;
+}
+
+@media (min-width: 1024px) {
+  .homepage-motion #home.vetra-hero h1.vetra-hero__heading {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 1023px) {
+  .global-presence {
+    width: min(640px, 100%);
+    margin-top: 40px;
+    gap: 10px;
+  }
+
+  .global-presence__line {
+    width: 50px;
+  }
+
+  .global-presence__flags {
+    gap: 8px;
+  }
+
+  .global-presence__flags img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .homepage-motion #home.vetra-hero .global-presence__label {
+    font-size: 16px;
+  }
+
+  .homepage-motion #home.vetra-hero h1.vetra-hero__heading {
+    white-space: normal;
+  }
+
+  .earth-wrap {
+    height: 26%;
+  }
+
+  .earth-atmosphere {
+    bottom: 22%;
+    height: 30%;
+  }
+}
+
+@media (max-width: 767px) {
+  .vetra-hero__container {
+    padding: 100px 20px 48px;
+  }
+
+  .homepage-motion #home.vetra-hero h1.vetra-hero__heading {
+    max-width: 94vw !important;
+    font-size: clamp(24px, 7vw, 32px) !important;
+    line-height: 1.08 !important;
+    white-space: normal;
+  }
+
+  .vetra-hero__actions {
+    width: 100%;
+    max-width: 300px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .homepage-motion #home.vetra-hero a.vetra-hero__button--secondary,
+  .homepage-motion #home.vetra-hero a.vetra-hero__button--primary {
+    width: 100%;
+    justify-content: center;
+    padding: 6px 10px;
+  }
+
+  .earth-wrap {
+    height: 22%;
+  }
+
+  .earth-atmosphere {
+    bottom: 18%;
+    height: 26%;
+  }
+
+  .global-presence {
+    width: 100%;
+    margin-top: 0;
+    gap: 10px;
+  }
+
+  .global-presence__line,
+  .global-presence__divider {
+    display: none;
+  }
+
+  .homepage-motion #home.vetra-hero .global-presence__label {
+    width: 100%;
+    text-align: center;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__subheading {
+    font-size: 13px;
+  }
+
+  .vetra-hero__button,
+  .homepage-motion #home.vetra-hero a.vetra-hero__button--primary {
+    font-size: 10px;
+  }
+
+  .global-presence__flags {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .global-presence__flags img {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.global-presence {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  display: flex;
+  width: min(720px, 100%);
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 24px auto 0;
+  transform: none;
+}
+
+.homepage-motion #home.vetra-hero .global-presence__label {
+  position: static;
+  order: 0;
+  width: auto;
+  margin: 10px 0 0;
+  transform: none;
+  text-align: center;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__viewport {
+  margin-top: 10px;
+}
+
+.global-presence__viewport {
+  position: relative;
+  top: 0;
+  width: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.global-presence__track {
+  display: flex;
+  width: max-content;
+  animation: global-presence-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.global-presence__track:hover {
+  animation-play-state: paused;
+}
+
+.global-presence__country {
+  display: inline-flex;
+  width: calc(100cqw / 5);
+  flex: 0 0 calc(100cqw / 5);
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: #E5E9F0;
+  font-size: 12px;
+  text-align: center;
+  white-space: normal; min-width: 80px;
+}
+
+.global-presence__country > span {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-family: "New Rocker", system-ui, cursive;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__country > span {
+  font-family: "New Rocker", system-ui, cursive !important;
+  font-style: normal !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+.global-presence__country img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  max-width: 40px;
+  max-height: 40px;
+  flex: none;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@keyframes global-presence-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.global-presence__viewport {
+  position: relative;
+  overflow: hidden;
+}
+
+.global-presence__viewport::before,
+.global-presence__viewport::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 20%;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(to right, rgba(5, 11, 22, 1) 0%, transparent 100%);
+}
+
+.global-presence__viewport::before {
+  left: 0;
+}
+
+.global-presence__viewport::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(5, 11, 22, 1) 0%, transparent 100%);
+}
+
+@media (max-width: 767px) {
+  .global-presence {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .global-presence__viewport {
+    max-width: 100%;
+  }
+
+  .global-presence__country {
+    width: calc(100cqw / 5);
+    flex-basis: calc(100cqw / 5);
+  }
+
+  .global-presence__country img {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    max-width: 34px;
+    max-height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-presence__track {
+    animation: none;
+    justify-content: center;
+  }
+
+  .global-presence__country[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Bring the badge + heading + subheading group just under the navbar,
+   and place the buttons + global presence directly below the subheading. */
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__badge {
+  margin-top: -140px;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions {
+  margin-top: 52px;
+  /* Move only the two buttons up visually; global presence stays in place. */
+  top: -24px;
+}
+
+/* Make "Tell Me Your Idea" arrow match the "See My Work" arrow (plain icon, no circle). */
+.homepage-motion #home.vetra-hero .vetra-hero__container a.vetra-hero__button--secondary svg.vetra-hero__button-arrow {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent !important;
+  color: inherit;
+}
+
+/* Flags: same size in one row, country name below each flag. 5 visible at a time. */
+.homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__country {
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__country > span {
+  display: block;
+  margin: 0;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__country img {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  max-width: 40px;
+  max-height: 40px;
+}
+
+
+/* Hero typography (scoped): match site fonts, no Inter */
+.homepage-motion #home.vetra-hero .vetra-hero__container h1.vetra-hero__heading,
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__heading {
+  font-family: "Oswald", sans-serif !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__badge,
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__badge-text {
+  font-family: "New Rocker", system-ui, cursive !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  font-style: normal !important;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container p.vetra-hero__subheading,
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__subheading {
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.6 !important;
+  color: #A8B0C0 !important;
+  max-width: 640px !important;
+  text-transform: none !important;
+  font-style: normal !important;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__name {
+  font-weight: 700;
+  color: #E8B93C;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__label,
+.homepage-motion #home.vetra-hero .global-presence__label {
+  font-family: "New Rocker", system-ui, cursive !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.18em !important;
+  color: #8A93A6 !important;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__country > span {
+  font-family: "New Rocker", system-ui, cursive !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+
+/* Dedicated hero CTA buttons (isolated from navbar CTA) */
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions::before {
+  content: none;
+  display: none;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-primary,
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-secondary {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 50px;
+  min-height: 50px;
+  padding: 14px 22px;
+  border-radius: 9999px !important;
+  font-family: "Inter", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  line-height: 1 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-primary,
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-secondary {
+  background: linear-gradient(135deg, #F3D27A 0%, #D4A93C 100%) !important;
+  border: 1.5px solid transparent !important;
+  color: #0B1220 !important;
+  box-shadow: none !important;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-primary:hover,
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: none !important;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-primary:focus-visible,
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-secondary:focus-visible {
+  outline: 2px solid #F3D27A;
+  outline-offset: 3px;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions .hero-btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 9999px;
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-primary .hero-btn-arrow,
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-secondary .hero-btn-arrow {
+  background: rgba(138, 104, 22, 0.3);
+  border: 1px solid rgba(138, 104, 22, 0.25);
+  color: #0B1220;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions .hero-btn-arrow svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.25s ease;
+}
+
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-primary:hover .hero-btn-arrow svg,
+.homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-secondary:hover .hero-btn-arrow svg {
+  transform: translateX(3px);
+}
+
+@media (max-width: 767px) {
+  .homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-primary,
+  .homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Mobile-only hero spacing & seamless flags marquee */
+@keyframes flagsMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 8px));
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 767px) {
+  .homepage-motion #home.vetra-hero {
+    min-height: auto !important;
+    max-height: none !important;
+    height: auto !important;
+    padding: 0 0 64px !important;
+    overflow: visible !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container {
+    transform: none !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    height: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__badge {
+    display: none !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container h1.vetra-hero__heading {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100% !important;
+    font-size: clamp(1.25rem, 6vw, 1.7rem) !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0.04em !important;
+    margin: 56px auto 40px !important;
+    padding-inline: 1rem;
+    text-align: center !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container h1.vetra-hero__heading > span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container p.vetra-hero__subheading {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100% !important;
+    font-size: clamp(1.1rem, 5vw, 1.25rem) !important;
+    line-height: 1.5 !important;
+    margin: 0 auto 48px !important;
+    top: 0 !important;
+    padding-inline: 1rem;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions {
+    top: 0 !important;
+    margin: 0 auto !important;
+    width: calc(100% - 2rem) !important;
+    max-width: 20rem !important;
+    gap: 24px !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-primary,
+  .homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-secondary {
+    box-sizing: border-box;
+    height: auto !important;
+    min-height: 46px !important;
+    padding: 12px 20px !important;
+    font-size: 13px !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions .hero-btn-arrow {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions {
+    gap: 24px;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 64px 0 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__label {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-inline: 1rem;
+    text-align: center;
+    font-size: 14px !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__viewport {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: 36px !important;
+    overflow: hidden !important;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent) !important;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent) !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__viewport::before,
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__viewport::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__track {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    width: max-content !important;
+    animation: flagsMarquee 20s linear infinite !important;
+    will-change: transform !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__track > .global-presence__country:last-child {
+    margin-right: 0 !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__viewport:hover .global-presence__track,
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__viewport:active .global-presence__track,
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__track:hover,
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__track:active {
+    animation-play-state: paused !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__country {
+    box-sizing: border-box;
+    display: inline-flex !important;
+    flex: 0 0 90px !important;
+    flex-shrink: 0 !important;
+    width: 90px !important;
+    min-width: 90px !important;
+    max-width: 90px !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    margin-top: 0 !important;
+    padding: 0 8px !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__country[aria-hidden="true"] {
+    display: inline-flex !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__country img {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    max-width: 36px !important;
+    max-height: 36px !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__country > span {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.06em !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__viewport {
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent) !important;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent) !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__track {
+    width: max-content !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+    animation: flagsMarquee 40s linear infinite !important;
+    will-change: transform !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .homepage-motion #home.vetra-hero {
+    min-height: auto !important;
+    max-height: none !important;
+    height: auto !important;
+    padding: 0 0 72px !important;
+    overflow: visible !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container {
+    transform: none !important;
+    min-height: auto !important;
+    max-height: none !important;
+    height: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    text-align: center !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__badge {
+    display: inline-flex !important;
+    margin: 40px auto 0 !important;
+    padding: 12px 20px !important;
+    font-size: 14px !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__badge-arrow {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container h1.vetra-hero__heading {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100% !important;
+    margin: 28px auto 0 !important;
+    padding-inline: 24px;
+    font-size: clamp(3rem, 7vw, 4.5rem) !important;
+    line-height: 1.1 !important;
+    text-align: center !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container h1.vetra-hero__heading > span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container p.vetra-hero__subheading {
+    box-sizing: border-box;
+    width: calc(100% - 48px);
+    max-width: 640px !important;
+    margin: 28px auto 0 !important;
+    top: 0 !important;
+    font-size: clamp(1.25rem, 2.8vw, 1.6rem) !important;
+    line-height: 1.55 !important;
+    text-align: center !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions {
+    top: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 40px auto 0 !important;
+    gap: 20px !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-primary,
+  .homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions a.hero-btn-secondary {
+    box-sizing: border-box;
+    width: auto !important;
+    height: auto !important;
+    min-height: 56px !important;
+    padding: 18px 32px !important;
+    font-size: 16px !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .vetra-hero__actions .hero-btn-arrow {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence {
+    box-sizing: border-box;
+    width: min(720px, 100%);
+    max-width: 100% !important;
+    margin: 56px 0 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__label {
+    width: 100% !important;
+    margin: 0 !important;
+    font-size: 15px !important;
+    text-align: center !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__viewport {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: 32px !important;
+    overflow: hidden !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 24px !important;
+    width: max-content !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__track > .global-presence__country:last-child {
+    margin-right: 24px !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__country {
+    box-sizing: border-box;
+    flex: 0 0 140px !important;
+    width: 140px !important;
+    min-width: 140px !important;
+    max-width: 140px !important;
+    gap: 12px !important;
+    text-align: center !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__country img {
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    min-height: 56px !important;
+    max-width: 56px !important;
+    max-height: 56px !important;
+  }
+
+  .homepage-motion #home.vetra-hero .vetra-hero__container .global-presence__country > span {
+    max-width: 100% !important;
+    font-size: 12px !important;
+    text-align: center !important;
+  }
+}

@@ -106,7 +106,7 @@ export const techToolCategories: TechToolCategory[] = [
         name: "MySQL",
         color: "#00758F",
         bg: "#E6F3F6",
-        image: "/image/technologies/mysql.svg",
+        image: "/image/technologies/mysql.webp",
       },
       { id: "postgres", name: "PostgreSQL", color: "#336791", bg: "#EAF0F5", image: "/image/technologies/postgresql.webp" },
       { id: "mongo", name: "MongoDB", color: "#47A248", bg: "#EBF6EC", image: "/image/technologies/mongodb.webp" },
@@ -163,10 +163,10 @@ export const techToolCategories: TechToolCategory[] = [
       "Productivity and collaboration tools for efficient development and project delivery.",
     Icon: Wrench,
     tools: [
-      { id: "figma", name: "Figma", color: "#F24E1E", bg: "#FEEEE9", image: "/image/technologies/figma.svg" },
-      { id: "git", name: "Git", color: "#F05032", bg: "#FEECEA", image: "/image/technologies/git.svg" },
-      { id: "jira", name: "Jira", color: "#0052CC", bg: "#E6EEF9", image: "/image/technologies/jira.svg" },
-      { id: "slack", name: "Slack", color: "#4A154B", bg: "#F3E8F4", image: "/image/technologies/slack.svg" },
+      { id: "figma", name: "Figma", color: "#F24E1E", bg: "#FEEEE9", image: "/image/technologies/figma.webp" },
+      { id: "git", name: "Git", color: "#F05032", bg: "#FEECEA", image: "/image/technologies/git.webp" },
+      { id: "jira", name: "Jira", color: "#0052CC", bg: "#E6EEF9", image: "/image/technologies/jira.webp" },
+      { id: "slack", name: "Slack", color: "#4A154B", bg: "#F3E8F4", image: "/image/technologies/Slack.webp" },
     ],
   },
 ];

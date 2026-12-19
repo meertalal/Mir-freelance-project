@@ -21,7 +21,7 @@ function FlagPill({ item, index }: { item: CountryMarket; index: number }) {
           src={item.flag_image}
           alt=""
           loading="lazy"
-          className="h-5 w-5 shrink-0 rounded-full object-cover"
+          className="relative top-1 h-5 w-5 shrink-0 rounded-full object-cover"
         />
         <span className="truncate font-inter text-xs font-semibold text-slate-700">
           {item.name}

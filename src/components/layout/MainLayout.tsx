@@ -7,16 +7,25 @@ import PageLoader from "../shared/PageLoader";
 import CookieConsent from "../shared/CookieConsent";
 import SeoRedirectHandler from "../seo/SeoRedirectHandler";
 import AutoRevealRoot from "../shared/AutoRevealRoot";
+import "../../features/home/styles/home-layout-theme.css";
 
 export default function MainLayout() {
   const location = useLocation();
+  const usesHomeTheme =
+    location.pathname === "/" ||
+    location.pathname.replace(/\/+$/, "") === "/about";
 
   useEffect(() => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const scrollBehavior: ScrollBehavior = reduceMotion ? "auto" : "smooth";
+
     if (location.hash) {
       const id = location.hash.replace("#", "");
       const timer = window.setTimeout(() => {
         document.getElementById(id)?.scrollIntoView({
-          behavior: "smooth",
+          behavior: scrollBehavior,
           block: "start",
         });
       }, 50);
@@ -24,11 +33,15 @@ export default function MainLayout() {
       return () => window.clearTimeout(timer);
     }
 
-    window.scrollTo(0, 0);
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: scrollBehavior,
+    });
   }, [location.pathname, location.hash]);
 
   return (
-    <>
+    <div className={usesHomeTheme ? "main-layout main-layout-home" : "main-layout"}>
       <Seo />
       <SeoRedirectHandler />
       <Navbar />
@@ -41,6 +54,6 @@ export default function MainLayout() {
       </main>
       <Footer />
       <CookieConsent />
-    </>
+    </div>
   );
 }

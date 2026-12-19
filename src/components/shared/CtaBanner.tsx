@@ -133,7 +133,7 @@ export default function CtaBanner({
               <h2 className="max-w-xl font-montserrat text-2xl font-bold leading-tight tracking-tight text-[#10234b] min-[480px]:text-3xl lg:text-4xl xl:text-[42px] min-[1920px]:text-5xl">
                 {title}
               </h2>
-              <p className="mt-4 max-w-lg font-inter text-xs leading-relaxed text-[#526987] min-[480px]:text-sm lg:text-base xl:text-lg">
+              <p className="hero-description mt-4 max-w-lg font-inter text-xs leading-relaxed text-[#526987] min-[480px]:text-sm lg:text-base xl:text-lg">
                 {description}
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3 max-[420px]:gap-2">

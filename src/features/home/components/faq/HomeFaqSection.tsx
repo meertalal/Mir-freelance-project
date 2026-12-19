@@ -26,6 +26,7 @@ export default function HomeFaqSection() {
       eyebrow={homeFaqCopy.eyebrow}
       title={homeFaqCopy.title}
       description={homeFaqCopy.description}
+      descriptionClassName="text-section-subtitle"
       items={items}
       promoDescription={homeFaqCopy.promoDescription}
       ctaLabel={homeFaqCopy.ctaLabel}

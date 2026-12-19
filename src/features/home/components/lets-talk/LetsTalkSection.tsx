@@ -43,9 +43,10 @@ export default function LetsTalkSection({ hero = false }: { hero?: boolean }) {
               <SectionHeader
                 align="left"
                 titleId="lets-talk-title"
-                eyebrow={letsTalkCopy.eyebrow}
+
                 title={letsTalkCopy.title}
                 description={letsTalkCopy.description}
+                descriptionClassName="text-section-subtitle"
               />
             </div>
           </Reveal>

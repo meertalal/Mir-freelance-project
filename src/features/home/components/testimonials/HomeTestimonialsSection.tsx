@@ -23,19 +23,12 @@ export default function HomeTestimonialsSection() {
     >
       <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1440px] 2xl:max-w-[1600px]">
         <header className="mx-auto max-w-3xl text-center">
-          <div className="flex items-center justify-center gap-3">
-            <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#092F58]" />
-            <p className="font-playfair text-[11px] font-bold uppercase tracking-[0.14em] text-[#092F58] sm:text-xs">
-              Client Stories
-            </p>
-            <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#092F58]" />
-          </div>
           <h2 id="testimonials-title" className="mt-2 font-montserrat text-2xl font-bold leading-tight tracking-tight text-[#10234b] min-[480px]:text-3xl lg:text-4xl xl:text-[42px]">
             Read reviews,
             <br />
             ride with confidence.
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl font-inter text-xs leading-6 text-[#526987] min-[480px]:text-sm lg:mt-4 lg:text-base">
+          <p className="testimonials-description text-section-subtitle mx-auto mt-3 max-w-2xl text-xs leading-6 text-[#526987] min-[480px]:text-sm lg:mt-4 lg:text-base">
             <span className="font-semibold text-[#10234B]">{average}/5</span>
             {" "}client rating, based on {items.length} review{items.length === 1 ? "" : "s"}.
           </p>

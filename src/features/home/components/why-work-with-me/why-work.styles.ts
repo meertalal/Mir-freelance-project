@@ -23,12 +23,11 @@ export const whyWorkStemHeights = [
 
 export const whyWorkPillClass = `
   inline-flex max-w-full items-center gap-2 rounded-full
-  border border-[#D6E4F7] bg-white pl-3.5 pr-1.5 py-1.5
-  shadow-[0_6px_18px_rgba(15,48,91,0.06)]
+  border border-[#D9B85F] bg-[#D9B85F] pl-3.5 pr-1.5 py-1.5
 `.trim();
 
 export const whyWorkIconBadgeClass = `
   inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full
-  bg-gradient-to-br from-[#1670F5] to-[#092f58] text-white shadow-sm
+  bg-[#0B1927] text-white
   sm:h-9 sm:w-9
 `.trim();

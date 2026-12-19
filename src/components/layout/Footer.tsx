@@ -27,10 +27,10 @@ const footerLinkClass =
   "group flex min-h-8 items-center gap-2 font-inter text-sm leading-snug text-white/70 transition duration-300 hover:text-white";
 
 const contactItemClass =
-  "group flex min-w-0 items-start gap-3 rounded-xl px-2.5 py-2 font-inter text-sm leading-snug text-white/75 transition duration-300 hover:bg-white/5 hover:text-white";
+  "footer-contact-item group flex min-w-0 items-center gap-3.5 rounded-xl px-2.5 py-2 font-inter text-sm leading-snug text-white/75 transition duration-300 hover:bg-white/5 hover:text-white";
 
 const contactIconClass =
-  "mt-0.5 h-4 w-4 shrink-0 text-[#7FB0FF] transition duration-300 group-hover:text-white";
+  "footer-contact-icon inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[0.85rem] border border-[#D9B85F] bg-[#D9B85F] text-[#030A10] transition duration-300";
 
 const legalLinkClass =
   "font-inter text-[13px] text-white/45 transition hover:text-white";
@@ -52,14 +52,6 @@ export default function Footer() {
         id="site-footer"
         className="relative isolate overflow-hidden border-t border-white/10 bg-[#092f58] text-white"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-[#1670F5]/15 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-16 top-24 h-80 w-80 rounded-full bg-[#5882E8]/10 blur-3xl"
-        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-35"
@@ -92,16 +84,16 @@ export default function Footer() {
                 {footerBrand.name}
               </Link>
 
-              <p className="mt-4 max-w-sm font-inter text-sm leading-relaxed text-white/70">
+              <p className="footer-description mt-4 max-w-sm font-inter text-sm leading-relaxed text-white/70">
                 {footerBrand.description}
               </p>
 
               <Link
                 to="/contact"
-                className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white px-5 font-inter text-xs font-bold uppercase tracking-[0.12em] text-[#0c2c54] shadow-[0_16px_32px_rgba(2,18,38,0.35)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#EAF2FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="footer-hero-button mt-5 inline-flex items-center justify-center gap-2 font-inter"
               >
                 Start a Project
-                <ArrowRight size={14} aria-hidden="true" />
+                <ArrowRight size={16} aria-hidden="true" />
               </Link>
 
               <div className="mt-6 flex flex-wrap items-center gap-2.5">
@@ -112,24 +104,24 @@ export default function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={social.label}
-                    className="inline-flex size-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.06] text-white/80 transition duration-300 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93C5FD]"
+                    className="footer-social-link inline-flex size-11 items-center justify-center rounded-[0.85rem] border border-[#D9B85F] bg-[#D9B85F] text-[#030A10] transition duration-300 hover:-translate-y-0.5 hover:border-[#E8D18A] hover:bg-[#E8D18A] hover:text-[#030A10] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B85F]"
                   >
-                    <SocialIcon id={social.id} />
+                    <SocialIcon id={social.id} className="h-[18px] w-[18px]" />
                   </a>
                 ))}
               </div>
 
-              <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-400/10 px-3.5 py-1.5 font-inter text-[11px] font-semibold text-emerald-200">
-                <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                </span>
+              <p className="footer-availability mt-5 inline-flex items-center gap-2 rounded-full border border-[#D9B85F]/35 bg-[#D9B85F]/10 px-3.5 py-1.5 font-inter text-xs font-semibold">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-[#D9B85F]"
+                  aria-hidden="true"
+                />
                 Available for new projects
               </p>
             </div>
 
             <div className="min-w-0">
-              <h3 className={columnTitleClass}>
+              <h3 className={`${columnTitleClass} footer-section-title`}>
                 <span
                   className="h-1.5 w-1.5 rounded-full bg-[#93C5FD]"
                   aria-hidden="true"
@@ -144,7 +136,7 @@ export default function Footer() {
                         className="h-1 w-1 shrink-0 rounded-full bg-white/30 transition duration-300 group-hover:bg-[#93C5FD]"
                         aria-hidden="true"
                       />
-                      <span>{link.label}</span>
+                      <span className="footer-link-value">{link.label}</span>
                     </Link>
                   </li>
                 ))}
@@ -152,7 +144,7 @@ export default function Footer() {
             </div>
 
             <div className="min-w-0">
-              <h3 className={columnTitleClass}>
+              <h3 className={`${columnTitleClass} footer-section-title`}>
                 <span
                   className="h-1.5 w-1.5 rounded-full bg-[#93C5FD]"
                   aria-hidden="true"
@@ -167,14 +159,14 @@ export default function Footer() {
                         className="h-1 w-1 shrink-0 rounded-full bg-white/30 transition duration-300 group-hover:bg-[#93C5FD]"
                         aria-hidden="true"
                       />
-                      <span>{service.title}</span>
+                      <span className="footer-link-value">{service.title}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
               <Link
                 to="/services"
-                className="mt-4 inline-flex items-center gap-1.5 font-inter text-[11px] font-bold uppercase tracking-[0.12em] text-[#93C5FD] transition hover:text-white"
+                className="footer-services-link mt-4 inline-flex items-center gap-1.5 font-inter text-[11px] font-bold uppercase tracking-[0.12em] text-[#93C5FD] transition hover:text-white"
               >
                 All Services
                 <ArrowRight size={13} aria-hidden="true" />
@@ -182,7 +174,7 @@ export default function Footer() {
             </div>
 
             <div className="min-w-0 sm:col-span-2 lg:col-span-1">
-              <h3 className={columnTitleClass}>
+              <h3 className={`${columnTitleClass} footer-section-title`}>
                 <span
                   className="h-1.5 w-1.5 rounded-full bg-[#93C5FD]"
                   aria-hidden="true"
@@ -195,13 +187,12 @@ export default function Footer() {
                     href={`mailto:${contact.email}`}
                     className={contactItemClass}
                   >
-                    <Mail
-                      size={16}
-                      strokeWidth={1.7}
-                      className={contactIconClass}
-                      aria-hidden="true"
-                    />
-                    <span className="min-w-0 break-words">{contact.email}</span>
+                    <span className={contactIconClass}>
+                      <Mail size={10} strokeWidth={1.7} aria-hidden="true" />
+                    </span>
+                    <span className="footer-contact-value min-w-0 break-words">
+                      {contact.email}
+                    </span>
                   </a>
                 </li>
                 <li>
@@ -212,41 +203,38 @@ export default function Footer() {
                     aria-label={`WhatsApp: ${contact.phone}`}
                     className={contactItemClass}
                   >
-                    <MessageCircle
-                      size={16}
-                      strokeWidth={1.7}
-                      className={contactIconClass}
-                      aria-hidden="true"
-                    />
-                    <span>{contact.phone}</span>
+                    <span className={contactIconClass}>
+                      <MessageCircle
+                        size={10}
+                        strokeWidth={1.7}
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className="footer-contact-value">{contact.phone}</span>
                   </a>
                 </li>
                 <li className={contactItemClass}>
-                  <Clock3
-                    size={16}
-                    strokeWidth={1.7}
-                    className={contactIconClass}
-                    aria-hidden="true"
-                  />
-                  <span>{contact.hours}</span>
+                  <span className={contactIconClass}>
+                    <Clock3 size={10} strokeWidth={1.7} aria-hidden="true" />
+                  </span>
+                  <span className="footer-contact-value footer-contact-hours">
+                    {contact.hours}
+                  </span>
                 </li>
                 <li className={contactItemClass}>
-                  <MapPin
-                    size={16}
-                    strokeWidth={1.7}
-                    className={contactIconClass}
-                    aria-hidden="true"
-                  />
-                  <span>{contact.location}</span>
+                  <span className={contactIconClass}>
+                    <MapPin size={10} strokeWidth={1.7} aria-hidden="true" />
+                  </span>
+                  <span className="footer-contact-value">{contact.location}</span>
                 </li>
               </ul>
 
               <a
                 href="/mir-talal-cv.pdf"
                 download
-                className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-4 font-inter text-xs font-semibold text-white/85 transition duration-300 hover:border-white/30 hover:bg-white/10 hover:text-white"
+                className="footer-hero-button mt-4 inline-flex items-center gap-2 font-inter"
               >
-                <Download size={14} aria-hidden="true" />
+                <Download size={16} aria-hidden="true" />
                 Download CV
               </a>
             </div>
@@ -256,7 +244,7 @@ export default function Footer() {
           <div className="border-t border-white/10 py-6 sm:py-7">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h3 className={columnTitleClass}>
+                <h3 className={`${columnTitleClass} footer-section-title`}>
                   <span
                     className="h-1 w-1 rounded-full bg-[#93C5FD]"
                     aria-hidden="true"
@@ -270,7 +258,7 @@ export default function Footer() {
               </div>
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-1.5 font-inter text-[11px] font-bold uppercase tracking-[0.12em] text-[#93C5FD] transition hover:text-white"
+                className="footer-work-anywhere-link group inline-flex items-center gap-1.5 font-inter text-[11px] font-bold uppercase tracking-[0.12em] text-[#93C5FD] transition hover:text-white"
               >
                 Work with me anywhere
                 <ArrowRight
@@ -295,7 +283,7 @@ export default function Footer() {
         </div>
 
         {/* Closing bar + brand mark */}
-        <div className="relative z-10 mt-4 bg-gradient-to-b from-[#082948] to-[#020c18]">
+        <div className="relative z-10 mt-0 bg-inherit">
           <div
             aria-hidden="true"
             className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"

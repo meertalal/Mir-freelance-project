@@ -4,7 +4,7 @@ import ServiceOfferCard from "./ServiceOfferCard";
 import { useServiceOfferRail } from "./useServiceOfferRail";
 
 const description =
-  "Comprehensive tech solutions, including custom software development, mobile apps, cloud services, and UI/UX design, crafted to meet your business needs.";
+  "I build websites, apps and AI tools that help your business grow, save time and win more customers.";
 
 export default function ServicesSection() {
   const services = useServices();
@@ -25,16 +25,14 @@ export default function ServicesSection() {
         <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#092F58]" />
-              <p className="font-playfair text-[11px] font-bold uppercase tracking-[0.14em] text-[#092F58] sm:text-xs">
-                Services
-              </p>
+              {/* Services eyebrow removed */}
+
             </div>
             <h2 id="services-heading" className="mt-2 font-montserrat text-2xl font-bold leading-tight tracking-tight text-[#10234b] min-[480px]:text-3xl lg:text-4xl xl:text-[42px]">
               What We Offer
             </h2>
           </div>
-          <p className="max-w-md font-inter text-xs leading-6 text-[#526987] min-[480px]:text-sm lg:text-right lg:text-base">
+          <p className="text-section-subtitle max-w-md tracking-normal text-xs leading-6 text-[#526987] min-[480px]:text-sm lg:text-right lg:text-base">
             {description}
           </p>
         </header>
@@ -59,17 +57,17 @@ export default function ServicesSection() {
                 type="button"
                 onClick={() => goTo((activeIndex - 1 + services.length) % services.length)}
                 aria-label="Show previous service"
-                className="grid h-11 w-11 place-items-center rounded-full border border-[#C9DCF7] bg-white text-[#102B50] shadow-[0_5px_14px_rgba(9,47,88,0.08)] transition hover:border-[#2878D8] hover:bg-[#102B50] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8]"
+                className="grid h-11 w-11 place-items-center rounded-full border border-[#C9DCF7] bg-white text-[#102B50] shadow-[0_5px_14px_rgba(9,47,88,0.08)] transition max-[1024px]:!bg-[#D9B85F] hover:border-[#2878D8] hover:bg-[#102B50] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8]"
               >
-                <ArrowLeft size={19} aria-hidden="true" />
+                <ArrowLeft size={19} aria-hidden="true" className="max-[1024px]:text-[#030A10]" />
               </button>
               <button
                 type="button"
                 onClick={() => goTo((activeIndex + 1) % services.length)}
                 aria-label="Show next service"
-                className="grid h-11 w-11 place-items-center rounded-full border border-[#102B50] bg-[#102B50] text-white shadow-[0_8px_18px_rgba(16,43,80,0.2)] transition hover:border-[#2878D8] hover:bg-[#2878D8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8]"
+                className="grid h-11 w-11 place-items-center rounded-full border border-[#102B50] bg-[#102B50] text-white shadow-[0_8px_18px_rgba(16,43,80,0.2)] transition max-[1024px]:!bg-[#D9B85F] hover:border-[#2878D8] hover:bg-[#2878D8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2878D8]"
               >
-                <ArrowRight size={19} aria-hidden="true" />
+                <ArrowRight size={19} aria-hidden="true" className="max-[1024px]:text-[#030A10]" />
               </button>
             </div>
           </div>

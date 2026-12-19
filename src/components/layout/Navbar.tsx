@@ -41,7 +41,7 @@ export default function Navbar({
             rel="noreferrer"
             aria-label="Chat on WhatsApp"
             title="Chat on WhatsApp"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/75 transition duration-300 hover:-translate-y-0.5 hover:border-emerald-300/30 hover:bg-emerald-400/15 hover:text-emerald-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93C5FD] 2xl:h-11 2xl:w-11"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E0B94F]/70 bg-transparent text-[#E3BC5A] transition-[transform,background-color,border-color,color] duration-[250ms] ease-out hover:-translate-y-0.5 hover:border-[#F3D27A] hover:bg-[#E3BC5A] hover:text-[#0B1220] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E3BC5A] 2xl:h-11 2xl:w-11"
           >
             <MessageCircle size={17} aria-hidden="true" />
           </a>

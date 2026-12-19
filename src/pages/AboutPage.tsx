@@ -7,10 +7,12 @@ import GlobalPresence from "../features/about/components/GlobalPresence";
 import AboutTestimonials from "../features/about/components/AboutTestimonials";
 import AboutBeyondCode from "../features/about/components/AboutBeyondCode";
 import CtaBanner from "../components/shared/CtaBanner";
+import "../features/home/styles/home-theme.css";
+import "../features/about/styles/about-page-theme.css";
 
 export default function AboutPage() {
   return (
-    <>
+    <div className="about-page-theme">
       <AboutHero />
       <AboutStory />
       <AboutExtras />
@@ -23,6 +25,6 @@ export default function AboutPage() {
         showCountryPanel={false}
         backgroundImage="/image/background-image/around-the-world-landmarks-by-the-water.webp"
       />
-    </>
+    </div>
   );
 }

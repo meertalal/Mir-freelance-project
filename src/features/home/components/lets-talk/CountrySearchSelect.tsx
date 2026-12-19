@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ChevronDown, Search } from "lucide-react";
+import { ArrowDown, Search } from "lucide-react";
 import type { CountryOption } from "../../data/lets-talk.data";
 
 type CountrySearchSelectProps = {
@@ -129,7 +129,7 @@ export default function CountrySearchSelect({
           <span aria-hidden="true" className="shrink-0 text-base">
             {selectedCountry?.flag}
           </span>
-          <span className="truncate">
+          <span className={`truncate ${selectedCountry ? "" : "contact-form-placeholder"}`}>
             {selectedCountry
               ? showDialCode
                 ? selectedCountry.phoneCode
@@ -137,7 +137,12 @@ export default function CountrySearchSelect({
               : placeholder}
           </span>
         </span>
-        <ChevronDown size={16} aria-hidden="true" className={`shrink-0 text-[#2878D8] transition ${open ? "rotate-180" : ""}`} />
+        <ArrowDown
+          size={16}
+          strokeWidth={1.7}
+          aria-hidden="true"
+          className={`shrink-0 text-[#2878D8] transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
       </button>
 
       {open ? (

@@ -19,14 +19,14 @@ export default function ContactInfoItem({
       <span
         className="
           inline-flex h-11 w-11 shrink-0 items-center justify-center
-          rounded-[0.85rem] border border-[#D6E4F7] bg-[#F7FAFF] text-[#1670F5]
+          rounded-[0.85rem] border border-[#D9B85F] bg-[#D9B85F] text-[#030A10]
         "
       >
         <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
       </span>
       <span className="min-w-0">
         <span className="sr-only">{label}: </span>
-        <span className="block truncate font-inter text-[15px] font-medium text-[#10234b]">
+        <span className="contact-info-value block truncate font-inter text-[15px] font-medium text-[#10234b]">
           {value}
         </span>
       </span>

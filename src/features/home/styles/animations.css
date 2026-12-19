@@ -30,6 +30,31 @@
   }
 }
 
+@keyframes heroCountryMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hero-country-marquee {
+  display: flex;
+  width: max-content;
+  animation: heroCountryMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+.hero-country-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 24px;
+  padding-right: 24px;
+}
+
 @keyframes heroVisualReveal {
   from {
     opacity: 0;
@@ -137,13 +162,28 @@
 @keyframes infoCardReveal {
   from {
     opacity: 0;
-    transform: translate3d(0, 18px, 0) scale(0.94);
   }
 
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
   }
+}
+
+.info-card-entrance {
+  animation: infoCardReveal 850ms
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--card-delay, 0ms);
+  transition: transform 220ms ease;
+}
+
+.info-card-entrance:hover {
+  transform: translateY(-4px);
+}
+
+.info-card-float {
+  animation: infoCardFloat 5s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  will-change: transform;
 }
 
 @keyframes infoCardFloat {
@@ -155,18 +195,6 @@
   50% {
     transform: translateY(-5px);
   }
-}
-
-.info-card-entrance {
-  animation: infoCardReveal 850ms
-    cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--card-delay, 0ms);
-}
-
-.info-card-float {
-  animation: infoCardFloat 5s ease-in-out infinite;
-  animation-delay: var(--float-delay, 0s);
-  will-change: transform;
 }
 
 /* Desktop card positions */
@@ -254,6 +282,14 @@
     min-width: 0;
   }
 
+  .hero-country-flag {
+    width: 56px;
+  }
+
+  .hero-country-flag img {
+    object-fit: contain !important;
+  }
+
   .hero-country-group {
     display: grid !important;
     justify-items: center;
@@ -277,7 +313,7 @@
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 
   /* Reduce the gap before the profile image */
@@ -313,6 +349,62 @@
 }
 
 /* =========================================================
+   MOBILE PHONES
+   ========================================================= */
+
+@media screen and (max-width: 767px) {
+  .hero-country-group {
+    margin-top: 0.25rem !important;
+  }
+
+  .hero-country-marquee-group {
+    gap: 24px;
+    padding-right: 24px;
+  }
+
+  .hero-country-flag {
+    width: 64px;
+    height: auto;
+    min-width: 64px;
+    gap: 6px;
+  }
+
+  .hero-country-flag > span:first-child {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    ring: none !important;
+  }
+
+  .hero-country-flag img {
+    width: 40px !important;
+    height: 40px !important;
+    max-width: none !important;
+    max-height: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    object-fit: contain !important;
+  }
+
+  .hero-country-flag > span:last-child {
+    width: 64px;
+    max-width: 64px;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+  }
+}
+
+/* =========================================================
    SMALL PHONES
    ========================================================= */
 
@@ -327,10 +419,28 @@
   }
 
   .hero-country-flag {
-    flex-basis: 28px;
-    width: 28px;
-    height: 28px;
-    border-width: 1px;
+    flex-basis: 64px;
+    width: 64px;
+    height: auto;
+    border-width: 0;
+  }
+
+  .hero-country-flag > span:first-child,
+  .hero-country-flag img {
+    width: 40px !important;
+    height: 40px !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  .hero-country-flag > span:last-child {
+    width: 64px;
+    max-width: 64px;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
   }
 
   .world-map-illustration {
@@ -362,17 +472,68 @@
 }
 
 @media screen and (min-width: 768px) and (max-width: 1024px) {
+  .hero-background {
+    background-image: none !important;
+  }
+
   .hero-country-group {
     display: grid !important;
     justify-items: center;
-    gap: 10px;
+    gap: 12px;
     text-align: center;
   }
 
+  .hero-country-marquee-group {
+    gap: 28px;
+    padding-right: 28px;
+  }
+
   .hero-country-flag {
-    flex-basis: 40px;
-    width: 40px;
-    height: 40px;
+    flex: 0 0 112px;
+    width: 112px;
+    height: auto;
+    min-width: 112px;
+    gap: 8px;
+  }
+
+  .hero-country-flag > span:first-child {
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    min-height: 56px !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  .hero-country-flag img {
+    display: block;
+    width: 56px !important;
+    height: 56px !important;
+    max-width: none !important;
+    max-height: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    object-fit: contain !important;
+  }
+
+  .hero-country-flag > span:last-child {
+    display: block;
+    width: 112px;
+    max-width: 112px;
+    min-height: 30px;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.25;
   }
 }
 
@@ -639,8 +800,8 @@
 
 @media screen and (max-width: 767px) {
   #featured-work .featured-work-carousel {
-    height: 560px !important;
-    min-height: 560px !important;
+    height: 500px !important;
+    min-height: 500px !important;
   }
 
   #featured-work .featured-work-card {
@@ -648,14 +809,14 @@
     top: 0 !important;
     left: 11% !important;
     width: 78% !important;
-    height: 560px !important;
-    min-height: 560px !important;
-    max-height: 560px !important;
+    height: 500px !important;
+    min-height: 500px !important;
+    max-height: 500px !important;
     margin: 0 !important;
   }
 
   #featured-work .featured-work-image-frame {
-    height: 170px !important;
+    height: 150px !important;
   }
 }
 
@@ -678,35 +839,6 @@
 @media screen and (max-width: 1023px) {
   #testimonials .testimonial-intro > p:first-child {
     display: none;
-  }
-}
-
-@keyframes whyWorkCardEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media screen and (max-width: 767px) {
-  #why-work-with-me .why-work-mobile-card {
-    animation: whyWorkCardEntrance 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
-  }
-
-  #why-work-with-me .why-work-mobile-card:hover {
-    transform: translateY(-4px);
-    border-color: #9bbce7;
-    box-shadow: 0 16px 32px rgba(15, 48, 91, 0.14);
-  }
-
-  #why-work-with-me .why-work-mobile-card:active {
-    transform: scale(0.985);
   }
 }
 

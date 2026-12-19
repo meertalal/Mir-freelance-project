@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Check, ChevronDown } from "lucide-react";
+import { ArrowDown, Check, ChevronDown } from "lucide-react";
 
 export type AppSelectOption = {
   value: string;
@@ -14,6 +14,8 @@ type AppSelectProps = {
   label: string;
   className?: string;
   triggerClassName?: string;
+  menuClassName?: string;
+  indicatorStyle?: "chevron" | "arrow";
   disabled?: boolean;
   name?: string;
   required?: boolean;
@@ -31,6 +33,8 @@ export function AppSelect({
   label,
   className = "",
   triggerClassName = defaultTriggerClass,
+  menuClassName = "",
+  indicatorStyle = "chevron",
   disabled = false,
   name,
   required = false,
@@ -45,6 +49,21 @@ export function AppSelect({
   const [menuStyle, setMenuStyle] = useState<{ top: number; left: number; width: number; maxHeight: number; dropUp: boolean } | null>(null);
   const selected = options.find((option) => option.value === value);
   const selectedLabel = selected?.label ?? options[0]?.label ?? "Select";
+  const indicator =
+    indicatorStyle === "arrow" ? (
+      <ArrowDown
+        size={16}
+        strokeWidth={1.7}
+        aria-hidden="true"
+        className={`shrink-0 text-[#2878D8] transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+      />
+    ) : (
+      <ChevronDown
+        size={16}
+        aria-hidden="true"
+        className={`shrink-0 text-[#2878D8] transition ${open ? "rotate-180" : ""}`}
+      />
+    );
 
   const placeMenu = () => {
     const button = buttonRef.current;
@@ -148,7 +167,7 @@ export function AppSelect({
             maxHeight: menuStyle.maxHeight,
             zIndex: 90,
           }}
-          className="overflow-y-auto overscroll-contain rounded-xl border border-[#E1EAF6] bg-white p-1.5 shadow-[0_18px_48px_rgba(16,43,80,0.16)]"
+          className={`overflow-y-auto overscroll-contain rounded-xl border border-[#E1EAF6] bg-white p-1.5 shadow-[0_18px_48px_rgba(16,43,80,0.16)] ${menuClassName}`}
         >
           {options.map((option, index) => {
             const active = option.value === value;
@@ -204,8 +223,12 @@ export function AppSelect({
         }}
         className={triggerClassName}
       >
-        <span className={`truncate ${selected ? "" : "font-medium text-[#94A3B8]"}`}>{selectedLabel}</span>
-        <ChevronDown size={16} aria-hidden="true" className={`shrink-0 text-[#2878D8] transition ${open ? "rotate-180" : ""}`} />
+        <span
+          className={`truncate ${value ? "" : "contact-form-placeholder font-medium text-[#94A3B8]"}`}
+        >
+          {selectedLabel}
+        </span>
+        {indicator}
       </button>
       {menu}
     </div>

@@ -126,7 +126,8 @@ export const sharedServices = [
   {
     id: "web-development",
     title: "Web Development",
-    description: "Modern, responsive websites using latest technologies.",
+    description: "Fast, modern websites built with React and Next.js that look sharp and convert visitors into clients.",
+    shortDescription: "Fast, modern websites that turn visitors into clients.",
     icon: Code2,
     href: "/services/web-development",
     image: "/image/services/serviceWebDevelopment.webp",
@@ -135,7 +136,8 @@ export const sharedServices = [
   {
     id: "mobile-app-development",
     title: "Mobile App Development",
-    description: "iOS & Android apps tailored to your business needs.",
+    description: "iOS and Android apps with smooth design and solid performance, built around your business goals.",
+    shortDescription: "iOS and Android apps built around your business.",
     icon: Smartphone,
     href: "/services/mobile-app-development",
     image: "/image/services/serviceMobileAppDevelopment.webp",
@@ -144,7 +146,8 @@ export const sharedServices = [
   {
     id: "ai-agents-automation",
     title: "AI Agents & Automation",
-    description: "AI voice agents, chatbots and workflow automation.",
+    description: "AI voice agents, smart assistants and workflow automation that handle repetitive work for you.",
+    shortDescription: "AI agents that automate your repetitive work.",
     icon: Bot,
     href: "/services/ai-agents-automation",
     image: "/image/services/serviceAiAgentsAutomation.webp",
@@ -153,7 +156,8 @@ export const sharedServices = [
   {
     id: "chatbot-development",
     title: "Chatbot Development",
-    description: "Smart chatbots for websites, WhatsApp and business platforms.",
+    description: "Chatbots for your website and WhatsApp that answer customers, capture leads and support sales 24/7.",
+    shortDescription: "Chatbots that answer customers and capture leads 24/7.",
     icon: MessageSquareMore,
     href: "/services/chatbot-development",
     image: "/image/services/serviceChatbotDevelopment.webp",
@@ -162,7 +166,8 @@ export const sharedServices = [
   {
     id: "saas-development",
     title: "SaaS & Product Development",
-    description: "Scalable SaaS products built for multiple tenants.",
+    description: "Scalable SaaS products with secure logins, payments and dashboards, from idea to launch.",
+    shortDescription: "Scalable SaaS products, from idea to launch.",
     icon: Database,
     href: "/services/saas-development",
     image: "/image/services/serviceSaasProductDevelopment.webp",
@@ -171,7 +176,8 @@ export const sharedServices = [
   {
     id: "ui-ux-design",
     title: "UI/UX Design",
-    description: "Clean, modern designs built to convert.",
+    description: "Clean, user-friendly designs that look great on every screen and guide visitors to take action.",
+    shortDescription: "Clean designs that guide users to take action.",
     icon: Palette,
     href: "/services/ui-ux-design",
     image: "/image/services/serviceUiUxDesign.webp",
@@ -180,7 +186,8 @@ export const sharedServices = [
   {
     id: "cloud-devops",
     title: "Cloud & DevOps",
-    description: "Deployment, server setup, CI/CD and maintenance.",
+    description: "Reliable deployment, server setup, CI/CD pipelines and ongoing maintenance, so your product stays online.",
+    shortDescription: "Deployment, servers and CI/CD that stay online.",
     icon: Cloud,
     href: "/services/cloud-devops",
     image: "/image/services/serviceCloudDevops.webp",
@@ -189,7 +196,8 @@ export const sharedServices = [
   {
     id: "digital-marketing",
     title: "Digital Marketing",
-    description: "SEO, content strategy and social media marketing.",
+    description: "SEO, content strategy and social media marketing that bring the right audience to your business.",
+    shortDescription: "SEO and social media that bring the right audience.",
     icon: ChartNoAxesCombined,
     href: "/services/digital-marketing",
     image: "/image/services/serviceDigitalMarketing.webp",

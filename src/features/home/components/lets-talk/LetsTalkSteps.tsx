@@ -9,7 +9,7 @@ export default function LetsTalkSteps() {
           <span
             className="
               inline-flex h-11 w-11 shrink-0 items-center justify-center
-              rounded-[0.85rem] border border-[#D6E4F7] bg-[#F7FAFF] text-[#1670F5]
+              rounded-[0.85rem] border border-[#D9B85F] bg-[#D9B85F] text-[#030A10]
             "
           >
             <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
@@ -18,7 +18,7 @@ export default function LetsTalkSteps() {
             <h3 className="font-inter text-[15px] font-medium text-[#10234b]">
               {title}
             </h3>
-            <p className="mt-0.5 font-inter text-sm leading-relaxed text-[#526987]">
+            <p className="hero-description mt-0.5 font-inter text-sm leading-relaxed text-[#526987]">
               {description}
             </p>
           </div>

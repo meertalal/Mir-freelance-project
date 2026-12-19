@@ -17,6 +17,7 @@ export type SiteService = {
   id: string;
   title: string;
   description: string;
+  shortDescription?: string;
   Icon: LucideIcon;
   image: string;
   imageAlt: string;
@@ -38,6 +39,7 @@ type ServiceResponse = {
   slug: string;
   title: string;
   description: string;
+  short_description?: string;
   icon: string;
   image: string;
   image_alt: string;
@@ -69,6 +71,7 @@ const fallbackServices: SiteService[] = sharedServices.map((service) => ({
   id: service.id,
   title: service.title,
   description: service.description,
+  shortDescription: service.shortDescription,
   Icon: service.icon,
   image: service.image,
   imageAlt: service.imageAlt,
@@ -116,6 +119,7 @@ async function load() {
       id: String(row.id),
       title: row.title,
       description: row.description,
+      shortDescription: row.short_description,
       Icon: iconMap[row.icon] ?? Code2,
       image: row.image,
       imageAlt: row.image_alt,

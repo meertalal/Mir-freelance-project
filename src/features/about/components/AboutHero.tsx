@@ -1,7 +1,5 @@
 import { Award, CheckCircle2, Globe2, HeartHandshake } from "lucide-react";
-import { Link } from "react-router-dom";
 import LinkButton from "../../../components/ui/LinkButton";
-import PageHeroBackground from "../../../components/shared/PageHeroBackground";
 import { pageHeroDirectTopClass } from "../../../components/shared/section.styles";
 import {
   aboutHero,
@@ -32,26 +30,19 @@ export default function AboutHero() {
     <section
       aria-labelledby="about-hero-title"
       data-no-reveal
-      className={`${pageHeroDirectTopClass} relative isolate overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F5F9FF_58%,#F7FAFF_100%)]`}
+      className={`${pageHeroDirectTopClass} relative isolate overflow-hidden bg-[linear-gradient(180deg,#030A10_0%,#07121B_58%,#030A10_100%)]`}
     >
-      <PageHeroBackground />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+      >
+        <div className="absolute left-1/2 top-[-18rem] h-[38rem] w-[38rem] -translate-x-1/2 rounded-full border border-[#243342]/70" />
+        <div className="absolute left-1/2 top-[-12rem] h-[30rem] w-[30rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(217,184,95,0.12)_0%,rgba(217,184,95,0.04)_38%,transparent_70%)]" />
+      </div>
 
       <div className="relative z-10 px-4 pb-10 min-[480px]:px-5 sm:px-6 sm:pb-12 lg:px-8 lg:pb-14 xl:px-12 xl:pb-16">
         <div className="mx-auto grid w-full max-w-[1280px] items-center gap-10 md:grid-cols-[1.05fr_0.95fr] md:gap-8 lg:gap-12">
           <div className="relative z-10 min-w-0 text-left">
-            <nav
-              aria-label="Breadcrumb"
-              className="hero-stagger-1 mb-6 flex items-center gap-2 font-inter text-xs text-[#526987] sm:text-sm"
-            >
-              <Link to="/" className="transition-colors hover:text-[#092F58]">
-                Home
-              </Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page" className="font-semibold text-[#10234B]">
-                About
-              </span>
-            </nav>
-
             <p className="hero-stagger-2 font-inter text-xs font-semibold uppercase tracking-[0.16em] text-[#2878D8]">
               {aboutHero.badge}
             </p>
@@ -64,7 +55,7 @@ export default function AboutHero() {
               <span className="block">Products That Scale</span>
             </h1>
 
-            <p className="hero-stagger-4 mt-5 max-w-[590px] font-inter text-[15px] leading-7 text-[#64748B] sm:text-[17px] sm:leading-[1.7] md:text-[15px] md:leading-7 lg:text-[17px] lg:leading-[1.7]">
+            <p className="hero-stagger-4 hero-description mt-5 max-w-[590px] font-inter text-[15px] leading-7 text-[#64748B] sm:text-[17px] sm:leading-[1.7] md:text-[15px] md:leading-7 lg:text-[17px] lg:leading-[1.7]">
               {aboutHero.description}
             </p>
 
@@ -72,20 +63,20 @@ export default function AboutHero() {
               <LinkButton
                 to="/contact"
                 showArrow
-                className="!min-h-12 !w-full !rounded-full !border-[#102B50] !bg-[#102B50] !px-6 !text-sm !font-semibold !normal-case !tracking-normal hover:!border-[#2878D8] hover:!bg-[#2878D8] min-[480px]:!w-auto md:!min-h-10 md:!px-4 md:!text-xs lg:!min-h-12 lg:!px-6 lg:!text-sm md:[&>svg]:h-3.5 md:[&>svg]:w-3.5 lg:[&>svg]:h-4 lg:[&>svg]:w-4"
+                className="!min-h-12 !w-full !rounded-full !px-6 !text-sm !font-semibold !normal-case !tracking-normal min-[480px]:!w-auto md:!min-h-10 md:!px-4 md:!text-xs lg:!min-h-12 lg:!px-6 lg:!text-sm"
               >
                 Get a Free Quote
               </LinkButton>
               <LinkButton
                 to="#our-story"
                 variant="secondary"
-                className="!min-h-12 !w-full !rounded-full !px-6 !text-sm !font-semibold !normal-case !tracking-normal !text-[#102B50] !shadow-[0_8px_24px_rgba(15,48,91,0.08)] min-[480px]:!w-auto md:!min-h-10 md:!px-4 md:!text-xs lg:!min-h-12 lg:!px-6 lg:!text-sm"
+                className="about-hero-secondary-cta !min-h-12 !w-full !rounded-full !px-6 !text-sm !font-semibold !normal-case !tracking-normal min-[480px]:!w-auto md:!min-h-10 md:!px-4 md:!text-xs lg:!min-h-12 lg:!px-6 lg:!text-sm"
               >
                 Our Story
               </LinkButton>
             </div>
 
-            <ul className="hero-stagger-6 mt-7 flex flex-wrap items-center gap-y-3 font-inter text-xs font-medium text-[#526987] sm:text-[13px]">
+            <ul className="about-hero-highlights hero-stagger-6 mt-7 flex flex-wrap items-center gap-y-3 font-inter text-xs font-medium text-[#526987] sm:text-[13px]">
               {aboutHighlights.map(({ label, Icon }, index) => (
                 <li key={label} className="flex items-center">
                   <span className="inline-flex items-center gap-2 pr-4 sm:pr-5">
@@ -114,7 +105,7 @@ export default function AboutHero() {
               className="hero-glow-pulse pointer-events-none absolute inset-[8%] -z-10 rounded-full bg-[#DCEBFF]/80 blur-3xl"
             />
 
-            <div className="relative rounded-[28px] border border-[#DCE8F8] bg-white/95 p-5 shadow-[0_24px_64px_rgba(15,48,91,0.1)] backdrop-blur-md sm:p-7">
+            <div className="about-hero-profile-card relative rounded-[28px] border border-[#DCE8F8] bg-white/95 p-5 shadow-[0_24px_64px_rgba(15,48,91,0.1)] backdrop-blur-md sm:p-7">
               <div className="flex items-center gap-4 sm:gap-5">
                 <div className="relative shrink-0 overflow-hidden rounded-2xl border border-[#DCE8F8] bg-[#F5F9FF] p-1 shadow-sm">
                   <img

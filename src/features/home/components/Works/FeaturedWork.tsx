@@ -3,11 +3,15 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { projects } from "../../data/works.data";
 import { innerContainerClass, innerSectionClass } from "../../../../components/shared/section.styles";
+import { siteUrl } from "../../../../data/seo.data";
 import SectionHeader from "../../../../components/shared/SectionHeader";
 import Reveal from "../../../../components/shared/Reveal";
+import { getCountryMarketFlag } from "../../../countries/countryMarketImages";
+import { useCountryMarkets } from "../../../countries/useCountryMarkets";
 import type { Project } from "../../types/works.types";
+import { resolveImageUrl } from "../../../../utils/resolveImageUrl";
 
-const CASE_EYEBROW = "Our Selected Creations";
+const CASE_EYEBROW = "";
 const CASE_TITLE = "Where Ideas Take Shape";
 const CASE_DESCRIPTION = "Bringing bold ideas to life through thoughtful design and innovative digital solutions.";
 const COUNTRY_FLAGS: Record<string, string> = {
@@ -64,6 +68,7 @@ export default function FeaturedWork() {
             eyebrow={CASE_EYEBROW}
             title={CASE_TITLE}
             description={CASE_DESCRIPTION}
+            descriptionClassName="text-section-subtitle"
             align="center"
             alignLg="center"
           />
@@ -137,9 +142,12 @@ function CaseStudyCard({
   isActive,
   total,
 }: CaseStudyCardProps) {
+  const markets = useCountryMarkets();
   if (total <= 1 && !isActive) return null;
 
-  const flag = COUNTRY_FLAGS[project.country ?? ""] ?? "";
+  const flagPath = getCountryMarketFlag(markets, project.country);
+  const flagImage = flagPath ? resolveImageUrl(flagPath, siteUrl) : "";
+  const fallbackFlag = COUNTRY_FLAGS[project.country ?? ""] ?? "";
 
   return (
     <Link
@@ -148,7 +156,7 @@ function CaseStudyCard({
       className={[
         "block overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-[0_35px_70px_-20px_rgba(15,48,91,0.16)]",
         isActive ? "z-10 relative opacity-100 scale-100" : "z-0 opacity-0 scale-90 pointer-events-none",
-        "featured-work-card w-full max-w-[820px] min-h-[360px] rounded-[2.5rem] bg-[#f2f2f2] max-[1024px]:mx-auto max-[767px]:w-[78%] max-[767px]:!h-[560px] min-[768px]:max-[1024px]:w-[76%] min-[768px]:max-[1199px]:min-h-[400px]",
+        "featured-work-card mx-auto w-full max-w-[820px] min-h-[360px] rounded-[2.5rem] bg-[#f2f2f2] max-[767px]:w-[78%] max-[767px]:!h-[500px] min-[768px]:max-[1024px]:w-[76%] min-[768px]:max-[1199px]:min-h-[400px]",
         isActive ? "min-[1200px]:max-w-[980px] min-[1200px]:h-[420px] min-[1200px]:rounded-[3rem]" : "min-[1200px]:max-w-[720px] min-[1200px]:h-[340px] min-[1200px]:rounded-[2.5rem]",
       ]
         .filter(Boolean)
@@ -156,7 +164,7 @@ function CaseStudyCard({
     >
       <div className="relative h-full w-full overflow-hidden flex flex-col items-center min-[1200px]:flex-row">
         {/* Image on left */}
-        <div className="featured-work-image-frame relative h-[240px] w-full shrink-0 rounded-[2.5rem] bg-[#092F58] overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] max-[767px]:h-[170px] min-[768px]:max-[1199px]:h-[300px] min-[1200px]:h-[340px] min-[1200px]:w-[360px] min-[1200px]:rounded-[3rem]">
+        <div className="featured-work-image-frame relative h-[240px] w-full shrink-0 rounded-[2.5rem] bg-[#092F58] overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] max-[767px]:h-[150px] min-[768px]:max-[1199px]:h-[300px] min-[1200px]:h-[340px] min-[1200px]:w-[360px] min-[1200px]:rounded-[3rem]">
           <img
             src={project.image}
             alt={project.imageAlt}
@@ -172,7 +180,19 @@ function CaseStudyCard({
         <div className="flex-1 px-8 py-8 max-[767px]:px-4 max-[767px]:py-4 min-[1200px]:pl-14 min-[1200px]:pr-12 min-[1200px]:pt-14 min-[1200px]:pb-14">
           {/* Country flag + country */}
           <div className="inline-flex items-center gap-2 mb-4 max-[767px]:mb-3 min-[1200px]:mb-8">
-            <span className="text-[16px]">{flag}</span>
+            {flagImage ? (
+              <img
+                src={flagImage}
+                alt={`${project.country ?? "Country"} flag`}
+                width={28}
+                height={28}
+                loading="lazy"
+                decoding="async"
+                className="h-7 w-7 rounded-full object-cover"
+              />
+            ) : (
+              <span className="text-[22px]" aria-hidden="true">{fallbackFlag}</span>
+            )}
             <span className="font-inter text-xs font-medium uppercase tracking-wider text-[#526580] min-[1200px]:text-sm">
               {project.country}
             </span>
@@ -184,7 +204,7 @@ function CaseStudyCard({
           </h3>
 
           {(project.longDescription ?? project.description).split('\n').map((para, i) => (
-            <p key={i} className="text-[13px] font-inter text-[#526580] leading-[1.7] mb-4 max-[767px]:mb-3 min-[1200px]:text-[14px] min-[1200px]:mb-5 max-[767px]:line-clamp-4"
+            <p key={i} className="featured-work-description-copy text-body-paragraph mb-4 max-[767px]:mb-3 min-[1200px]:mb-5 max-[767px]:line-clamp-4"
               >
               {para}
             </p>
@@ -193,7 +213,7 @@ function CaseStudyCard({
           {project.tags.length > 0 && (
             <div className="flex flex-wrap gap-2 mb-6 max-[767px]:mb-4 min-[1200px]:mb-8">
               {project.tags.map((tag) => (
-                <span key={tag} className="text-[11px] font-inter font-medium uppercase tracking-wider text-[#1670F5] bg-[#1670F520] px-3 py-1 rounded-full">
+                <span key={tag} className="featured-work-tag text-[11px] font-inter font-medium uppercase tracking-wider text-[#1670F5] bg-[#1670F520] px-3 py-1 rounded-full">
                   {tag}
                 </span>
               ))}
@@ -202,7 +222,7 @@ function CaseStudyCard({
 
           <a
             href={project.href}
-            className="inline-flex items-center gap-2 text-[#10234B] font-inter text-[11px] font-medium underline underline-offset-2 hover:opacity-80 transition min-[1200px]:text-base"
+            className="inline-flex items-center gap-2 text-[#D9B85F] font-playfair text-[11px] font-bold uppercase tracking-[0.10em] hover:opacity-80 transition min-[1200px]:text-base"
             aria-label={`Read more about ${project.title}`}
           >
             Read More

@@ -37,14 +37,14 @@ export const pageHeroDirectTopClass = `
 `.trim();
 
 export const homePageHeroFromTopClass = `
-  -mt-[72px] pt-[92px]
-  sm:-mt-[82px] sm:pt-[102px]
-  2xl:-mt-[92px] 2xl:pt-[112px]
-  min-[1920px]:-mt-[100px] min-[1920px]:pt-[120px]
-  min-[2560px]:-mt-[108px] min-[2560px]:pt-[128px]
+  -mt-[72px] pt-[96px]
+  sm:-mt-[82px] sm:pt-[106px]
+  2xl:-mt-[92px] 2xl:pt-[116px]
+  min-[1920px]:-mt-[104px] min-[1920px]:pt-[136px]
+  min-[2560px]:-mt-[112px] min-[2560px]:pt-[152px]
 `.trim();
 
-export const homePageHeroViewportClass = "min-h-[80svh] flex flex-col";
+export const homePageHeroViewportClass = "min-h-[80svh] flex flex-col max-[767px]:min-h-0";
 export const pageHeroViewportClass = "min-h-svh flex flex-col";
 export const pageHeroViewportContentClass = `
   my-auto -translate-y-[36px]

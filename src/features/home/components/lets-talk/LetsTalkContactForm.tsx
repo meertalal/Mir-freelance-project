@@ -33,7 +33,9 @@ function SelectControl({
       value={String(value ?? "")}
       onChange={(next) => onChange?.({ target: { value: next } } as ChangeEvent<HTMLSelectElement>)}
       options={optionsFromNodes(children)}
-      triggerClassName="flex min-h-12 w-full items-center justify-between gap-2 rounded-full border-0 bg-white px-5 text-left font-inter text-[15px] text-[#10234b] outline-none transition focus-visible:ring-[3px] focus-visible:ring-[#1670F5]/15"
+      triggerClassName="contact-country-trigger flex min-h-12 w-full items-center justify-between gap-2 rounded-full border-0 bg-white px-5 text-left font-inter text-[15px] text-[#10234b] outline-none transition focus-visible:ring-[3px] focus-visible:ring-[#1670F5]/15"
+      menuClassName="contact-select-menu"
+      indicatorStyle="arrow"
     />
   );
 }
@@ -156,12 +158,15 @@ export default function LetsTalkContactForm() {
             value={form.country ?? ""}
             onChange={(countryName) => selectCountry(countryName)}
             countries={countries}
-            triggerClassName={`${letsTalkCountryTriggerClass} gap-2`}
+            triggerClassName={`${letsTalkCountryTriggerClass} contact-country-trigger gap-2`}
+            panelClassName="contact-select-menu"
           />
         </LetsTalkField>
 
         <fieldset className="min-w-0 min-[480px]:col-span-2">
-          <legend className={letsTalkLabelClass}>Phone Number</legend>
+          <legend className={`contact-form-label ${letsTalkLabelClass}`}>
+            Phone Number
+          </legend>
           <div className="grid min-w-0 grid-cols-1 gap-2.5 min-[480px]:grid-cols-[1fr_3fr]">
             <div className="min-w-0">
               <CountrySearchSelect
@@ -171,8 +176,8 @@ export default function LetsTalkContactForm() {
                 countries={countries}
                 placeholder="Code"
                 showDialCode
-                triggerClassName={`${letsTalkCountryTriggerClass} gap-1.5 px-4`}
-                panelClassName="min-[480px]:min-w-[17rem]"
+                triggerClassName={`${letsTalkCountryTriggerClass} contact-country-trigger gap-1.5 px-4`}
+                panelClassName="contact-select-menu min-[480px]:min-w-[17rem]"
               />
             </div>
             <input
@@ -209,7 +214,7 @@ export default function LetsTalkContactForm() {
         type="submit"
         disabled={status === "loading"}
         className={`
-          group mt-4 inline-flex min-h-12 items-center justify-center gap-2
+          contact-form-action group mt-4 inline-flex min-h-12 items-center justify-center gap-2
           rounded-full bg-[#092f58] px-7 font-inter text-sm font-semibold text-white
           transition duration-200 hover:bg-[#0f3d6e]
           disabled:cursor-not-allowed disabled:opacity-70
@@ -223,7 +228,7 @@ export default function LetsTalkContactForm() {
           </>
         ) : (
           <>
-            Send Message
+            Send message
             <ArrowRight
               size={16}
               className="transition group-hover:translate-x-0.5"

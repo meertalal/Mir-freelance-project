@@ -33,7 +33,7 @@ export default function FaqAccordionItem({
   return (
     <div
       id={anchorId}
-      className={`${faqItemBaseClass} ${isOpen ? faqItemOpenClass : faqItemClosedClass} ${anchorId ? "scroll-mt-24" : ""}`}
+      className={`faq-accordion-item ${faqItemBaseClass} ${isOpen ? faqItemOpenClass : faqItemClosedClass} ${anchorId ? "scroll-mt-24" : ""}`}
     >
       <button
         id={buttonId}
@@ -55,7 +55,7 @@ export default function FaqAccordionItem({
         </span>
 
         <span
-          className={isOpen ? faqToggleOpenClass : faqToggleClosedClass}
+          className={`faq-toggle-icon ${isOpen ? faqToggleOpenClass : faqToggleClosedClass}`}
           aria-hidden="true"
         >
           {isOpen ? (
@@ -75,7 +75,7 @@ export default function FaqAccordionItem({
         }`}
       >
         <div className="min-h-0 overflow-hidden">
-          <p className="px-4 pb-5 font-inter text-sm leading-relaxed text-[#526987] sm:px-6 sm:pl-[3.5rem] sm:pr-16 sm:pb-6">
+          <p className="hero-description px-4 pb-5 font-inter text-sm leading-relaxed text-[#526987] sm:px-6 sm:pl-[3.5rem] sm:pr-16 sm:pb-6">
             {item.answer}
           </p>
         </div>

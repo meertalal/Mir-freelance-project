@@ -6,6 +6,7 @@ import { AdminAuthProvider } from "../features/admin/context/AdminAuthContext";
 import ProtectedRoute from "../features/admin/components/ProtectedRoute";
 import AdminLayout from "../features/admin/components/AdminLayout";
 import RouteErrorPage from "./RouteErrorPage";
+import StatusPage from "../pages/StatusPage";
 import {
   AboutPage,
   AdminAccountPage,
@@ -33,7 +34,6 @@ import {
   HomePage,
   LegalPage,
   NotFoundPage,
-  StatusPage,
   PortfolioPage,
   PricingPage,
   ProcessPage,

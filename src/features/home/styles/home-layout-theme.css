@@ -1,0 +1,210 @@
+.main-layout-home {
+  --lux-black: #030A10;
+  --lux-secondary: #07121B;
+  --lux-navy: #0B1927;
+  --lux-card: #102237;
+  --lux-gold: #D9B85F;
+  --lux-warm-white: #F5F3ED;
+  --lux-text: #A6AFB6;
+  --lux-muted: #788590;
+  --lux-border: #243342;
+  background: var(--lux-black);
+}
+
+/* Keep the navbar brand styling consistent across the site. */
+.main-layout > header nav > a[aria-label] > span > span:first-child {
+  font-family: "Oswald", sans-serif !important;
+}
+
+/* Minimal luxury footer */
+.main-layout-home #site-footer {
+  background: var(--lux-black) !important;
+  border-top: 1px solid var(--lux-border) !important;
+}
+
+.main-layout-home #site-footer h2,
+.main-layout-home #site-footer h3,
+.main-layout-home #site-footer [class*="text-white"] {
+  color: var(--lux-warm-white) !important;
+  font-family: "Oswald", "Inter", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.main-layout-home #site-footer p,
+.main-layout-home #site-footer [class*="text-white/"],
+.main-layout-home #site-footer [class*="text-emerald"] {
+  color: var(--lux-muted) !important;
+}
+
+.main-layout-home #site-footer .footer-description {
+  color: var(--lux-muted) !important;
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: lowercase;
+  word-spacing: 0.08em;
+}
+
+.main-layout-home #site-footer .footer-contact-value {
+  color: #fff !important;
+  font-family: "Oswald", sans-serif !important;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition:
+    color 250ms ease,
+    letter-spacing 250ms ease;
+}
+
+.main-layout-home #site-footer .country-map-badge-name {
+  color: #fff !important;
+}
+
+.main-layout-home #site-footer .group:hover .footer-contact-value {
+  color: var(--lux-gold-light, #E8D18A) !important;
+  letter-spacing: 0.11em;
+}
+
+.main-layout-home #site-footer .footer-contact-hours {
+  white-space: nowrap;
+}
+
+
+
+.main-layout-home #site-footer a {
+  color: var(--lux-text) !important;
+  border-radius: 2px;
+}
+
+.main-layout-home #site-footer a:hover,
+.main-layout-home #site-footer a:hover span {
+  color: var(--lux-gold) !important;
+  background: transparent !important;
+}
+
+.main-layout-home #site-footer a[class*="bg-white"],
+.main-layout-home #site-footer a[class*="rounded-xl"] {
+  background: var(--lux-gold) !important;
+  color: var(--lux-black) !important;
+  border: 1px solid var(--lux-gold) !important;
+  border-radius: 2px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+}
+
+.main-layout-home #site-footer a[class*="bg-white"]:hover,
+.main-layout-home #site-footer a[class*="rounded-xl"]:hover {
+  background: #E8D18A !important;
+  color: var(--lux-black) !important;
+}
+
+.main-layout-home #site-footer svg {
+  color: var(--lux-gold);
+}
+
+.main-layout-home #site-footer .footer-contact-icon svg {
+  color: var(--lux-black) !important;
+}
+
+.main-layout-home #site-footer .footer-contact-item:hover .footer-contact-icon {
+  transform: scale(1.05);
+  border-color: #E8D18A !important;
+  background: #E8D18A !important;
+}
+
+.main-layout-home #site-footer .footer-hero-button {
+  min-height: 2.75rem !important;
+  padding: 0 1.5rem !important;
+  border: 1px solid var(--lux-gold) !important;
+  border-radius: 9999px !important;
+  background: var(--lux-gold) !important;
+  color: var(--lux-black) !important;
+  font-family: "Canela", "Playfair Display", Georgia, serif !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+  transition:
+    transform 300ms,
+    background-color 300ms,
+    border-color 300ms,
+    color 300ms;
+}
+
+.main-layout-home #site-footer .footer-hero-button:hover {
+  transform: translateY(-0.125rem);
+  border-color: var(--lux-gold-light, #E8D18A) !important;
+  background: var(--lux-gold-light, #E8D18A) !important;
+  color: var(--lux-black) !important;
+}
+
+.main-layout-home #site-footer .footer-hero-button svg {
+  color: currentColor !important;
+}
+
+.main-layout-home #site-footer .footer-hero-button:focus-visible {
+  outline: 2px solid var(--lux-gold) !important;
+  outline-offset: 4px;
+}
+
+.main-layout-home #site-footer a.footer-contact-item[href^="mailto:"],
+.main-layout-home #site-footer a.footer-contact-item[href^="mailto:"]:hover,
+.main-layout-home #site-footer a.footer-contact-item[aria-label^="WhatsApp:"],
+.main-layout-home #site-footer a.footer-contact-item[aria-label^="WhatsApp:"]:hover {
+  background: var(--lux-black) !important;
+  border: none !important;
+}
+
+.main-layout-home #site-footer .footer-link-value {
+  color: #fff !important;
+  font-family: "Oswald", sans-serif !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition:
+    color 250ms ease,
+    letter-spacing 250ms ease;
+}
+
+.main-layout-home #site-footer .group:hover .footer-link-value {
+  color: var(--lux-gold-light, #E8D18A) !important;
+  letter-spacing: 0.11em;
+}
+
+.main-layout-home #site-footer .footer-section-title,
+.main-layout-home #site-footer .footer-services-link,
+.main-layout-home #site-footer .footer-work-anywhere-link {
+  font-family: "Canela", "Playfair Display", Georgia, serif !important;
+}
+
+
+
+.main-layout-home #site-footer .footer-availability {
+  color: var(--lux-warm-white) !important;
+  font-family: "Canela", "Playfair Display", Georgia, serif !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.main-layout-home #site-footer .footer-social-link,
+.main-layout-home #site-footer .footer-social-link:hover {
+  border: 1px solid var(--lux-gold) !important;
+  border-radius: 0.85rem !important;
+  background: var(--lux-gold) !important;
+  color: var(--lux-black) !important;
+}
+
+.main-layout-home #site-footer .footer-social-link svg {
+  color: var(--lux-black) !important;
+}
+
+.main-layout-home #site-footer .footer-social-link:hover {
+  transform: translateY(-0.125rem);
+  border-color: #E8D18A !important;
+  background: #E8D18A !important;
+}
+
+

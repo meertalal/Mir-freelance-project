@@ -47,7 +47,7 @@ export function FaqCtaPill({
     <div className="mx-auto mt-8 flex max-w-3xl justify-center sm:mt-10">
       <p
         className="
-          inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1
+          faq-cta-pill hero-description inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1
           rounded-full border border-[#D6E4F7] bg-white
           px-4 py-2.5 text-center font-inter text-sm text-[#526987]
           shadow-[0_6px_18px_rgba(15,48,91,0.04)]
@@ -74,6 +74,7 @@ type FaqSectionBaseProps = {
   eyebrow: string;
   title: string;
   description: string;
+  descriptionClassName?: string;
   items: readonly FaqEntry[];
   promoDescription: string;
   ctaLabel: string;
@@ -89,6 +90,7 @@ export default function FaqSectionBase({
   eyebrow,
   title,
   description,
+  descriptionClassName,
   items,
   promoDescription,
   ctaLabel,
@@ -122,6 +124,7 @@ export default function FaqSectionBase({
             eyebrow={eyebrow}
             title={title}
             description={description}
+            descriptionClassName={descriptionClassName}
           />
         </Reveal>
 
