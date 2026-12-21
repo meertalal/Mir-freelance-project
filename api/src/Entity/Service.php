@@ -39,6 +39,15 @@ class Service
     #[ORM\Column(name: 'is_published', type: 'boolean', options: ['default' => true])]
     private bool $isPublished = true;
 
+    #[ORM\Column(name: 'show_on_home', type: 'boolean', options: ['default' => false])]
+    private bool $showOnHome = false;
+
+    #[ORM\Column(name: 'home_short_text', type: 'string', length: 500, nullable: true)]
+    private ?string $homeShortText = null;
+
+    #[ORM\Column(name: 'home_order', type: 'integer', nullable: true)]
+    private ?int $homeOrder = null;
+
     #[ORM\Column(name: 'created_at', type: 'datetime_immutable')]
     private \DateTimeImmutable $createdAt;
 
@@ -142,6 +151,36 @@ class Service
         $this->isPublished = $published;
     }
 
+    public function isShowOnHome(): bool
+    {
+        return $this->showOnHome;
+    }
+
+    public function setShowOnHome(bool $showOnHome): void
+    {
+        $this->showOnHome = $showOnHome;
+    }
+
+    public function getHomeShortText(): ?string
+    {
+        return $this->homeShortText;
+    }
+
+    public function setHomeShortText(?string $homeShortText): void
+    {
+        $this->homeShortText = $homeShortText;
+    }
+
+    public function getHomeOrder(): ?int
+    {
+        return $this->homeOrder;
+    }
+
+    public function setHomeOrder(?int $homeOrder): void
+    {
+        $this->homeOrder = $homeOrder;
+    }
+
     public function touch(): void
     {
         $this->updatedAt = new \DateTimeImmutable();
@@ -163,6 +202,9 @@ class Service
             'href' => '/services/' . $this->slug,
             'sort_order' => $this->sortOrder,
             'is_published' => $this->isPublished,
+            'show_on_home' => $this->showOnHome,
+            'home_short_text' => $this->homeShortText,
+            'home_order' => $this->homeOrder,
             'updated_at' => $this->updatedAt->format(\DATE_ATOM),
         ];
     }

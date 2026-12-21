@@ -43,7 +43,7 @@ export default function ServicesGrid() {
             return (
               <li key={service.id} className="min-w-0">
                 <Reveal delay={(index % 3) * 80} className="h-full">
-                  <article className="group flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-[#E2EDFA] bg-white shadow-[0_8px_24px_rgba(15,48,91,0.05)] transition duration-300 hover:-translate-y-1.5 hover:border-[#BFD6F5] hover:shadow-[0_22px_48px_rgba(15,48,91,0.12)]">
+                  <article className="group flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-[#E2EDFA] bg-white shadow-[0_8px_24px_rgba(15,48,91,0.05)] transition duration-300 hover:border-[#BFD6F5] hover:shadow-[0_22px_48px_rgba(15,48,91,0.12)]">
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAF2FF]">
                       <img
                         src={service.image}

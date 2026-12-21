@@ -7,6 +7,7 @@ use App\Controller\Admin\AdminOpsController;
 use App\Controller\Admin\BlogController;
 use App\Controller\Admin\CountryMarketController;
 use App\Controller\Admin\FaqController as AdminFaqController;
+use App\Controller\Admin\HomeServiceController as AdminHomeServiceController;
 use App\Controller\Admin\SeoController;
 use App\Controller\Admin\CaseStudyController;
 use App\Controller\Admin\ContactSubmissionController;
@@ -21,6 +22,7 @@ use App\Controller\BlogController as PublicBlogController;
 use App\Controller\ContactController;
 use App\Controller\FeedbackController;
 use App\Controller\HealthController;
+use App\Controller\HomeServiceController;
 use App\Controller\PricingPlanController;
 use App\Controller\PricingSettingsController;
 use App\Controller\ServiceController;
@@ -40,6 +42,7 @@ return static function (App $app, ContainerInterface $container): void {
     $app->post('/api/contact', ContactController::class . ':submit');
     $app->get('/api/site-settings', SiteSettingController::class . ':show');
     $app->get('/api/services', ServiceController::class . ':index');
+    $app->get('/api/home-services', HomeServiceController::class . ':home');
     $app->get('/api/pricing-plans', PricingPlanController::class . ':index');
     $app->get('/api/pricing-settings', PricingSettingsController::class . ':show');
     $app->get('/api/testimonials', TestimonialController::class . ':index');
@@ -95,6 +98,13 @@ return static function (App $app, ContainerInterface $container): void {
         $group->get('/admin/services/{id:[0-9]+}', AdminServiceController::class . ':show');
         $group->patch('/admin/services/{id:[0-9]+}', AdminServiceController::class . ':update');
         $group->delete('/admin/services/{id:[0-9]+}', AdminServiceController::class . ':destroy');
+
+        $group->get('/admin/home-services', AdminHomeServiceController::class . ':index');
+        $group->post('/admin/home-services', AdminHomeServiceController::class . ':store');
+        $group->patch('/admin/home-services/order', AdminHomeServiceController::class . ':reorder');
+        $group->get('/admin/home-services/{id:[0-9]+}', AdminHomeServiceController::class . ':show');
+        $group->patch('/admin/home-services/{id:[0-9]+}', AdminHomeServiceController::class . ':update');
+        $group->delete('/admin/home-services/{id:[0-9]+}', AdminHomeServiceController::class . ':destroy');
 
         $group->get('/admin/pricing-plans', AdminPricingPlanController::class . ':index');
         $group->post('/admin/pricing-plans', AdminPricingPlanController::class . ':store');

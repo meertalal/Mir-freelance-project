@@ -129,6 +129,17 @@ final class ServiceCatalogService
             $errors['sort_order'] = 'Sort order must be between 0 and 100000.';
         }
 
+        $showOnHome = $this->bool($input['show_on_home'] ?? $service->isShowOnHome());
+        $homeShortText = $this->text($input['home_short_text'] ?? $service->getHomeShortText() ?? '');
+        if (mb_strlen($homeShortText) > 500) {
+            $errors['home_short_text'] = 'Home short text must not exceed 500 characters.';
+        }
+
+        $homeOrder = $this->intOrNull($input['home_order'] ?? null) ?? $service->getHomeOrder();
+        if ($homeOrder !== null && ($homeOrder < 0 || $homeOrder > 100000)) {
+            $errors['home_order'] = 'Home order must be between 0 and 100000.';
+        }
+
         if ($errors !== []) {
             throw new ValidationException($errors);
         }
@@ -141,6 +152,9 @@ final class ServiceCatalogService
         $service->setImageAlt($imageAlt);
         $service->setSortOrder($sortOrder);
         $service->setPublished($this->bool($input['is_published'] ?? true));
+        $service->setShowOnHome($showOnHome);
+        $service->setHomeShortText($homeShortText === '' ? null : $homeShortText);
+        $service->setHomeOrder($homeOrder);
     }
 
 }

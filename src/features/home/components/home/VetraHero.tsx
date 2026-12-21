@@ -224,7 +224,7 @@ export default function VetraHero() {
         </h1>
 
         <p
-          className="vetra-hero__subheading hero-description text-section-subtitle"
+          className="vetra-hero__subheading hero-description text-intro"
           style={{
             animation: "heroStaggerIn 700ms ease-out 200ms both",
           }}

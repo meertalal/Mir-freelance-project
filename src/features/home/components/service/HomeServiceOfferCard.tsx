@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { resolveImageUrl } from "../../../../utils/resolveImageUrl";
 import { siteUrl } from "../../../../data/seo.data";
-import type { SiteService } from "../../../content/useContent";
+import type { HomeService } from "../../../content/useHomeServices";
 
-type ServiceOfferCardProps = {
-  service: SiteService;
+type HomeServiceOfferCardProps = {
+  service: HomeService;
   index: number;
   open: boolean;
   onOpen: () => void;
@@ -18,7 +18,13 @@ function numberLabel(index: number) {
 }
 
 /** One rail card: collapsed title strip, or the full image panel. */
-export default function ServiceOfferCard({ service, index, open, onOpen, carousel = false }: ServiceOfferCardProps) {
+export default function HomeServiceOfferCard({
+  service,
+  index,
+  open,
+  onOpen,
+  carousel = false,
+}: HomeServiceOfferCardProps) {
   const image = resolveImageUrl(service.image, siteUrl);
   const sizingClass = carousel
     ? "h-[28rem] w-full max-w-[38rem] mx-auto"
@@ -29,7 +35,7 @@ export default function ServiceOfferCard({ service, index, open, onOpen, carouse
       }`;
 
   const [isMobile, setIsMobile] = useState(
-    typeof window !== "undefined" && window.innerWidth < 1025
+    typeof window !== "undefined" && window.innerWidth < 1025,
   );
 
   useEffect(() => {
@@ -39,10 +45,10 @@ export default function ServiceOfferCard({ service, index, open, onOpen, carouse
     return () => media.removeEventListener("change", handler);
   }, []);
 
+  const external = /^https?:\/\//i.test(service.link);
+
   return (
     <article
-      onMouseEnter={onOpen}
-      onFocus={onOpen}
       className={`relative shrink-0 overflow-hidden rounded-[1.6rem] bg-[#F7FAFF] transition-[width,flex] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${sizingClass}`}
     >
       {open ? (
@@ -52,15 +58,15 @@ export default function ServiceOfferCard({ service, index, open, onOpen, carouse
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/25" />
           <div className="relative flex h-full flex-col justify-end p-6 text-white min-[1025px]:p-5 xl:p-7">
-            <h3 className="max-w-[16rem] font-montserrat text-[1.7rem] font-bold leading-tight min-[1025px]:text-2xl xl:text-[2rem]">
+            <h3 className="text-service-title max-w-[16rem] text-[1.7rem] leading-tight min-[1025px]:text-2xl xl:text-[2rem]">
               {service.title}
             </h3>
             {isMobile && service.shortDescription ? (
-              <p className="hero-description mt-3 max-w-[18rem] text-sm font-medium uppercase tracking-[0.06em] [word-spacing:normal] leading-6 text-white/85">
+              <p className="text-service-desc-card mt-3 max-w-[18rem] leading-6">
                 {service.shortDescription}
               </p>
             ) : (
-              <p className="hero-description mt-3 max-w-[18rem] text-sm font-medium uppercase tracking-[0.06em] [word-spacing:normal] leading-6 text-white/85">
+              <p className="text-service-desc-card mt-3 max-w-[18rem] leading-6">
                 {service.description}
               </p>
             )}
@@ -68,13 +74,25 @@ export default function ServiceOfferCard({ service, index, open, onOpen, carouse
               <span className="service-number-badge grid h-11 w-11 place-items-center rounded-full bg-white font-inter text-sm font-semibold text-[#10234B] shadow-sm">
                 {numberLabel(index)}
               </span>
-              <Link
-                to={service.href}
-                aria-label={`Open ${service.title}`}
-                className="grid h-12 w-12 place-items-center rounded-full bg-[#102B50] text-white shadow-[0_10px_24px_rgba(16,43,80,0.28)] transition max-[1024px]:!bg-[#D9B85F] hover:-translate-y-0.5 hover:bg-[#2878D8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <ArrowUpRight size={20} aria-hidden="true" className="max-[1024px]:text-[#030A10]" />
-              </Link>
+              {external ? (
+                <a
+                  href={service.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open ${service.title}`}
+className="grid h-12 w-12 place-items-center rounded-full bg-[#102B50] text-white shadow-[0_10px_24px_rgba(16,43,80,0.28)] max-[1024px]:!bg-[#D9B85F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    <ArrowUpRight size={20} aria-hidden="true" className="max-[1024px]:text-[#030A10]" />
+                  </a>
+                ) : (
+                  <Link
+                    to={service.link}
+                    aria-label={`Open ${service.title}`}
+                    className="grid h-12 w-12 place-items-center rounded-full bg-[#102B50] text-white shadow-[0_10px_24px_rgba(16,43,80,0.28)] max-[1024px]:!bg-[#D9B85F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <ArrowUpRight size={20} aria-hidden="true" className="max-[1024px]:text-[#030A10]" />
+                </Link>
+              )}
             </div>
           </div>
         </div>

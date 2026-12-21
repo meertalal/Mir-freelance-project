@@ -1,16 +1,54 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useServices } from "../../../content/useContent";
-import ServiceOfferCard from "./ServiceOfferCard";
+import { useHomeServices, useHomeServicesLoading } from "../../../content/useHomeServices";
+import HomeServiceOfferCard from "./HomeServiceOfferCard";
 import { useServiceOfferRail } from "./useServiceOfferRail";
 
 const description =
   "I build websites, apps and AI tools that help your business grow, save time and win more customers.";
 
+function HomeServicesLoading() {
+  return (
+    <section
+      id="services"
+      aria-busy="true"
+      className="scroll-mt-20 bg-[#EAF2FF] px-4 py-12 sm:scroll-mt-24 sm:px-6 sm:py-16 lg:px-8 lg:py-20 xl:px-12 xl:py-24 flex items-center justify-center"
+    >
+      <div className="flex w-full max-w-[1280px] flex-col items-center px-4 py-16 text-center sm:px-6 xl:max-w-[1440px] 2xl:max-w-[1600px]">
+        <div className="inline-flex h-8 w-8 rounded-full border-3 border-[#2878D8] border-t-transparent animate-spin" />
+        <p role="status" className="mt-4 font-inter text-sm font-semibold text-[#526987]">
+          Loading services…
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function HomeServicesEmpty() {
+  return (
+    <section
+      id="services"
+      aria-labelledby="services-heading"
+      className="scroll-mt-20 bg-[#EAF2FF] px-4 py-12 sm:scroll-mt-24 sm:px-6 sm:py-16 lg:px-8 lg:py-20 xl:px-12 xl:py-24"
+    >
+      <div className="mx-auto w-full max-w-[1280px] px-4 py-16 text-center sm:px-6 xl:max-w-[1440px] 2xl:max-w-[1600px]">
+        <h2 id="services-heading" className="font-montserrat text-2xl font-bold text-[#10234B] min-[480px]:text-3xl">
+          No services to display
+        </h2>
+        <p className="mx-auto mt-3 max-w-md font-inter text-sm leading-6 text-[#526987]">
+          Check back soon, or contact us to discuss what you need.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 export default function ServicesSection() {
-  const services = useServices();
+  const services = useHomeServices();
+  const loading = useHomeServicesLoading();
   const { active, focus, goTo, resume } = useServiceOfferRail(services.length);
 
-  if (services.length === 0) return null;
+  if (loading) return <HomeServicesLoading />;
+  if (services.length === 0) return <HomeServicesEmpty />;
 
   const activeIndex = active % services.length;
   const activeService = services[activeIndex];
@@ -26,7 +64,6 @@ export default function ServicesSection() {
           <div>
             <div className="flex items-center gap-3">
               {/* Services eyebrow removed */}
-
             </div>
             <h2 id="services-heading" className="mt-2 font-montserrat text-2xl font-bold leading-tight tracking-tight text-[#10234b] min-[480px]:text-3xl lg:text-4xl xl:text-[42px]">
               What We Offer
@@ -38,7 +75,7 @@ export default function ServicesSection() {
         </header>
 
         <div className="mt-8 min-[1025px]:hidden">
-          <ServiceOfferCard
+          <HomeServiceOfferCard
             key={activeService.id}
             service={activeService}
             index={activeIndex}
@@ -73,13 +110,10 @@ export default function ServicesSection() {
           </div>
         </div>
 
-        <div
-          className="mt-8 hidden overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[1025px]:block"
-          onMouseLeave={resume}
-        >
+        <div className="mt-8 hidden overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden min-[1025px]:block" onMouseLeave={resume}>
           <div className="flex w-max min-w-full items-stretch gap-3 sm:gap-3.5 lg:w-full lg:gap-4">
             {services.map((service, index) => (
-              <ServiceOfferCard
+              <HomeServiceOfferCard
                 key={service.id}
                 service={service}
                 index={index}

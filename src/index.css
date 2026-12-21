@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -947,7 +948,7 @@ body {
 }
 
 .text-section-subtitle {
-  font-family: "New Rocker", system-ui, cursive !important;
+  font-family: "Roboto", cursive !important;
   font-size: 15px !important;
   font-weight: 400 !important;
   font-style: normal !important;
@@ -960,6 +961,118 @@ body {
 @media (max-width: 1024px) {
   .text-section-subtitle {
     font-size: 13px !important;
+  }
+}
+
+.featured-work-country {
+  font-family: "Metal Mania", system-ui, sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+}
+
+.featured-work-title {
+  font-family: "Metal Mania", system-ui, sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0.02em !important;
+}
+
+.featured-work-tag {
+  font-family: "Metal Mania" !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.15em !important;
+}
+
+.featured-work-readmore {
+  font-family: "Roboto" !important;
+}
+
+.text-intro {
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  line-height: 1.6 !important;
+  color: #A8B0C0 !important;
+  letter-spacing: 0.01em !important;
+}
+
+@media (max-width: 1024px) {
+  .text-intro {
+    font-size: 14px !important;
+  }
+}
+
+.text-service-desc {
+  font-family: "Edu VIC WA NT Hand", "Playfair Display", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  line-height: 1.6 !important;
+  color: #10234B !important;
+  letter-spacing: 0.01em !important;
+  font-size: 1rem !important;
+}
+
+@media (min-width: 640px) {
+  .text-service-desc {
+    font-size: 1.125rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text-service-desc {
+    font-size: 1.25rem !important;
+  }
+}
+
+.text-service-title {
+  font-family: "Edu VIC WA NT Hand", "Playfair Display", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.text-service-desc-card {
+  font-family: "Edu VIC WA NT Hand", cursive !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  line-height: 1.6 !important;
+  color: #ffffff !important;
+  letter-spacing: 0 !important;
+  font-size: 1rem !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+.text-service-desc-card:hover {
+  transform: none !important;
+  transition: none !important;
+}
+
+#services a:hover,
+#services button:hover,
+#services [role="button"]:hover {
+  transform: none !important;
+  transition: none !important;
+}
+
+@media (min-width: 640px) {
+  .text-service-desc-card {
+    font-size: 1.125rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text-service-desc-card {
+    font-size: 1.25rem !important;
   }
 }
 

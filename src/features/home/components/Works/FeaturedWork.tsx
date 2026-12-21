@@ -59,7 +59,7 @@ export default function FeaturedWork() {
     <section
       id="featured-work"
       aria-labelledby="featured-work-title"
-      className={`${innerSectionClass} scroll-mt-20 bg-[#F7FAFF] sm:scroll-mt-24`}
+      className={`${innerSectionClass} scroll-mt-20 bg-[#F7FAFF] sm:scroll-mt-24 py-10 sm:py-14 lg:py-16 xl:py-16 lg:min-h-[45vh]`}
     >
       <div className={`relative z-10 ${innerContainerClass}`}>
         <Reveal>
@@ -193,13 +193,12 @@ function CaseStudyCard({
             ) : (
               <span className="text-[22px]" aria-hidden="true">{fallbackFlag}</span>
             )}
-            <span className="font-inter text-xs font-medium uppercase tracking-wider text-[#526580] min-[1200px]:text-sm">
+            <span className="featured-work-country text-xs text-[#526580] min-[1200px]:text-sm">
               {project.country}
             </span>
           </div>
 
-                    <h3 className="text-[22px] font-inter font-medium text-[#10234B] leading-[1.25] mb-4 max-[767px]:mb-3 min-[1200px]:text-[28px] min-[1200px]:mb-6"
-            >
+                    <h3 className="featured-work-title text-[22px] text-[#10234B] leading-[1.25] mb-4 max-[767px]:mb-3 min-[1200px]:text-[28px] min-[1200px]:mb-6">
             {project.title}
           </h3>
 
@@ -213,7 +212,7 @@ function CaseStudyCard({
           {project.tags.length > 0 && (
             <div className="flex flex-wrap gap-2 mb-6 max-[767px]:mb-4 min-[1200px]:mb-8">
               {project.tags.map((tag) => (
-                <span key={tag} className="featured-work-tag text-[11px] font-inter font-medium uppercase tracking-wider text-[#1670F5] bg-[#1670F520] px-3 py-1 rounded-full">
+                <span key={tag} className="featured-work-tag text-[14px] text-[#1670F5] bg-[#1670F520] px-3 py-1 rounded-full">
                   {tag}
                 </span>
               ))}
@@ -222,7 +221,7 @@ function CaseStudyCard({
 
           <a
             href={project.href}
-            className="inline-flex items-center gap-2 text-[#D9B85F] font-playfair text-[11px] font-bold uppercase tracking-[0.10em] hover:opacity-80 transition min-[1200px]:text-base"
+            className="featured-work-readmore inline-flex items-center gap-2 text-[#D9B85F] text-[11px] font-bold uppercase tracking-[0.10em] hover:opacity-80 transition min-[1200px]:text-base"
             aria-label={`Read more about ${project.title}`}
           >
             Read More
